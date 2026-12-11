@@ -3,12 +3,12 @@ S="/tmp/claude-0/s/654944413013/scratchpad"; U="/root/.claude/uploads/bd66d9fb-f
 mode,out=sys.argv[1],sys.argv[2]
 G1=subprocess.run(["bash",f"{S}/grade/chain.sh","1.0"],capture_output=True,text=True).stdout.strip()
 G2=subprocess.run(["bash",f"{S}/grade/chain.sh","1.05"],capture_output=True,text=True).stdout.strip()
-CARDS=[("A_hf_model",1.72,5.10,1,1),("K_tweet_kyc",5.16,7.80,1,1),("B_headline",7.88,9.80,1,1),("C_tweet_trace",9.84,11.80,1,1),
-("D_qwen",11.90,12.80,1,1),("E_deepseek",12.80,14.40,1,1),("F_congress",14.48,15.86,1,0),("F_congress_hl",15.86,18.60,0,1),
-("G_tracker",46.34,49.10,1,1)]
+CARDS=[("A_hf_model",3.12,6.50,1,1),("K_tweet_kyc",6.56,9.20,1,1),("B_headline",9.28,11.20,1,1),("C_tweet_trace",11.24,13.20,1,1),
+("D_qwen",13.30,14.20,1,1),("E_deepseek",14.20,15.80,1,1),("F_congress",15.88,17.26,1,0),("F_congress_hl",17.26,20.00,0,1),
+("G_tracker",47.74,50.50,1,1)]
 inp=["-i",f"{U}/59d8ce5f-1211-1.mp4","-i",f"{U}/977c18fb-12111-1.mp4"]
 NA=len(CARDS)+2
-fc=[f"[0:v]trim=1.40:40.50,setpts=PTS-STARTPTS,{G1}[v1]",
+fc=[f"[0:v]trim=0:40.50,setpts=PTS-STARTPTS,{G1}[v1]",
 f"[1:v]trim=0:21.45,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,{G2}[v2]",
 "[v1][v2]concat=n=2:v=1:a=0[b0]"]
 last="b0"

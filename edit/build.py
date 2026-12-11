@@ -2,7 +2,7 @@ import json,re
 S="/tmp/claude-0/s/654944413013/scratchpad"
 R1="""ho|sakta|hai|jald hi/|Hugging|+ Face|se|AI|model|download|karna/|anonymous|na|rahe./|Agar|aap|developer|ho,/|toh|ye|news|aapke|liye|hai./|America|mein|ek|naya|bill aaya|hai,/|TRACE|Act./|Agar|ye|pass|hua,/|toh|Qwen|ya|DeepSeek|download|karne|se|pehle/|aapko|dena|padega/|apna|naam,|country,|company,/|aur|verified|phone|number./|Aur|sirf|Qwen|nahi./|Inpe|+|bana|har|fine|+-tuned,/|har|quantized|model|bhi/|isme|aa|sakta|hai./|Aur|Hugging|+ Face|pe/|naye|fine|+-tuned|models|mein|se/|69|+%|Qwen|pe|hi|bane|hain./|Aapka|har|download|record|hoga./|Date,|time,/|aur|aapka|IP|address|bhi./|Aur|ye|data/|US|government|ko/|warrant|ya|court|order|pe|mil|sakta|hai./|Model|upload|kiya?/|Toh|government|ID|dena|padega./""".split("|")
 R2="""Aur|bill|mein|kahin|nahi|likha|hai/|ki|ye|sirf|American|users|ke|liye|hai./|Matlab|hum|Indian|developers|bhi/|isme|aa|sakte|hain./|Abhi|ye|sirf|bill|hai,/|law|nahi|bana|hai./|Par|direction|clear|hai./|Open|source|free|rahega…/|par|anonymous|nahi./|So,|simple|question/|for|all|the|developers|out|there:/|Ye|safety|ke|liye|sahi|hai…/|ya|open|source|ka|end?/|Comments|mein|bataiye./""".split("|")
-cuts=[(1,1.40,40.50,0.0),(2,0.0,21.45,40.50-1.40)]
+cuts=[(1,0.0,40.50,0.0),(2,0.0,21.45,40.50)]
 words=[]
 for (ci,a,b,off),R in zip(cuts,[R1,R2]):
     W=json.load(open(f"{S}/tx/L{ci}.json"))["words"]
@@ -46,7 +46,7 @@ Style: Cap,Inter ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 YEL="&H004DD8FF&"
-ev=[]; total=40.50-1.40+21.45
+ev=[]; total=40.50+21.45
 for i,g in enumerate(groups):
     gend=min(groups[i+1][0]["s"] if i+1<len(groups) else total, g[-1]["e"]+0.6)
     for j,w in enumerate(g):

@@ -1,10 +1,10 @@
 import subprocess,json,re
 S="/tmp/claude-0/s/654944413013/scratchpad"; U="/root/.claude/uploads/bd66d9fb-fa92-50c6-b6c9-e546d4744e68"
 PEAK={"whoosh_short":.361,"whoosh_mid":.658,"pop":0,"tick":0,"hit_short":.022,"riser":1.751}
-EV=[(1.72,"whoosh_short",.30),(5.16,"whoosh_short",.28),(7.88,"whoosh_mid",.35),(9.84,"hit_short",.40),(11.90,"pop",.35),(12.80,"pop",.35),
-    (14.48,"whoosh_short",.28),(15.86,"tick",.40),(46.34,"whoosh_short",.30),(53.50,"riser",.28),(53.50,"hit_short",.40)]
+EV=[(1.00,"whoosh_mid",.38),(3.12,"whoosh_short",.30),(6.56,"whoosh_short",.28),(9.28,"whoosh_mid",.35),(11.24,"hit_short",.40),(13.30,"pop",.35),(14.20,"pop",.35),
+    (15.88,"whoosh_short",.28),(17.26,"tick",.40),(47.74,"whoosh_short",.30),(54.90,"riser",.28),(54.90,"hit_short",.40)]
 inp=["-i",f"{U}/59d8ce5f-1211-1.mp4","-i",f"{U}/977c18fb-12111-1.mp4"]
-fc=["[0:a]atrim=1.40:40.50,asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.02,afade=t=out:st=39.08:d=0.02[a1]",
+fc=["[0:a]atrim=0:40.50,asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.02,afade=t=out:st=40.48:d=0.02[a1]",
     "[1:a]atrim=0:21.45,asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.02[a2]","[a1][a2]concat=n=2:v=0:a=1[voice]"]
 labs=["[voice]"]
 for i,(t,n,v) in enumerate(EV):
