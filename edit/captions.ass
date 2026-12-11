@@ -1,0 +1,195 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,3,2,60,60,430,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.14,0:00:00.68,Cap,,0,0,0,,{\c&H004DD8FF&}ho{\c&H00FFFFFF&} sakta
+Dialogue: 0,0:00:00.68,0:00:00.98,Cap,,0,0,0,,ho {\c&H004DD8FF&}sakta{\c&H00FFFFFF&}
+Dialogue: 0,0:00:00.98,0:00:01.18,Cap,,0,0,0,,{\c&H004DD8FF&}hai{\c&H00FFFFFF&} jald hi
+Dialogue: 0,0:00:01.18,0:00:01.72,Cap,,0,0,0,,hai {\c&H004DD8FF&}jald hi{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.72,0:00:02.40,Cap,,0,0,0,,{\c&H004DD8FF&}Hugging Face{\c&H00FFFFFF&} se
+Dialogue: 0,0:00:02.40,0:00:02.74,Cap,,0,0,0,,Hugging Face {\c&H004DD8FF&}se{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.74,0:00:02.96,Cap,,0,0,0,,{\c&H004DD8FF&}AI{\c&H00FFFFFF&} model
+Dialogue: 0,0:00:02.96,0:00:03.22,Cap,,0,0,0,,AI {\c&H004DD8FF&}model{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.22,0:00:03.62,Cap,,0,0,0,,{\c&H004DD8FF&}download{\c&H00FFFFFF&} karna
+Dialogue: 0,0:00:03.62,0:00:03.92,Cap,,0,0,0,,download {\c&H004DD8FF&}karna{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.92,0:00:04.26,Cap,,0,0,0,,{\c&H004DD8FF&}anonymous{\c&H00FFFFFF&} na rahe.
+Dialogue: 0,0:00:04.26,0:00:04.88,Cap,,0,0,0,,anonymous {\c&H004DD8FF&}na{\c&H00FFFFFF&} rahe.
+Dialogue: 0,0:00:04.88,0:00:05.16,Cap,,0,0,0,,anonymous na {\c&H004DD8FF&}rahe.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.16,0:00:05.66,Cap,,0,0,0,,{\c&H004DD8FF&}Agar{\c&H00FFFFFF&} aap
+Dialogue: 0,0:00:05.66,0:00:05.84,Cap,,0,0,0,,Agar {\c&H004DD8FF&}aap{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.84,0:00:06.04,Cap,,0,0,0,,{\c&H004DD8FF&}developer{\c&H00FFFFFF&} ho,
+Dialogue: 0,0:00:06.04,0:00:06.42,Cap,,0,0,0,,developer {\c&H004DD8FF&}ho,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.42,0:00:06.66,Cap,,0,0,0,,{\c&H004DD8FF&}toh{\c&H00FFFFFF&} ye news
+Dialogue: 0,0:00:06.66,0:00:06.78,Cap,,0,0,0,,toh {\c&H004DD8FF&}ye{\c&H00FFFFFF&} news
+Dialogue: 0,0:00:06.78,0:00:06.98,Cap,,0,0,0,,toh ye {\c&H004DD8FF&}news{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.98,0:00:07.42,Cap,,0,0,0,,{\c&H004DD8FF&}aapke{\c&H00FFFFFF&} liye hai.
+Dialogue: 0,0:00:07.42,0:00:07.54,Cap,,0,0,0,,aapke {\c&H004DD8FF&}liye{\c&H00FFFFFF&} hai.
+Dialogue: 0,0:00:07.54,0:00:07.88,Cap,,0,0,0,,aapke liye {\c&H004DD8FF&}hai.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.88,0:00:08.52,Cap,,0,0,0,,{\c&H004DD8FF&}America{\c&H00FFFFFF&} mein
+Dialogue: 0,0:00:08.52,0:00:08.76,Cap,,0,0,0,,America {\c&H004DD8FF&}mein{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.76,0:00:09.02,Cap,,0,0,0,,{\c&H004DD8FF&}ek{\c&H00FFFFFF&} naya
+Dialogue: 0,0:00:09.02,0:00:09.32,Cap,,0,0,0,,ek {\c&H004DD8FF&}naya{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.32,0:00:09.60,Cap,,0,0,0,,{\c&H004DD8FF&}bill aaya{\c&H00FFFFFF&} hai,
+Dialogue: 0,0:00:09.60,0:00:09.84,Cap,,0,0,0,,bill aaya {\c&H004DD8FF&}hai,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.84,0:00:10.34,Cap,,0,0,0,,{\c&H004DD8FF&}TRACE{\c&H00FFFFFF&} Act.
+Dialogue: 0,0:00:10.34,0:00:10.80,Cap,,0,0,0,,TRACE {\c&H004DD8FF&}Act.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.80,0:00:11.24,Cap,,0,0,0,,{\c&H004DD8FF&}Agar{\c&H00FFFFFF&} ye
+Dialogue: 0,0:00:11.24,0:00:11.44,Cap,,0,0,0,,Agar {\c&H004DD8FF&}ye{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.44,0:00:11.66,Cap,,0,0,0,,{\c&H004DD8FF&}pass{\c&H00FFFFFF&} hua,
+Dialogue: 0,0:00:11.66,0:00:11.84,Cap,,0,0,0,,pass {\c&H004DD8FF&}hua,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.84,0:00:12.22,Cap,,0,0,0,,{\c&H004DD8FF&}toh{\c&H00FFFFFF&} Qwen ya
+Dialogue: 0,0:00:12.22,0:00:12.48,Cap,,0,0,0,,toh {\c&H004DD8FF&}Qwen{\c&H00FFFFFF&} ya
+Dialogue: 0,0:00:12.48,0:00:12.82,Cap,,0,0,0,,toh Qwen {\c&H004DD8FF&}ya{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.82,0:00:13.26,Cap,,0,0,0,,{\c&H004DD8FF&}DeepSeek{\c&H00FFFFFF&} download karne
+Dialogue: 0,0:00:13.26,0:00:13.80,Cap,,0,0,0,,DeepSeek {\c&H004DD8FF&}download{\c&H00FFFFFF&} karne
+Dialogue: 0,0:00:13.80,0:00:13.94,Cap,,0,0,0,,DeepSeek download {\c&H004DD8FF&}karne{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.94,0:00:14.10,Cap,,0,0,0,,{\c&H004DD8FF&}se{\c&H00FFFFFF&} pehle
+Dialogue: 0,0:00:14.10,0:00:14.48,Cap,,0,0,0,,se {\c&H004DD8FF&}pehle{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.48,0:00:15.00,Cap,,0,0,0,,{\c&H004DD8FF&}aapko{\c&H00FFFFFF&} dena padega
+Dialogue: 0,0:00:15.00,0:00:15.24,Cap,,0,0,0,,aapko {\c&H004DD8FF&}dena{\c&H00FFFFFF&} padega
+Dialogue: 0,0:00:15.24,0:00:15.60,Cap,,0,0,0,,aapko dena {\c&H004DD8FF&}padega{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.60,0:00:15.86,Cap,,0,0,0,,{\c&H004DD8FF&}apna{\c&H00FFFFFF&} naam,
+Dialogue: 0,0:00:15.86,0:00:16.18,Cap,,0,0,0,,apna {\c&H004DD8FF&}naam,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.18,0:00:16.82,Cap,,0,0,0,,{\c&H004DD8FF&}country,{\c&H00FFFFFF&} company,
+Dialogue: 0,0:00:16.82,0:00:17.26,Cap,,0,0,0,,country, {\c&H004DD8FF&}company,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.26,0:00:17.58,Cap,,0,0,0,,{\c&H004DD8FF&}aur{\c&H00FFFFFF&} verified
+Dialogue: 0,0:00:17.58,0:00:17.84,Cap,,0,0,0,,aur {\c&H004DD8FF&}verified{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.84,0:00:18.26,Cap,,0,0,0,,{\c&H004DD8FF&}phone{\c&H00FFFFFF&} number.
+Dialogue: 0,0:00:18.26,0:00:18.68,Cap,,0,0,0,,phone {\c&H004DD8FF&}number.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:18.68,0:00:19.08,Cap,,0,0,0,,{\c&H004DD8FF&}Aur{\c&H00FFFFFF&} sirf
+Dialogue: 0,0:00:19.08,0:00:19.32,Cap,,0,0,0,,Aur {\c&H004DD8FF&}sirf{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.32,0:00:19.70,Cap,,0,0,0,,{\c&H004DD8FF&}Qwen{\c&H00FFFFFF&} nahi.
+Dialogue: 0,0:00:19.70,0:00:20.00,Cap,,0,0,0,,Qwen {\c&H004DD8FF&}nahi.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:20.00,0:00:20.42,Cap,,0,0,0,,{\c&H004DD8FF&}Inpe{\c&H00FFFFFF&} bana
+Dialogue: 0,0:00:20.42,0:00:20.56,Cap,,0,0,0,,Inpe {\c&H004DD8FF&}bana{\c&H00FFFFFF&}
+Dialogue: 0,0:00:20.56,0:00:20.88,Cap,,0,0,0,,{\c&H004DD8FF&}har{\c&H00FFFFFF&} fine-tuned,
+Dialogue: 0,0:00:20.88,0:00:21.44,Cap,,0,0,0,,har {\c&H004DD8FF&}fine-tuned,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.44,0:00:21.72,Cap,,0,0,0,,{\c&H004DD8FF&}har{\c&H00FFFFFF&} quantized
+Dialogue: 0,0:00:21.72,0:00:22.04,Cap,,0,0,0,,har {\c&H004DD8FF&}quantized{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.04,0:00:22.28,Cap,,0,0,0,,{\c&H004DD8FF&}model{\c&H00FFFFFF&} bhi
+Dialogue: 0,0:00:22.28,0:00:22.54,Cap,,0,0,0,,model {\c&H004DD8FF&}bhi{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.54,0:00:22.96,Cap,,0,0,0,,{\c&H004DD8FF&}isme{\c&H00FFFFFF&} aa
+Dialogue: 0,0:00:22.96,0:00:23.06,Cap,,0,0,0,,isme {\c&H004DD8FF&}aa{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.06,0:00:23.42,Cap,,0,0,0,,{\c&H004DD8FF&}sakta{\c&H00FFFFFF&} hai.
+Dialogue: 0,0:00:23.42,0:00:23.56,Cap,,0,0,0,,sakta {\c&H004DD8FF&}hai.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.56,0:00:23.94,Cap,,0,0,0,,{\c&H004DD8FF&}Aur{\c&H00FFFFFF&} Hugging Face pe
+Dialogue: 0,0:00:23.94,0:00:24.38,Cap,,0,0,0,,Aur {\c&H004DD8FF&}Hugging Face{\c&H00FFFFFF&} pe
+Dialogue: 0,0:00:24.38,0:00:24.60,Cap,,0,0,0,,Aur Hugging Face {\c&H004DD8FF&}pe{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.60,0:00:24.84,Cap,,0,0,0,,{\c&H004DD8FF&}naye{\c&H00FFFFFF&} fine-tuned models
+Dialogue: 0,0:00:24.84,0:00:25.28,Cap,,0,0,0,,naye {\c&H004DD8FF&}fine-tuned{\c&H00FFFFFF&} models
+Dialogue: 0,0:00:25.28,0:00:25.54,Cap,,0,0,0,,naye fine-tuned {\c&H004DD8FF&}models{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.54,0:00:25.78,Cap,,0,0,0,,{\c&H004DD8FF&}mein{\c&H00FFFFFF&} se
+Dialogue: 0,0:00:25.78,0:00:25.88,Cap,,0,0,0,,mein {\c&H004DD8FF&}se{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.88,0:00:26.84,Cap,,0,0,0,,{\c&H004DD8FF&}69%{\c&H00FFFFFF&} Qwen pe
+Dialogue: 0,0:00:26.84,0:00:27.20,Cap,,0,0,0,,69% {\c&H004DD8FF&}Qwen{\c&H00FFFFFF&} pe
+Dialogue: 0,0:00:27.20,0:00:27.32,Cap,,0,0,0,,69% Qwen {\c&H004DD8FF&}pe{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.32,0:00:27.40,Cap,,0,0,0,,{\c&H004DD8FF&}hi{\c&H00FFFFFF&} bane hain.
+Dialogue: 0,0:00:27.40,0:00:27.54,Cap,,0,0,0,,hi {\c&H004DD8FF&}bane{\c&H00FFFFFF&} hain.
+Dialogue: 0,0:00:27.54,0:00:27.88,Cap,,0,0,0,,hi bane {\c&H004DD8FF&}hain.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.88,0:00:28.50,Cap,,0,0,0,,{\c&H004DD8FF&}Aapka{\c&H00FFFFFF&} har download
+Dialogue: 0,0:00:28.50,0:00:28.72,Cap,,0,0,0,,Aapka {\c&H004DD8FF&}har{\c&H00FFFFFF&} download
+Dialogue: 0,0:00:28.72,0:00:29.08,Cap,,0,0,0,,Aapka har {\c&H004DD8FF&}download{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.08,0:00:29.44,Cap,,0,0,0,,{\c&H004DD8FF&}record{\c&H00FFFFFF&} hoga.
+Dialogue: 0,0:00:29.44,0:00:29.72,Cap,,0,0,0,,record {\c&H004DD8FF&}hoga.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.72,0:00:30.28,Cap,,0,0,0,,{\c&H004DD8FF&}Date,{\c&H00FFFFFF&} time,
+Dialogue: 0,0:00:30.28,0:00:30.68,Cap,,0,0,0,,Date, {\c&H004DD8FF&}time,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:30.68,0:00:30.96,Cap,,0,0,0,,{\c&H004DD8FF&}aur{\c&H00FFFFFF&} aapka IP
+Dialogue: 0,0:00:30.96,0:00:31.18,Cap,,0,0,0,,aur {\c&H004DD8FF&}aapka{\c&H00FFFFFF&} IP
+Dialogue: 0,0:00:31.18,0:00:31.40,Cap,,0,0,0,,aur aapka {\c&H004DD8FF&}IP{\c&H00FFFFFF&}
+Dialogue: 0,0:00:31.40,0:00:31.72,Cap,,0,0,0,,{\c&H004DD8FF&}address{\c&H00FFFFFF&} bhi.
+Dialogue: 0,0:00:31.72,0:00:32.08,Cap,,0,0,0,,address {\c&H004DD8FF&}bhi.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:32.08,0:00:32.66,Cap,,0,0,0,,{\c&H004DD8FF&}Aur{\c&H00FFFFFF&} ye data
+Dialogue: 0,0:00:32.66,0:00:32.80,Cap,,0,0,0,,Aur {\c&H004DD8FF&}ye{\c&H00FFFFFF&} data
+Dialogue: 0,0:00:32.80,0:00:33.04,Cap,,0,0,0,,Aur ye {\c&H004DD8FF&}data{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.04,0:00:33.32,Cap,,0,0,0,,{\c&H004DD8FF&}US{\c&H00FFFFFF&} government ko
+Dialogue: 0,0:00:33.32,0:00:33.72,Cap,,0,0,0,,US {\c&H004DD8FF&}government{\c&H00FFFFFF&} ko
+Dialogue: 0,0:00:33.72,0:00:34.06,Cap,,0,0,0,,US government {\c&H004DD8FF&}ko{\c&H00FFFFFF&}
+Dialogue: 0,0:00:34.06,0:00:34.32,Cap,,0,0,0,,{\c&H004DD8FF&}warrant{\c&H00FFFFFF&} ya court
+Dialogue: 0,0:00:34.32,0:00:34.70,Cap,,0,0,0,,warrant {\c&H004DD8FF&}ya{\c&H00FFFFFF&} court
+Dialogue: 0,0:00:34.70,0:00:34.90,Cap,,0,0,0,,warrant ya {\c&H004DD8FF&}court{\c&H00FFFFFF&}
+Dialogue: 0,0:00:34.90,0:00:35.12,Cap,,0,0,0,,{\c&H004DD8FF&}order{\c&H00FFFFFF&} pe mil
+Dialogue: 0,0:00:35.12,0:00:35.36,Cap,,0,0,0,,order {\c&H004DD8FF&}pe{\c&H00FFFFFF&} mil
+Dialogue: 0,0:00:35.36,0:00:35.72,Cap,,0,0,0,,order pe {\c&H004DD8FF&}mil{\c&H00FFFFFF&}
+Dialogue: 0,0:00:35.72,0:00:35.96,Cap,,0,0,0,,{\c&H004DD8FF&}sakta{\c&H00FFFFFF&} hai.
+Dialogue: 0,0:00:35.96,0:00:36.14,Cap,,0,0,0,,sakta {\c&H004DD8FF&}hai.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:36.14,0:00:36.68,Cap,,0,0,0,,{\c&H004DD8FF&}Model{\c&H00FFFFFF&} upload kiya?
+Dialogue: 0,0:00:36.68,0:00:36.86,Cap,,0,0,0,,Model {\c&H004DD8FF&}upload{\c&H00FFFFFF&} kiya?
+Dialogue: 0,0:00:36.86,0:00:37.32,Cap,,0,0,0,,Model upload {\c&H004DD8FF&}kiya?{\c&H00FFFFFF&}
+Dialogue: 0,0:00:37.32,0:00:37.60,Cap,,0,0,0,,{\c&H004DD8FF&}Toh{\c&H00FFFFFF&} government ID
+Dialogue: 0,0:00:37.60,0:00:37.80,Cap,,0,0,0,,Toh {\c&H004DD8FF&}government{\c&H00FFFFFF&} ID
+Dialogue: 0,0:00:37.80,0:00:38.16,Cap,,0,0,0,,Toh government {\c&H004DD8FF&}ID{\c&H00FFFFFF&}
+Dialogue: 0,0:00:38.16,0:00:38.68,Cap,,0,0,0,,{\c&H004DD8FF&}dena{\c&H00FFFFFF&} padega.
+Dialogue: 0,0:00:38.68,0:00:39.10,Cap,,0,0,0,,dena {\c&H004DD8FF&}padega.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:39.10,0:00:39.22,Cap,,0,0,0,,{\c&H004DD8FF&}Aur{\c&H00FFFFFF&} bill mein
+Dialogue: 0,0:00:39.22,0:00:39.38,Cap,,0,0,0,,Aur {\c&H004DD8FF&}bill{\c&H00FFFFFF&} mein
+Dialogue: 0,0:00:39.38,0:00:39.76,Cap,,0,0,0,,Aur bill {\c&H004DD8FF&}mein{\c&H00FFFFFF&}
+Dialogue: 0,0:00:39.76,0:00:40.18,Cap,,0,0,0,,{\c&H004DD8FF&}kahin{\c&H00FFFFFF&} nahi
+Dialogue: 0,0:00:40.18,0:00:40.42,Cap,,0,0,0,,kahin {\c&H004DD8FF&}nahi{\c&H00FFFFFF&}
+Dialogue: 0,0:00:40.42,0:00:40.60,Cap,,0,0,0,,{\c&H004DD8FF&}likha{\c&H00FFFFFF&} hai
+Dialogue: 0,0:00:40.60,0:00:40.88,Cap,,0,0,0,,likha {\c&H004DD8FF&}hai{\c&H00FFFFFF&}
+Dialogue: 0,0:00:40.88,0:00:41.14,Cap,,0,0,0,,{\c&H004DD8FF&}ki{\c&H00FFFFFF&} ye sirf
+Dialogue: 0,0:00:41.14,0:00:41.30,Cap,,0,0,0,,ki {\c&H004DD8FF&}ye{\c&H00FFFFFF&} sirf
+Dialogue: 0,0:00:41.30,0:00:41.62,Cap,,0,0,0,,ki ye {\c&H004DD8FF&}sirf{\c&H00FFFFFF&}
+Dialogue: 0,0:00:41.62,0:00:41.96,Cap,,0,0,0,,{\c&H004DD8FF&}American{\c&H00FFFFFF&} users ke
+Dialogue: 0,0:00:41.96,0:00:42.56,Cap,,0,0,0,,American {\c&H004DD8FF&}users{\c&H00FFFFFF&} ke
+Dialogue: 0,0:00:42.56,0:00:42.90,Cap,,0,0,0,,American users {\c&H004DD8FF&}ke{\c&H00FFFFFF&}
+Dialogue: 0,0:00:42.90,0:00:43.00,Cap,,0,0,0,,{\c&H004DD8FF&}liye{\c&H00FFFFFF&} hai.
+Dialogue: 0,0:00:43.00,0:00:43.34,Cap,,0,0,0,,liye {\c&H004DD8FF&}hai.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:43.34,0:00:43.92,Cap,,0,0,0,,{\c&H004DD8FF&}Matlab{\c&H00FFFFFF&} hum Indian
+Dialogue: 0,0:00:43.92,0:00:44.04,Cap,,0,0,0,,Matlab {\c&H004DD8FF&}hum{\c&H00FFFFFF&} Indian
+Dialogue: 0,0:00:44.04,0:00:44.32,Cap,,0,0,0,,Matlab hum {\c&H004DD8FF&}Indian{\c&H00FFFFFF&}
+Dialogue: 0,0:00:44.32,0:00:44.72,Cap,,0,0,0,,{\c&H004DD8FF&}developers{\c&H00FFFFFF&} bhi
+Dialogue: 0,0:00:44.72,0:00:45.06,Cap,,0,0,0,,developers {\c&H004DD8FF&}bhi{\c&H00FFFFFF&}
+Dialogue: 0,0:00:45.06,0:00:45.54,Cap,,0,0,0,,{\c&H004DD8FF&}isme{\c&H00FFFFFF&} aa
+Dialogue: 0,0:00:45.54,0:00:45.72,Cap,,0,0,0,,isme {\c&H004DD8FF&}aa{\c&H00FFFFFF&}
+Dialogue: 0,0:00:45.72,0:00:46.06,Cap,,0,0,0,,{\c&H004DD8FF&}sakte{\c&H00FFFFFF&} hain.
+Dialogue: 0,0:00:46.06,0:00:46.34,Cap,,0,0,0,,sakte {\c&H004DD8FF&}hain.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:46.34,0:00:46.66,Cap,,0,0,0,,{\c&H004DD8FF&}Abhi{\c&H00FFFFFF&} ye sirf
+Dialogue: 0,0:00:46.66,0:00:46.92,Cap,,0,0,0,,Abhi {\c&H004DD8FF&}ye{\c&H00FFFFFF&} sirf
+Dialogue: 0,0:00:46.92,0:00:47.54,Cap,,0,0,0,,Abhi ye {\c&H004DD8FF&}sirf{\c&H00FFFFFF&}
+Dialogue: 0,0:00:47.54,0:00:47.76,Cap,,0,0,0,,{\c&H004DD8FF&}bill{\c&H00FFFFFF&} hai,
+Dialogue: 0,0:00:47.76,0:00:48.04,Cap,,0,0,0,,bill {\c&H004DD8FF&}hai,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:48.04,0:00:48.42,Cap,,0,0,0,,{\c&H004DD8FF&}law{\c&H00FFFFFF&} nahi
+Dialogue: 0,0:00:48.42,0:00:48.72,Cap,,0,0,0,,law {\c&H004DD8FF&}nahi{\c&H00FFFFFF&}
+Dialogue: 0,0:00:48.72,0:00:48.94,Cap,,0,0,0,,{\c&H004DD8FF&}bana{\c&H00FFFFFF&} hai.
+Dialogue: 0,0:00:48.94,0:00:49.18,Cap,,0,0,0,,bana {\c&H004DD8FF&}hai.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:49.18,0:00:49.44,Cap,,0,0,0,,{\c&H004DD8FF&}Par{\c&H00FFFFFF&} direction
+Dialogue: 0,0:00:49.44,0:00:49.70,Cap,,0,0,0,,Par {\c&H004DD8FF&}direction{\c&H00FFFFFF&}
+Dialogue: 0,0:00:49.70,0:00:50.08,Cap,,0,0,0,,{\c&H004DD8FF&}clear{\c&H00FFFFFF&} hai.
+Dialogue: 0,0:00:50.08,0:00:50.44,Cap,,0,0,0,,clear {\c&H004DD8FF&}hai.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:50.44,0:00:50.88,Cap,,0,0,0,,{\c&H004DD8FF&}Open{\c&H00FFFFFF&} source
+Dialogue: 0,0:00:50.88,0:00:51.20,Cap,,0,0,0,,Open {\c&H004DD8FF&}source{\c&H00FFFFFF&}
+Dialogue: 0,0:00:51.20,0:00:51.62,Cap,,0,0,0,,{\c&H004DD8FF&}free{\c&H00FFFFFF&} rahega…
+Dialogue: 0,0:00:51.62,0:00:52.18,Cap,,0,0,0,,free {\c&H004DD8FF&}rahega…{\c&H00FFFFFF&}
+Dialogue: 0,0:00:52.18,0:00:52.44,Cap,,0,0,0,,{\c&H004DD8FF&}par{\c&H00FFFFFF&} anonymous nahi.
+Dialogue: 0,0:00:52.44,0:00:52.76,Cap,,0,0,0,,par {\c&H004DD8FF&}anonymous{\c&H00FFFFFF&} nahi.
+Dialogue: 0,0:00:52.76,0:00:53.50,Cap,,0,0,0,,par anonymous {\c&H004DD8FF&}nahi.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:53.50,0:00:53.94,Cap,,0,0,0,,{\c&H004DD8FF&}So,{\c&H00FFFFFF&} simple question
+Dialogue: 0,0:00:53.94,0:00:54.22,Cap,,0,0,0,,So, {\c&H004DD8FF&}simple{\c&H00FFFFFF&} question
+Dialogue: 0,0:00:54.22,0:00:54.48,Cap,,0,0,0,,So, simple {\c&H004DD8FF&}question{\c&H00FFFFFF&}
+Dialogue: 0,0:00:54.48,0:00:54.84,Cap,,0,0,0,,{\c&H004DD8FF&}for{\c&H00FFFFFF&} all
+Dialogue: 0,0:00:54.84,0:00:55.18,Cap,,0,0,0,,for {\c&H004DD8FF&}all{\c&H00FFFFFF&}
+Dialogue: 0,0:00:55.18,0:00:55.34,Cap,,0,0,0,,{\c&H004DD8FF&}the{\c&H00FFFFFF&} developers
+Dialogue: 0,0:00:55.34,0:00:55.70,Cap,,0,0,0,,the {\c&H004DD8FF&}developers{\c&H00FFFFFF&}
+Dialogue: 0,0:00:55.70,0:00:56.14,Cap,,0,0,0,,{\c&H004DD8FF&}out{\c&H00FFFFFF&} there:
+Dialogue: 0,0:00:56.14,0:00:56.52,Cap,,0,0,0,,out {\c&H004DD8FF&}there:{\c&H00FFFFFF&}
+Dialogue: 0,0:00:56.52,0:00:56.92,Cap,,0,0,0,,{\c&H004DD8FF&}Ye{\c&H00FFFFFF&} safety ke
+Dialogue: 0,0:00:56.92,0:00:57.20,Cap,,0,0,0,,Ye {\c&H004DD8FF&}safety{\c&H00FFFFFF&} ke
+Dialogue: 0,0:00:57.20,0:00:57.48,Cap,,0,0,0,,Ye safety {\c&H004DD8FF&}ke{\c&H00FFFFFF&}
+Dialogue: 0,0:00:57.48,0:00:57.58,Cap,,0,0,0,,{\c&H004DD8FF&}liye{\c&H00FFFFFF&} sahi hai…
+Dialogue: 0,0:00:57.58,0:00:57.88,Cap,,0,0,0,,liye {\c&H004DD8FF&}sahi{\c&H00FFFFFF&} hai…
+Dialogue: 0,0:00:57.88,0:00:58.04,Cap,,0,0,0,,liye sahi {\c&H004DD8FF&}hai…{\c&H00FFFFFF&}
+Dialogue: 0,0:00:58.04,0:00:58.34,Cap,,0,0,0,,{\c&H004DD8FF&}ya{\c&H00FFFFFF&} open source
+Dialogue: 0,0:00:58.34,0:00:58.58,Cap,,0,0,0,,ya {\c&H004DD8FF&}open{\c&H00FFFFFF&} source
+Dialogue: 0,0:00:58.58,0:00:58.84,Cap,,0,0,0,,ya open {\c&H004DD8FF&}source{\c&H00FFFFFF&}
+Dialogue: 0,0:00:58.84,0:00:59.06,Cap,,0,0,0,,{\c&H004DD8FF&}ka{\c&H00FFFFFF&} end?
+Dialogue: 0,0:00:59.06,0:00:59.46,Cap,,0,0,0,,ka {\c&H004DD8FF&}end?{\c&H00FFFFFF&}
+Dialogue: 0,0:00:59.46,0:01:00.02,Cap,,0,0,0,,{\c&H004DD8FF&}Comments{\c&H00FFFFFF&} mein
+Dialogue: 0,0:01:00.02,0:01:00.08,Cap,,0,0,0,,Comments {\c&H004DD8FF&}mein{\c&H00FFFFFF&}
+Dialogue: 0,0:01:00.08,0:01:00.55,Cap,,0,0,0,,{\c&H004DD8FF&}bataiye.{\c&H00FFFFFF&}
