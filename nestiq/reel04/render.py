@@ -32,5 +32,5 @@ subprocess.run(['python3', 'audio.py'], check=True)
 os.makedirs('../../output', exist_ok=True)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{OUT}/f%05d.png', '-i', 'mix.wav',
     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'slow', '-color_range', 'tv',
-    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', '../../output/nestiq_reel04_offcut.mp4'], check=True)
+    '-af', 'loudnorm=I=-14:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.708:level=false', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', '../../output/nestiq_reel04_offcut.mp4'], check=True)
 print('done')

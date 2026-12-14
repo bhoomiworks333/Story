@@ -33,15 +33,18 @@ Footer on every frame: `NESTIQ | DWG: REEL-04 | SCALE 1:1`.
 
 ## Built version (`reel04/`, rendered to `output/nestiq_reel04_offcut.mp4`)
 
-- 1080x1920, 30 fps, 33.9 s, H.264 + AAC, about -14.5 LUFS.
+- 1080x1920, 30 fps, 38.7 s, H.264 + AAC, -15.4 LUFS, true peak -2.5 dBTP.
 - Beat 8 uses **"bach sakti hai"** ("can be saved"), matching the app's own wording. Change it only once the saving is confirmed.
 - Beat 1's stamps: OFFCUT? / KAHAN? / RACK?, the reel-03 three-stamp hook pattern.
-- Voice: Kokoro `hm_psi` (Hindi male), the same engine as the AlfaStack film. It's a placeholder if you have a brand voice.
+- Voice: reel 03's narrator, cloned with Chatterbox Multilingual (MIT licence) from 11 s of reel 03 (`vo_clone.py`). Each line is the best of 3-4 takes, scored on words heard by Whisper, voice similarity to reel 03 (0.83-0.94; reel 03 against itself scores 0.95) and length. Chatterbox adds an inaudible AI watermark to its audio.
+- Music: soft original bed synthesised in `audio.py` (96 BPM, Fmaj7-G-Em7-Am), about 16 dB under the voice, ducked while speaking. Reel 03's file itself has no music.
+- The AI-review line now says "फिर, ए आई रिव्यू" and the re-pack line "आख़िरी पार्ट्स री-पैक करो" ("tail" was garbled by the voice).
 
 Rebuild:
 ```bash
 cd nestiq/reel04
-python3 vo.py /path/kokoro-v1.0.onnx /path/voices-v1.0.bin   # voice + timing.js
+python3 vo_clone.py REF.wav 3        # reel-03 voice (needs chatterbox-tts, faster-whisper, librosa)
+python3 timing.py                    # trims takes, writes timing.js
 python3 snap.py /tmp/snap 1 9.6 19.5 25                       # spot-check frames
 python3 render.py /tmp/frames 4                               # frames + sound + MP4
 ```
