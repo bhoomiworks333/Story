@@ -2,55 +2,55 @@
  "lines": [
   {
    "id": "hook",
-   "start": 0.35,
-   "end": 2.819
+   "start": 0.3,
+   "end": 2.49
   },
   {
    "id": "truth",
-   "start": 3.099,
-   "end": 5.336
+   "start": 2.71,
+   "end": 10.419
   },
   {
    "id": "cost",
-   "start": 5.616,
-   "end": 8.061
+   "start": 10.639,
+   "end": 15.506
   },
   {
    "id": "turn",
-   "start": 8.341,
-   "end": 10.185
+   "start": 15.726,
+   "end": 20.955
   },
   {
    "id": "offcut",
-   "start": 10.716,
-   "end": 15.13
+   "start": 21.375,
+   "end": 26.32
   },
   {
    "id": "ai",
-   "start": 15.41,
-   "end": 16.564
+   "start": 26.54,
+   "end": 27.694
   },
   {
    "id": "proof",
-   "start": 16.844,
-   "end": 20.948
+   "start": 27.914,
+   "end": 32.008
   },
   {
    "id": "repack",
-   "start": 21.228,
-   "end": 24.63
+   "start": 32.228,
+   "end": 35.63
   },
   {
    "id": "outcome",
-   "start": 25.36,
-   "end": 26.886
+   "start": 36.2,
+   "end": 37.725
   },
   {
    "id": "cta",
-   "start": 27.166,
-   "end": 31.833
+   "start": 37.945,
+   "end": 42.612
   }
  ],
- "duration": 33.913,
+ "duration": 44.632,
  "sr": 24000
 }
