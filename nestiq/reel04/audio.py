@@ -1,0 +1,44 @@
+# Voice + sound effects for reel 04, both placed from timing.json / sfx.json. No music bed (reel 03 has none audible).
+import json, numpy as np, soundfile as sf
+SR = 48000
+tm = json.load(open('timing.json')); fx = json.load(open('sfx.json'))
+N = int(SR * fx['dur']) + SR // 2
+vo = np.zeros(N); sx = np.zeros(N); rng = np.random.default_rng(4)
+def place(buf, t, sig, g=1.0):
+    i = max(0, int(t * SR)); sig = sig[:N - i]; buf[i:i + len(sig)] += sig * g
+def resample(x, sr):
+    if sr == SR: return x
+    return np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)
+for i, l in enumerate(tm['lines']):
+    a, sr = sf.read(f'vo/line_{i:02d}.wav'); place(vo, l['start'], resample(a, sr))
+tt = lambda d: np.arange(int(SR * d)) / SR
+def noise(d, lp):
+    x = rng.normal(0, 1, int(SR * d)); y = np.zeros_like(x); a = 0
+    for j in range(len(x)): a += lp * (x[j] - a); y[j] = a
+    return y / (np.abs(y).max() + 1e-9)
+def mixs(*xs):
+    n = max(len(x) for x in xs); o = np.zeros(n)
+    for x in xs: o[:len(x)] += x
+    return o
+def thump(f0=90, d=.28, k=14):
+    t = tt(d); f = f0 * np.exp(-t * 6) + 40; return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * k)
+S = {
+ 'stamp':  lambda: mixs(thump(110, .25, 18) * .9, noise(.08, .5) * np.exp(-tt(.08) * 50) * .5),
+ 'thud':   lambda: thump(70, .5, 7),
+ 'tap':    lambda: mixs(np.sin(2 * np.pi * 1400 * tt(.05)) * np.exp(-tt(.05) * 90) * .35, noise(.03, .7) * np.exp(-tt(.03) * 150) * .25),
+ 'tick':   lambda: np.sin(2 * np.pi * 2200 * tt(.04)) * np.exp(-tt(.04) * 120) * .3,
+ 'pop':    lambda: np.sin(2 * np.pi * np.cumsum(300 + 900 * tt(.12) / .12) / SR) * np.exp(-tt(.12) * 25) * .4,
+ 'whoosh': lambda: noise(.4, .12) * np.sin(np.pi * tt(.4) / .4) ** 2 * .35,
+ 'swoosh': lambda: noise(.3, .2) * np.sin(np.pi * tt(.3) / .3) ** 2 * .3,
+ 'slide':  lambda: noise(.35, .06) * np.sin(np.pi * tt(.35) / .35) * .35,
+ 'clang':  lambda: sum(np.sin(2 * np.pi * f * tt(.6)) * np.exp(-tt(.6) * d) for f, d in [(310, 9), (740, 12), (1130, 16)]) * .25 + mixs(thump(80, .3, 12) * .6, np.zeros(int(SR*.6))),
+ 'laser':  lambda: (np.sin(2 * np.pi * 2600 * tt(1.6)) * .15 + noise(1.6, .9) * .08) * np.minimum(1, tt(1.6) / .05) * np.exp(-tt(1.6) * 1.5),
+ 'type':   lambda: np.concatenate([np.concatenate([np.sin(2 * np.pi * 1800 * tt(.03)) * np.exp(-tt(.03) * 160) * .25, np.zeros(int(SR * .04))]) for _ in range(9)]),
+}
+for e in fx['sfx']: place(sx, e['t'], S[e['type']]())
+# duck effects a little under the voice
+env = np.convolve(np.abs(vo), np.ones(2400) / 2400, mode='same'); duck = 1 - .4 * np.clip(env / (env.max() * .3 + 1e-9), 0, 1)
+mix = vo * 1.0 + sx * .7 * duck
+mix = mix / (np.abs(mix).max() + 1e-9) * .89
+sf.write('mix.wav', np.stack([mix, mix], 1), SR)
+print('mix', round(len(mix) / SR, 2), 's')

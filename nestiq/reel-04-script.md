@@ -15,7 +15,7 @@ VO column: Devanagari for the TTS tool, English words in Latin script. Caption c
 | 5 | 11–16 s | Feature 1 | "पहले offcut. / Stock के बचे pieces पे / parts पहले nest होते हैं." | "Pehle OFFCUT. Stock ke bache pieces pe... parts PEHLE nest." | Real UI card: Remnants panel, "Fill first: Remnants" box-highlighted. Then the offcut shapes from beat 2 fill with orange parts |
 | 6 | 16–18 s | Feature 2 | "फिर AI review." | "Phir AI REVIEW." | Stamp "02 AI REVIEW" (blue). UI card: AI review panel |
 | 7 | 18–23 s | Proof | "एक demo job में, / आखिरी plate / सिर्फ 37% भरी थी." | "Ek demo job mein... AAKHRI plate sirf 37% bhari thi." | Plate row, last plate mostly empty, "37%" counter in red. Footnote: "example job" |
-| 8 | 23–26 s | Payoff | "AI ने tail re-pack की. / एक पूरी plate बच गई." | "AI ne RE-PACK ki. Ek POORI PLATE bach gayi." | Last plate's parts slide into gaps of the earlier plates. Empty plate lifts away, green stamp "1 PLATE SAVED". Low thud |
+| 8 | 23–26 s | Payoff | "टेल को री-पैक करो... / एक पूरी प्लेट, बच सकती है." | "Tail RE-PACK karo... ek POORI PLATE bach sakti hai." | Last plate's parts slide into gaps of the earlier plates. Empty plate lifts away, green stamp "1 PLATE SAVED". Low thud |
 | 9 | 26–29 s | Human outcome | "कम नई sheet. / कम scrap." | "KAM nayi sheet. KAM scrap." | Rack of offcuts empties into finished parts, scrap bin stays empty |
 | 10 | 29–33 s | Offer + CTA | "हर महीने 15 nest free. / नेस्ट आई क्यू डॉट एस आई पे try करो." | "Har mahine 15 nest FREE. NESTIQ.SI pe TRY karo." | End card exactly as in reel 03 (15 NESTS / MONTH FREE, nestiq.si typed, Try free / Book demo). Disclaimer: "*Example figures. Results vary by job." |
 
@@ -30,3 +30,19 @@ Footer on every frame: `NESTIQ | DWG: REEL-04 | SCALE 1:1`.
 | 15 nests a month free, nestiq.si | Reel 03 end card | Confirmed as of reel 03 |
 
 **Don't show** the "estimated minimum 17 plates" against 26 from the same screen. It makes viewers ask why only one plate was saved and not nine.
+
+## Built version (`reel04/`, rendered to `output/nestiq_reel04_offcut.mp4`)
+
+- 1080x1920, 30 fps, 33.9 s, H.264 + AAC, about -14.5 LUFS.
+- Beat 8 uses **"bach sakti hai"** ("can be saved"), matching the app's own wording. Change it only once the saving is confirmed.
+- Beat 1's stamps: OFFCUT? / KAHAN? / RACK?, the reel-03 three-stamp hook pattern.
+- Voice: Kokoro `hm_psi` (Hindi male), the same engine as the AlfaStack film. It's a placeholder if you have a brand voice.
+
+Rebuild:
+```bash
+cd nestiq/reel04
+python3 vo.py /path/kokoro-v1.0.onnx /path/voices-v1.0.bin   # voice + timing.js
+python3 snap.py /tmp/snap 1 9.6 19.5 25                       # spot-check frames
+python3 render.py /tmp/frames 4                               # frames + sound + MP4
+```
+Change words in `lines.json`, rerun `vo.py`, and every caption, stamp and sound re-times itself.

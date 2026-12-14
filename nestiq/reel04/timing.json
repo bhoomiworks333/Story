@@ -1,0 +1,56 @@
+{
+ "lines": [
+  {
+   "id": "hook",
+   "start": 0.35,
+   "end": 2.819
+  },
+  {
+   "id": "truth",
+   "start": 3.099,
+   "end": 5.336
+  },
+  {
+   "id": "cost",
+   "start": 5.616,
+   "end": 8.061
+  },
+  {
+   "id": "turn",
+   "start": 8.341,
+   "end": 10.185
+  },
+  {
+   "id": "offcut",
+   "start": 10.716,
+   "end": 15.13
+  },
+  {
+   "id": "ai",
+   "start": 15.41,
+   "end": 16.564
+  },
+  {
+   "id": "proof",
+   "start": 16.844,
+   "end": 20.948
+  },
+  {
+   "id": "repack",
+   "start": 21.228,
+   "end": 24.63
+  },
+  {
+   "id": "outcome",
+   "start": 25.36,
+   "end": 26.886
+  },
+  {
+   "id": "cta",
+   "start": 27.166,
+   "end": 31.833
+  }
+ ],
+ "duration": 33.913,
+ "sr": 24000
+}
