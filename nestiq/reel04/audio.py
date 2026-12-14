@@ -10,7 +10,8 @@ def resample(x, sr):
     if sr == SR: return x
     return np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)
 for i, l in enumerate(tm['lines']):
-    a, sr = sf.read(f'vo/line_{i:02d}.wav'); place(vo, l['start'], resample(a, sr))
+    a, sr = sf.read(f'vo/trim_{i:02d}.wav')
+    if a.ndim > 1: a = a.mean(1); place(vo, l['start'], resample(a, sr))
 tt = lambda d: np.arange(int(SR * d)) / SR
 def noise(d, lp):
     x = rng.normal(0, 1, int(SR * d)); y = np.zeros_like(x); a = 0
