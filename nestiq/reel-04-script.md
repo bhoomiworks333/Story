@@ -14,8 +14,8 @@ VO column: Devanagari for the TTS tool, English words in Latin script. Caption c
 | 4 | 9–11 s | Turn | "अब ये देखो. / नेस्ट आई क्यू." | "Ab yeh dekho. NESTIQ." | Logo, same as reel 03 |
 | 5 | 11–16 s | Feature 1 | "पहले offcut. / Stock के बचे pieces पे / parts पहले nest होते हैं." | "Pehle OFFCUT. Stock ke bache pieces pe... parts PEHLE nest." | Real UI card: Remnants panel, "Fill first: Remnants" box-highlighted. Then the offcut shapes from beat 2 fill with orange parts |
 | 6 | 16–18 s | Feature 2 | "फिर AI review." | "Phir AI REVIEW." | Stamp "02 AI REVIEW" (blue). UI card: AI review panel |
-| 7 | 18–23 s | Proof | "एक demo job में, / आखिरी plate / सिर्फ 37% भरी थी." | "Ek demo job mein... AAKHRI plate sirf 37% bhari thi." | Plate row, last plate mostly empty, "37%" counter in red. Footnote: "example job" |
-| 8 | 23–26 s | Payoff | "टेल को री-पैक करो... / एक पूरी प्लेट, बच सकती है." | "Tail RE-PACK karo... ek POORI PLATE bach sakti hai." | Last plate's parts slide into gaps of the earlier plates. Empty plate lifts away, green stamp "1 PLATE SAVED". Low thud |
+| 7 | 18–23 s | Proof | "एक demo job में, / आखिरी plate / सिर्फ 37% भरी थी." | "Ek demo job mein... AAKHRI plate sirf 37% bhari thi." | Plate row, last plate mostly empty, "37%" counter in red. Footnote: "* demo job" |
+| 8 | 23–26 s | Payoff | "टेल को री-पैक करो... / एक पूरी प्लेट, बच सकती है." | "Tail RE-PACK karo... ek POORI PLATE bach sakti hai." | Last plate's parts slide into gaps of the earlier plates. Empty plate lifts away, green stamp "−1 PLATE", counter 26 → 25 PLATES. Low thud |
 | 9 | 26–29 s | Human outcome | "कम नई sheet. / कम scrap." | "KAM nayi sheet. KAM scrap." | Rack of offcuts empties into finished parts, scrap bin stays empty |
 | 10 | 29–33 s | Offer + CTA | "हर महीने 15 nest free. / नेस्ट आई क्यू डॉट एस आई पे try करो." | "Har mahine 15 nest FREE. NESTIQ.SI pe TRY karo." | End card exactly as in reel 03 (15 NESTS / MONTH FREE, nestiq.si typed, Try free / Book demo). Disclaimer: "*Example figures. Results vary by job." |
 
