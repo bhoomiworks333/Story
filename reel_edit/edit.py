@@ -55,15 +55,20 @@ def screen(src, tm, A, b0, b1=None): return dict(k="screen", src=src, tm=tm, A=A
 
 FULL = (0.5, 0.5, 1.0)
 EDL = [
+    # COLD OPEN: payoff first (no voice)
+    dict(a=None, dur=1.9, vis=[(None, dict(k="split",
+         top=screen("S110", ("free", 43.4, 1.0), 1080 / 1010, (0.6, 0.42, 0.44), (0.6, 0.42, 0.40)),
+         bot=screen("S110", ("fit", 58.5, 73.0), 1080 / 910, (0.515, 0.5, 0.52))))], cold=1),
+    dict(a=None, dur=1.2, vis=[(None, dict(screen("S19", ("fit", 62.7, 64.7), 1.54, FULL), mac=(1.0, 1.08)))], cold=2),
     # HOOK
     dict(a=("S19", 41.62, 46.62), vis=[(None, face("h18", 18.6, (1.12, 1.0)))], title="hook"),
     # desktop
-    dict(a=("S19", 58.80, 65.85), vis=[(None, screen("S19", ("sync", 0), 1.15, (0.5, 0.5, 0.8), (0.58, 0.5, 0.62)))]),
+    dict(a=("S19", 58.80, 65.85), vis=[(None, dict(screen("S19", ("sync", 0), 1.54, FULL, (0.56, 0.5, 0.86)), mac=(0.86, 1.0)))]),
     dict(a=("S19", 65.80, 67.55), vis=[(None, screen("S19", ("sync", 0), 1.15, (0.58, 0.5, 0.62), (0.4, 0.3, 0.5)))]),
     dict(a=("n", 2.10, 6.15), vis=[(None, screen("S110", ("free", 8.6, 1.0), 1.1, (0.38, 0.5, 0.7), (0.34, 0.42, 0.56)))]),
     # freeform ask
     dict(a=("n", 23.25, 26.10), vis=[(None, facesync("n", 0))]),
-    dict(a=("n", 26.10, 29.40), vis=[(None, screen("S110", ("free", 27.2, 1.0), 1.4, (0.5, 0.45, 0.85), (0.45, 0.3, 0.6)))]),
+    dict(a=("n", 26.10, 29.40), vis=[(None, dict(screen("S110", ("free", 27.2, 1.0), 1.54, FULL, (0.45, 0.35, 0.8)), mac=(0.9, 1.04)))]),
     dict(a=("n", 30.10, 32.55), vis=[(None, screen("S110", ("free", 42.0, 1.0), 1.0, (0.55, 0.45, 0.6), (0.6, 0.4, 0.42)))]),
     # wow: drawing timelapse + reaction
     dict(a=("n", 40.25, 45.95), vis=[(None, dict(k="split",
@@ -71,7 +76,7 @@ EDL = [
          bot=facesync("n", 0, (1.0, 1.08))))], tag="It drew him. Live."),
     dict(a=("S110", 68.75, 70.45), vis=[(None, screen("S110", ("free", 72.5, 1.0), 1.0, (0.515, 0.49, 0.42), (0.515, 0.45, 0.33)))]),
     # calendar
-    dict(a=("S112", 15.66, 21.10), trim=True, vis=[(None, screen("S112", ("free", 8.0, 1.0), 1.2, (0.55, 0.5, 0.85), (0.6, 0.5, 0.65)))]),
+    dict(a=("S112", 15.66, 21.10), trim=True, vis=[(None, dict(screen("S112", ("free", 8.0, 1.0), 1.54, FULL, (0.56, 0.5, 0.85)), mac=(0.88, 1.02)))]),
     dict(a=("S112", 21.40, 22.15), vis=[(None, screen("S112", ("free", 29.6, 1.0), 1.4, (0.6, 0.62, 0.6), (0.58, 0.78, 0.42)))]),
     dict(a=("S112", 29.00, 34.98), trim=True, vis=[(None, screen("S112", ("free", 30.4, 1.0), 1.4, (0.58, 0.78, 0.42), (0.575, 0.8, 0.36)))]),
     # pitch
@@ -113,12 +118,15 @@ def speech_spans(key, a, b, trim):
 
 segs = []; T = 0.0
 for e in EDL:
-    sp = speech_spans(*e["a"], e.get("trim", False))
-    dur = sum(b - a for a, b in sp)
+    if e["a"] is None:
+        sp = []; dur = e["dur"]
+    else:
+        sp = speech_spans(*e["a"], e.get("trim", False))
+        dur = sum(b - a for a, b in sp)
     segs.append(dict(e, spans=sp, t0=T, dur=dur)); T += dur
 TOTAL = T + TAIL
 print(f"total {TOTAL:.1f}s", file=sys.stderr)
-for s in segs: print(f"  {s['t0']:6.2f} {s['dur']:5.2f} {s['a']} spans={len(s['spans'])}", file=sys.stderr)
+for s in segs: print(f"  {s['t0']:6.2f} {s['dur']:5.2f} {s['a']}", file=sys.stderr)
 
 def out_to_src(seg, t):  # output time inside seg -> audio source time
     acc = 0
@@ -130,6 +138,7 @@ def out_to_src(seg, t):  # output time inside seg -> audio source time
 # voice track
 voice = np.zeros(int(TOTAL * SR) + SR, np.float32)
 for s in segs:
+    if s["a"] is None: continue
     key = s["a"][0]; pos = int(s["t0"] * SR)
     for a, b in s["spans"]:
         c = AUD[key][int(a * SR):int(b * SR)].copy()
@@ -140,6 +149,7 @@ for s in segs:
 # captions: words mapped into output time
 caps = []; SEEN = set()
 for s in segs:
+    if s["a"] is None: continue
     key = s["a"][0]; acc = 0
     for a, b in s["spans"]:
         for w in WORDCACHE[key]:
@@ -277,6 +287,33 @@ def draw_screen_panel(spec, fr, p, maxw=1020, maxh=1080):
     if ph > maxh: ph = maxh; pw = int(round(ph * spec["A"]))
     return render_crop(fr, x0, y0, bw, bh, pw, ph)
 
+# ---------------------------------------------------------------- laptop mockup
+MAC_SW, MAC_SH = 940, 610
+def _make_laptop():
+    bz = 22; lw, lh = MAC_SW + 2 * bz, MAC_SH + 2 * bz + 14
+    bw_ = lw + 120; bh_ = 34
+    im = Image.new("RGBA", (bw_ + 60, lh + bh_ + 60), (0, 0, 0, 0))
+    sh = Image.new("L", im.size, 0); sd = ImageDraw.Draw(sh)
+    sd.rounded_rectangle([60, 50, 60 + lw, 50 + lh + bh_], 30, fill=170)
+    shadow = Image.new("RGBA", im.size, (0, 0, 0, 0)); shadow.putalpha(sh.filter(ImageFilter.GaussianBlur(24)))
+    im.alpha_composite(shadow, (-30, 10))
+    d = ImageDraw.Draw(im); ox = 30 + 60
+    d.rounded_rectangle([ox, 0, ox + lw, lh], 30, fill=(22, 22, 25, 255), outline=(90, 90, 96, 255), width=3)
+    d.rounded_rectangle([ox + lw // 2 - 70, 2, ox + lw // 2 + 70, 22], 10, fill=(10, 10, 12, 255))
+    by = lh
+    d.polygon([(30, by + 6), (30 + bw_, by + 6), (30 + bw_ - 22, by + bh_), (52, by + bh_)], fill=(150, 152, 158, 255))
+    d.rectangle([30, by, 30 + bw_, by + 8], fill=(205, 207, 212, 255))
+    d.rounded_rectangle([30 + bw_ // 2 - 90, by, 30 + bw_ // 2 + 90, by + 9], 5, fill=(165, 167, 172, 255))
+    return im, (ox + bz, bz + 14)
+LAPTOP, LAP_OFF = _make_laptop()
+SCR_MASK = Image.fromarray((rounded_mask(MAC_SW, MAC_SH, 8)[..., 0] * 255).astype(np.uint8))
+def laptop_with(panel_bgr):
+    im = LAPTOP.copy()
+    scr = Image.fromarray(np.ascontiguousarray(panel_bgr[:, :, ::-1])).convert("RGBA")
+    if scr.size != (MAC_SW, MAC_SH): scr = scr.resize((MAC_SW, MAC_SH), Image.LANCZOS)
+    im.paste(scr, LAP_OFF, SCR_MASK)
+    return im
+
 # ---------------------------------------------------------------- text
 FB = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
 FXB = "/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf"
@@ -314,9 +351,6 @@ def draw_center(d, txt, font, y, fill=(255, 255, 255), stroke=8, sf=(0, 0, 0), a
 
 def hook_overlay(layer, tl):
     d = ImageDraw.Draw(layer)
-    # frame-0 hook line
-    draw_center(d, "REAL-LIFE JARVIS", FONT_HOOK, 250, (255, 255, 255), 9)
-    draw_center(d, "IS HERE", FONT_HOOK, 330, (255, 214, 64), 9)
     # SKYDIVE slam on the word (42.58 src -> 0.96 out)
     ts = 0.92
     if tl >= ts:
@@ -332,6 +366,21 @@ def hook_overlay(layer, tl):
         d = ImageDraw.Draw(layer)
         d.text(((W - w) / 2, y), "SKYDIVE", font=f, fill=(255, 255, 255, int(255 * p)), stroke_width=3, stroke_fill=(120, 210, 255, int(255 * p)))
         draw_center(d, "INTRODUCING", FONT_SMALL, y - 60, (210, 240, 255), 0, alpha=int(255 * p))
+        if tl >= 2.0:
+            q = ease((tl - 2.0) / 0.2)
+            draw_center(d, "real-life JARVIS", FONT_HOOK, 905 + (1 - q) * 20, (255, 214, 64), 9, alpha=int(255 * q))
+
+FONT_COLD = ImageFont.truetype(FB, 104)
+def cold_overlay(layer, which, tl, dur):
+    d = ImageDraw.Draw(layer)
+    if which == 1:
+        draw_center(d, "IT WATCHED ME", FONT_COLD, 860, (255, 255, 255), 12)
+        if tl > 0.55:
+            q = ease((tl - 0.55) / 0.15)
+            draw_center(d, "& DREW ME", FONT_COLD, 975 + (1 - q) * 25, (255, 214, 64), 12, alpha=int(255 * q))
+    else:
+        draw_center(d, "& CLEANED THIS", FONT_COLD, 230, (255, 255, 255), 12)
+        draw_center(d, "IN 1 SECOND", FONT_COLD, 345, (255, 214, 64), 12)
 
 def tag_overlay(d, txt, tl, dur):
     a = int(255 * min(ease(tl / 0.25), ease((dur - tl) / 0.25)))
@@ -374,6 +423,17 @@ for fi in range(f0, f1):
         r = vs.reader("f", spec["src"], start_time(spec, seg, tv0))
         fr = r.get(src_time(spec, seg, tl, tv0, vdur))
         canvas = draw_face(spec, fr, p).astype(np.float32)
+    elif spec["k"] == "screen" and spec.get("mac"):
+        r = vs.reader("s", spec["src"], start_time(spec, seg, tv0))
+        fr = r.get(src_time(spec, seg, tl, tv0, vdur))
+        canvas = bg_from(fr)
+        z0, z1 = spec["mac"]; z = z0 + (z1 - z0) * ease(p)
+        lap = laptop_with(draw_screen_panel(spec, fr, p, MAC_SW, MAC_SH))
+        lw, lh = int(lap.width * z), int(lap.height * z)
+        lap = lap.resize((lw, lh), Image.LANCZOS)
+        base = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8)[:, :, ::-1]).convert("RGBA")
+        base.alpha_composite(lap, ((W - lw) // 2, int(800 - lh * 0.45)))
+        canvas = np.asarray(base.convert("RGB"))[:, :, ::-1].astype(np.float32)
     elif spec["k"] == "screen":
         r = vs.reader("s", spec["src"], start_time(spec, seg, tv0))
         fr = r.get(src_time(spec, seg, tl, tv0, vdur))
@@ -390,8 +450,8 @@ for fi in range(f0, f1):
         canvas[:] = bg_from(frt)
         ptop = draw_screen_panel(top, frt, p, 1080, 1010)
         canvas[0:ptop.shape[0], 0:ptop.shape[1]] = ptop
-        pb = draw_face(bot, frb, p, W, H - 1010)
-        canvas[1010:, :] = pb
+        pb = draw_face(bot, frb, p, W, H - 1010) if bot["k"] == "face" else draw_screen_panel(bot, frb, p, W, H - 1010)
+        canvas[1010:1010 + pb.shape[0], :pb.shape[1]] = pb
         canvas[1004:1016, :] = (64, 214, 255)[::-1]
     # quick white flash on cuts between segments
     since = t - seg["t0"]
@@ -399,6 +459,7 @@ for fi in range(f0, f1):
     layer = Image.fromarray(img).convert("RGBA")
     ov = text_layer(); d = ImageDraw.Draw(ov)
     if seg.get("title") == "hook": hook_overlay(ov, tl); d = ImageDraw.Draw(ov)
+    if seg.get("cold"): cold_overlay(ov, seg["cold"], tl, seg["dur"]); d = ImageDraw.Draw(ov)
     if seg.get("tag"): tag_overlay(d, seg["tag"], tl, seg["dur"])
     draw_caption(d, t)
     layer.alpha_composite(ov)
@@ -413,16 +474,37 @@ for fi in range(f0, f1):
 vs.close(); enc.stdin.close(); enc.wait()
 
 # ---------------------------------------------------------------- audio mix
+COLD_END = sum(s["dur"] for s in segs if s.get("cold"))
+rng = np.random.default_rng(3)
+sfx = np.zeros((int(TOTAL * SR) + SR, 2), np.float32)
+def whoosh(at, d=0.45):
+    n = int(d * SR); x = rng.standard_normal(n).astype(np.float32)
+    env = np.sin(np.linspace(0, np.pi, n)) ** 2
+    f = np.linspace(0.02, 0.35, n)  # rising one-pole lowpass
+    y = np.zeros(n, np.float32); acc = 0
+    for i in range(n): acc += f[i] * (x[i] - acc); y[i] = acc
+    y *= env * 0.9; i0 = max(0, int(at * SR) - n // 2)
+    sfx[i0:i0 + n, 0] += y; sfx[i0:i0 + n, 1] += np.roll(y, 300)
+def boom(at):
+    tt = np.arange(int(0.9 * SR)) / SR
+    y = (np.sin(2 * np.pi * (38 + 70 * np.exp(-tt * 18)) * tt) * np.exp(-tt * 4.5) * 0.9).astype(np.float32)
+    i0 = int(at * SR); sfx[i0:i0 + len(y)] += y[:, None]
+boom(0.0)
+for s in segs[1:3]: whoosh(s["t0"])
+hk = [s for s in segs if s.get("title") == "hook"][0]
+boom(hk["t0"] + 0.92)
+w = wave.open(f"{S}/sfx.wav", "w"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+w.writeframes((np.clip(sfx, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 a0, a1 = f0 / FPS, f1 / FPS
 v = voice[int(a0 * SR):int(a1 * SR)]
 w = wave.open(f"{S}/voice.wav", "w"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((np.clip(v, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 dur = a1 - a0
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{S}/video_only.mp4", "-i", f"{S}/voice.wav",
-                "-ss", f"{a0:.3f}", "-i", f"{S}/music.wav", "-filter_complex",
+                "-ss", f"{a0:.3f}", "-i", f"{S}/music.wav", "-ss", f"{a0:.3f}", "-i", f"{S}/sfx.wav", "-filter_complex",
                 f"[1:a]loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000,aformat=channel_layouts=stereo[v];"
-                f"[2:a]volume=0.16,afade=t=out:st={max(0, dur - 1.5):.2f}:d=1.5,aresample=48000[m];"
-                f"[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[a]",
+                f"[2:a]volume='if(lt(t+{a0:.3f},{COLD_END:.3f}),0.34,0.16)':eval=frame,afade=t=out:st={max(0, dur - 1.5):.2f}:d=1.5,aresample=48000[m];"
+                f"[3:a]volume=0.55,aresample=48000[x];[v][m][x]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.89[a]",
                 "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}",
                 "-movflags", "+faststart", OUT], check=True)
 print("wrote", OUT, file=sys.stderr)
