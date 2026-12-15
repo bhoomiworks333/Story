@@ -11,20 +11,23 @@ SR = 48000
 
 VID = {
     "S19": f"{U}/ef6e8766-1215_19-1.mp4", "S110": f"{U}/c92a2a12-1215_110-1.mp4",
-    "S111b": f"{U}/4cab908f-1215_111-2.mp4", "S112": f"{U}/6861968d-1215_112-1.mp4",
+    "S111b": f"{U}/4cab908f-1215_111-2.mp4", "S111a": f"{U}/07bd296b-1215_111-1.mp4", "S112": f"{U}/6861968d-1215_112-1.mp4",
     "n": f"{U}/7ec7d1ac-n.mp4", "h15": f"{U}/3d3aca18-1215_15-1.mp4",
     "h16": f"{U}/809742ad-1215_16-1.mp4", "h17": f"{U}/077fe5ef-1215_17-1.mp4",
-    "h18": f"{U}/8d34f60e-1215_18-1.mp4",
+    "h18": f"{U}/8d34f60e-1215_18-1.mp4", "st": f"{U}/cbdacc95-st.mp4",
 }
 PRE = {"n": "crop=404:720:352:0,"}  # phone footage boxed in landscape
-WORDS = {"S19": "tr/L_1215_19-1.json", "n": "tr/n.json", "S110": "tr/1215_110-1.json",
-         "S112": "tr/L_1215_112-1.json"}
+WORDS = {"S19": "tr/L_1215_19-1.json", "n": "tr/E_n.json", "S110": "tr/1215_110-1.json",
+         "S112": "tr/L_1215_112-1.json", "st": "tr/st4.json", "h17": "tr/E_h17.json", "h18": "tr/E_h18b.json"}
 FIX = {"skydive": "Skydive", "metallic": "Metallica", "freeform": "Freeform", "kind": "time",
-       "life.": "life", "real": "real-life", "Hey,": "Hey,"}
+       "life.": "life", "real": "real-life", "life": "", "Antarctic": "AlfaStack", "OK,": "Okay,",  "Hey,": "Hey,"}
 
 def load_wav(p):
     w = wave.open(p); return np.frombuffer(w.readframes(10**9), np.int16).astype(np.float32) / 32768
-AUD = {k: load_wav(f"{S}/norm/{k}.wav") for k in ["S19", "S110", "S112", "n"]}
+KEYS = ["S19", "S110", "S112", "n", "st", "h15", "h16", "h17", "h18"]
+AUD = {k: load_wav(f"{S}/orig/{k}.wav") for k in KEYS}   # original audio, levelled
+DET = {k: load_wav(f"{S}/enh/{k}.wav") for k in KEYS}    # cleaned copy, only to find pauses
+AUD["n"] = DET["n"]   # drawing part: cleaned, removes the loud Metallica
 
 def words(key):
     d = json.load(open(f"{S}/{WORDS[key]}"))
@@ -32,7 +35,8 @@ def words(key):
     for s in d["segs"]:
         for a, b, t in s["w"]:
             t = t.strip()
-            out.append([a, b, FIX.get(t, t)])
+            t = FIX.get(t, t)
+            if t: out.append([a, b, t])
     if key == "S19":  # whisper dropped "Jarvis" after "real life"
         i = [k for k, w in enumerate(out) if w[0] > 43.9 and w[2] == "real-life"]
         for k, w in enumerate(out):
@@ -54,53 +58,37 @@ def facesync(src, off, z=(1.0, 1.06)): return dict(k="face", src=src, tm=("sync"
 def screen(src, tm, A, b0, b1=None): return dict(k="screen", src=src, tm=tm, A=A, b0=b0, b1=b1 or b0)
 
 FULL = (0.5, 0.5, 1.0)
+SY = 880                  # split line: screen above, him below
+SA = 1080 / SY
+def sp(top, bot, **kw): return dict(k="split", y=SY, top=top, bot=bot, **kw)
+def scr(src, tm, b0, b1=None): return screen(src, tm, SA, b0, b1)
 EDL = [
-    # COLD OPEN: payoff first (no voice)
-    dict(a=None, dur=1.9, vis=[(None, dict(k="split",
-         top=screen("S110", ("free", 43.4, 1.0), 1080 / 1010, (0.6, 0.42, 0.44), (0.6, 0.42, 0.40)),
-         bot=screen("S110", ("fit", 58.5, 73.0), 1080 / 910, (0.515, 0.5, 0.52))))], cold=1),
-    dict(a=None, dur=1.2, vis=[(None, dict(screen("S19", ("fit", 62.7, 64.7), 1.54, FULL), mac=(1.0, 1.08)))], cold=2),
-    # HOOK
-    dict(a=("S19", 41.62, 46.62), vis=[(None, face("h18", 18.6, (1.12, 1.0)))], title="hook"),
-    # desktop
-    dict(a=("S19", 58.80, 65.85), vis=[(None, dict(screen("S19", ("sync", 0), 1.54, FULL, (0.56, 0.5, 0.86)), mac=(0.86, 1.0)))]),
-    dict(a=("S19", 65.80, 67.55), vis=[(None, screen("S19", ("sync", 0), 1.15, (0.58, 0.5, 0.62), (0.4, 0.3, 0.5)))]),
-    dict(a=("n", 2.10, 6.15), vis=[(None, screen("S110", ("free", 8.6, 1.0), 1.1, (0.38, 0.5, 0.7), (0.34, 0.42, 0.56)))]),
-    # freeform ask
-    dict(a=("n", 23.25, 26.10), vis=[(None, facesync("n", 0))]),
-    dict(a=("n", 26.10, 29.40), vis=[(None, dict(screen("S110", ("free", 27.2, 1.0), 1.54, FULL, (0.45, 0.35, 0.8)), mac=(0.9, 1.04)))]),
-    dict(a=("n", 30.10, 32.55), vis=[(None, screen("S110", ("free", 42.0, 1.0), 1.0, (0.55, 0.45, 0.6), (0.6, 0.4, 0.42)))]),
-    # wow: drawing timelapse + reaction
-    dict(a=("n", 40.25, 45.95), vis=[(None, dict(k="split",
-         top=screen("S110", ("fit", 55.5, 72.5), 1080 / 1010, (0.515, 0.49, 0.5)),
-         bot=facesync("n", 0, (1.0, 1.08))))], tag="It drew him. Live."),
-    dict(a=("S110", 68.75, 70.45), vis=[(None, screen("S110", ("free", 72.5, 1.0), 1.0, (0.515, 0.49, 0.42), (0.515, 0.45, 0.33)))]),
-    # calendar
-    dict(a=("S112", 15.66, 21.10), trim=True, vis=[(None, dict(screen("S112", ("free", 8.0, 1.0), 1.54, FULL, (0.56, 0.5, 0.85)), mac=(0.88, 1.02)))]),
-    dict(a=("S112", 21.40, 22.15), vis=[(None, screen("S112", ("free", 29.6, 1.0), 1.4, (0.6, 0.62, 0.6), (0.58, 0.78, 0.42)))]),
-    dict(a=("S112", 29.00, 34.98), trim=True, vis=[(None, screen("S112", ("free", 30.4, 1.0), 1.4, (0.58, 0.78, 0.42), (0.575, 0.8, 0.36)))]),
-    # pitch
-    dict(a=("S112", 39.90, 47.40), trim=True, vis=[(None, face("h16", 4.0))]),
-    dict(a=("S112", 47.62, 55.35), trim=True, vis=[
-        (1.9, screen("S19", ("free", 56.5, 1.0), 1.15, (0.5, 0.5, 0.8), (0.55, 0.5, 0.7))),
-        (1.5, screen("S19", ("free", 63.3, 1.0), 1.15, (0.55, 0.5, 0.7), (0.5, 0.5, 0.8))),
-        (1.6, screen("S110", ("free", 66.0, 2.0), 1.0, (0.515, 0.49, 0.42))),
-        (None, screen("S112", ("free", 30.5, 1.0), 1.4, (0.575, 0.8, 0.4)))]),
-    dict(a=("S112", 55.30, 58.05), trim=True, vis=[(None, screen("S111b", ("free", 8.0, 1.0), 1.15, (0.5, 0.45, 0.75), (0.5, 0.45, 0.6)))]),
-    dict(a=("S112", 58.35, 63.50), trim=True, vis=[(None, face("h15", 1.0))]),
-    dict(a=("S112", 77.50, 79.40), vis=[(None, screen("S19", ("fit", 62.6, 65.2), 1.15, (0.55, 0.5, 0.6), (0.5, 0.5, 0.8)))]),
+    dict(a=("st", 6.0, 8.3), vis=[(None, facesync("st", 0, (1.0, 1.0)))]),
+    dict(a=("st", 9.9, 16.05), vis=[(None, facesync("st", 0, (1.0, 1.08)))]),
+    dict(a=("st", 16.05, 21.05), vis=[(None, facesync("st", 0, (1.08, 1.15)))], title="hook"),
+    dict(a=("st", 21.05, 22.6), vis=[(None, facesync("st", 0, (1.12, 1.0)))]),
+    # split: screen on top, him below
+    dict(a=("st", 33.2, 34.60), vis=[(None, sp(scr("S19", ("sync", 25.53), (0.5, 0.5, 0.75)), facesync("st", 0, (1.0, 1.04))))]),
+    dict(a=("S19", 60.13, 65.85), vis=[(None, sp(scr("S19", ("sync", 0), (0.5, 0.5, 0.75), (0.56, 0.5, 0.58)), face("h17", 8.0)))]),
+    dict(a=("n", 23.25, 32.55), trim=True, vis=[
+        (3.6, sp(scr("S110", ("free", 29.0, 0.7), (0.5, 0.45, 0.8), (0.45, 0.4, 0.6)), facesync("n", 0, (1.0, 1.03)))),
+        (None, sp(scr("S110", ("free", 38.6, 1.45), (0.5, 0.5, 0.75), (0.5, 0.48, 0.55)), facesync("n", 0, (1.03, 1.06))))]),
+    dict(a=("n", 40.25, 45.95), vis=[(None, sp(scr("S110", ("fit", 55.5, 72.5), (0.515, 0.5, 0.55)), facesync("n", 0, (1.0, 1.08))))], tag="It drew him. Live."),
+    dict(a=("S112", 15.66, 22.15), trim=True, vis=[(None, sp(scr("S112", ("sync", 0), (0.55, 0.5, 0.8), (0.6, 0.5, 0.6)), face("h17", 26.0)))]),
+    dict(a=("S112", 29.00, 34.98), trim=True, vis=[(None, sp(scr("S112", ("free", 30.4, 1.0), (0.58, 0.78, 0.45), (0.575, 0.8, 0.38)), face("h16", 2.0)))]),
+    dict(a=("S112", 36.50, 39.25), vis=[(None, sp(scr("S112", ("free", 31.5, 1.0), (0.575, 0.8, 0.38), (0.575, 0.8, 0.45)), face("h18", 11.0)))]),
 ]
-TAIL = 1.2
+TAIL = 4.2
 
 # ---------------------------------------------------------------- audio trim
 def speech_spans(key, a, b, trim):
     if not trim: return [(a, b)]
-    x = AUD[key][int(a * SR):int(b * SR)]
+    x = DET[key][int(a * SR):int(b * SR)]
     hop = int(.02 * SR); n = len(x) // hop
     e = 20 * np.log10(np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(1)) + 1e-6)
     thr = max(np.percentile(e, 90) - 22, -48)
     m = e > thr
-    pad = 6  # 120ms
+    pad = 8  # 160ms
     mm = m.copy()
     for k in range(1, pad + 1): mm[k:] |= m[:-k]; mm[:-k] |= m[k:]
     spans = []; i = 0
@@ -112,7 +100,7 @@ def speech_spans(key, a, b, trim):
         else: i += 1
     merged = []
     for s in spans:
-        if merged and s[0] - merged[-1][1] < 0.28: merged[-1][1] = s[1]
+        if merged and s[0] - merged[-1][1] < 0.55: merged[-1][1] = s[1]
         else: merged.append(s)
     return [tuple(s) for s in merged if s[1] - s[0] > 0.1]
 
@@ -159,6 +147,7 @@ for s in segs:
                 caps.append([s["t0"] + acc + max(0, ws_ - a), s["t0"] + acc + min(b, w[1]) - a, w[2]])
         acc += b - a
 caps.sort()
+caps[-1][2] = caps[-1][2].rstrip(",") + ("" if caps[-1][2][-1:] in ".?!" else ".")
 # group into chunks of <=3 words / 18 chars, break on punctuation
 groups = []; cur = []
 for w in caps:
@@ -176,6 +165,7 @@ for i, g in enumerate(groups):
     g.append(end)
 
 # ---------------------------------------------------------------- video readers
+BLUR = {"S111a": [(25.6, 60.0, (0.33, 0.28, 0.82, 0.74))], "S112": [(18.5, 23.5, (0.36, 0.1, 0.78, 0.97))]}  # saved emails on sign-in
 class Reader:
     def __init__(self, src, t0, w=None, h=None):
         self.t0 = t0; self.src = src
@@ -196,6 +186,13 @@ class Reader:
             buf = self.p.stdout.read(self.w * self.h * 3)
             if len(buf) < self.w * self.h * 3: break
             self.frame = np.frombuffer(buf, np.uint8).reshape(self.h, self.w, 3); self.idx += 1
+        st = max(0, self.t0) + self.idx / FPS
+        for b0, b1, (x0, y0, x1, y1) in BLUR.get(self.src, []):
+            if b0 <= st <= b1 and self.frame is not None:
+                f = self.frame.copy(); H_, W_ = f.shape[:2]
+                xa, xb, ya, yb = int(x0 * W_), int(x1 * W_), int(y0 * H_), int(y1 * H_)
+                f[ya:yb, xa:xb] = cv2.GaussianBlur(cv2.resize(f[ya:yb, xa:xb], (16, 8)), (0, 0), 2).repeat(1, 0).repeat(1, 1) if False else cv2.resize(cv2.resize(f[ya:yb, xa:xb], (12, 6), interpolation=cv2.INTER_AREA), (xb - xa, yb - ya), interpolation=cv2.INTER_CUBIC)
+                return f
         return self.frame
     def close(self):
         self.p.stdout.close(); self.p.kill()
@@ -325,6 +322,7 @@ FONT_SMALL = ImageFont.truetype(FXB, 40)
 
 def text_layer(): return Image.new("RGBA", (W, H), (0, 0, 0, 0))
 
+CAP_Y = [1390]
 def draw_caption(d, t):
     for g in groups:
         end = g[-1]
@@ -333,7 +331,7 @@ def draw_caption(d, t):
             txt = [w[2] for w in ws]
             sizes = [d.textlength(x + " ", font=FONT_CAP) for x in txt]
             total = sum(sizes) - d.textlength(" ", font=FONT_CAP)
-            x = (W - total) / 2; y = 1390
+            x = (W - total) / 2; y = CAP_Y[0]
             pop = ease((t - ws[0][0]) / 0.12)
             for w, sz in zip(ws, sizes):
                 active = w[0] <= t
@@ -352,25 +350,30 @@ def draw_center(d, txt, font, y, fill=(255, 255, 255), stroke=8, sf=(0, 0, 0), a
 def hook_overlay(layer, tl):
     d = ImageDraw.Draw(layer)
     # SKYDIVE slam on the word (42.58 src -> 0.96 out)
-    ts = 0.92
+    ts = 1.09
     if tl >= ts:
         p = ease((tl - ts) / 0.22)
         sc = 1.35 - 0.35 * p
         f = ImageFont.truetype(FB, int(190 * sc))
         glow = text_layer(); gd = ImageDraw.Draw(glow)
         w = gd.textlength("SKYDIVE", font=f)
-        y = 760 - 95 * sc
+        y = 430 - 95 * sc
         gd.text(((W - w) / 2, y), "SKYDIVE", font=f, fill=(90, 200, 255, int(255 * p)))
         glow = glow.filter(ImageFilter.GaussianBlur(26))
         layer.alpha_composite(glow); layer.alpha_composite(glow)
         d = ImageDraw.Draw(layer)
         d.text(((W - w) / 2, y), "SKYDIVE", font=f, fill=(255, 255, 255, int(255 * p)), stroke_width=3, stroke_fill=(120, 210, 255, int(255 * p)))
         draw_center(d, "INTRODUCING", FONT_SMALL, y - 60, (210, 240, 255), 0, alpha=int(255 * p))
-        if tl >= 2.0:
-            q = ease((tl - 2.0) / 0.2)
-            draw_center(d, "real-life JARVIS", FONT_HOOK, 905 + (1 - q) * 20, (255, 214, 64), 9, alpha=int(255 * q))
+        if False:
+            q = 0
+            draw_center(d, "real-life JARVIS", FONT_HOOK, 575 + (1 - q) * 20, (255, 214, 64), 9, alpha=int(255 * q))
 
 FONT_COLD = ImageFont.truetype(FB, 104)
+def walkin_overlay(layer, tl):
+    d = ImageDraw.Draw(layer)
+    draw_center(d, "REAL-LIFE JARVIS", FONT_COLD, 260, (255, 255, 255), 12)
+    q = ease((tl - 0.25) / 0.2)
+    draw_center(d, "IS HERE", FONT_COLD, 380 + (1 - q) * 20, (255, 214, 64), 12, alpha=int(255 * q))
 def cold_overlay(layer, which, tl, dur):
     d = ImageDraw.Draw(layer)
     if which == 1:
@@ -389,6 +392,50 @@ def tag_overlay(d, txt, tl, dur):
     d.rounded_rectangle([x - 30, y - 16, x + w + 30, y + 66], 40, fill=(255, 214, 64, a))
     d.text((x, y), txt, font=FONT_TAG, fill=(10, 10, 10, a))
 
+FONT_CTA = ImageFont.truetype(FB, 92)
+FONT_CMT = ImageFont.truetype(FXB, 50)
+FONT_CMTN = ImageFont.truetype(FB, 36)
+IDEAS = ["Book my flight to Goa", "Reply to all my emails", "Order my dinner"]
+_ctabg = {}
+def cta_frame(last, tt):
+    if "bg" not in _ctabg:
+        b = cv2.GaussianBlur(last, (0, 0), 28).astype(np.float32) * 0.38
+        _ctabg["bg"] = b
+    p = ease(tt / 0.35)
+    base = last.astype(np.float32) * (1 - p) + _ctabg["bg"] * p
+    layer = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).convert("RGBA")
+    ov = text_layer(); d = ImageDraw.Draw(ov)
+    q = ease((tt - 0.15) / 0.3)
+    draw_center(d, "What should it", FONT_CTA, 560 + (1 - q) * 30, (255, 255, 255), 0, alpha=int(255 * q))
+    draw_center(d, "do next?", FONT_CTA, 665 + (1 - q) * 30, (255, 214, 64), 0, alpha=int(255 * q))
+    # comment card
+    c = ease((tt - 0.45) / 0.3)
+    if c > 0:
+        a = int(255 * c); y0 = 860 + (1 - c) * 60
+        x0, x1 = 90, W - 90
+        d.rounded_rectangle([x0, y0, x1, y0 + 190], 38, fill=(255, 255, 255, a))
+        d.ellipse([x0 + 34, y0 + 40, x0 + 134, y0 + 140], fill=(153, 110, 255, a))
+        d.text((x0 + 160, y0 + 34), "you", font=FONT_CMTN, fill=(120, 120, 130, a))
+        k = min(len(IDEAS) - 1, int(max(0, tt - 0.75) / 1.15)); lt = max(0, tt - 0.75) - k * 1.15
+        txt = IDEAS[k]; n = int(min(1, lt / 0.6) * len(txt))
+        shown = txt[:n] + ("|" if int(tt * 3) % 2 == 0 or n < len(txt) else "")
+        d.text((x0 + 160, y0 + 86), shown, font=FONT_CMT, fill=(20, 20, 25, a))
+        # heart pops when typed
+        if n == len(txt):
+            hp = ease((lt - 0.6) / 0.15); r = 26 * hp; cx, cy = x1 - 70, y0 + 112
+            if r > 1:
+                d.ellipse([cx - r, cy - r * 0.9, cx, cy + r * 0.1], fill=(255, 60, 90, a))
+                d.ellipse([cx, cy - r * 0.9, cx + r, cy + r * 0.1], fill=(255, 60, 90, a))
+                d.polygon([(cx - r, cy - r * 0.3), (cx + r, cy - r * 0.3), (cx, cy + r)], fill=(255, 60, 90, a))
+    # bottom line + bouncing arrow
+    b = ease((tt - 0.9) / 0.3)
+    if b > 0:
+        draw_center(d, "COMMENT BELOW", FONT_TAG, 1170, (255, 255, 255), 0, alpha=int(255 * b))
+        ay = 1260 + 14 * abs(np.sin(tt * 5)); ax = W / 2
+        d.polygon([(ax - 34, ay), (ax + 34, ay), (ax, ay + 38)], fill=(255, 214, 64, int(255 * b)))
+    layer.alpha_composite(ov)
+    return np.asarray(layer.convert("RGB"))
+
 # ---------------------------------------------------------------- render loop
 nfr = int(TOTAL * FPS)
 f0, f1 = 0, nfr
@@ -405,7 +452,7 @@ for fi in range(f0, f1):
     for s in segs:
         if s["t0"] <= t < s["t0"] + s["dur"]: seg = s
     if seg is None:  # tail: hold last frame, fade
-        img = last.copy(); k = 1 - ease((t - T) / TAIL) * 0.0
+        img = cta_frame(last, t - T)
         enc.stdin.write(np.ascontiguousarray(img).tobytes()); continue
     tl = t - seg["t0"]
     # pick visual
@@ -419,6 +466,7 @@ for fi in range(f0, f1):
     if cur_seg != key:
         vs.close(); cur_seg = key
     p = (tl - tv0) / max(vdur, 1e-3)
+    CAP_Y[0] = 1390
     if spec["k"] == "face":
         r = vs.reader("f", spec["src"], start_time(spec, seg, tv0))
         fr = r.get(src_time(spec, seg, tl, tv0, vdur))
@@ -446,19 +494,22 @@ for fi in range(f0, f1):
         rt = vs.reader("s", top["src"], start_time(top, seg, tv0))
         rb = vs.reader("f", bot["src"], start_time(bot, seg, tv0))
         frt = rt.get(src_time(top, seg, tl, tv0, vdur)); frb = rb.get(src_time(bot, seg, tl, tv0, vdur))
+        sy = spec.get("y", 1010)
         canvas = np.zeros((H, W, 3), np.float32)
-        canvas[:] = bg_from(frt)
-        ptop = draw_screen_panel(top, frt, p, 1080, 1010)
+        canvas[:] = bg_from(frb if bot["k"] == "screen" else frt)
+        ptop = draw_face(top, frt, p, W, sy) if top["k"] == "face" else draw_screen_panel(top, frt, p, W, sy)
         canvas[0:ptop.shape[0], 0:ptop.shape[1]] = ptop
-        pb = draw_face(bot, frb, p, W, H - 1010) if bot["k"] == "face" else draw_screen_panel(bot, frb, p, W, H - 1010)
-        canvas[1010:1010 + pb.shape[0], :pb.shape[1]] = pb
-        canvas[1004:1016, :] = (64, 214, 255)[::-1]
+        pb = draw_face(bot, frb, p, W, H - sy) if bot["k"] == "face" else draw_screen_panel(bot, frb, p, W, H - sy)
+        canvas[sy:sy + pb.shape[0], :pb.shape[1]] = pb
+        canvas[sy - 5:sy + 5, :] = (255, 255, 255)
+        CAP_Y[0] = sy - 50
     # quick white flash on cuts between segments
     since = t - seg["t0"]
     img = np.clip(canvas, 0, 255).astype(np.uint8)[:, :, ::-1]
     layer = Image.fromarray(img).convert("RGBA")
     ov = text_layer(); d = ImageDraw.Draw(ov)
     if seg.get("title") == "hook": hook_overlay(ov, tl); d = ImageDraw.Draw(ov)
+    if seg.get("title") == "walkin": walkin_overlay(ov, tl); d = ImageDraw.Draw(ov)
     if seg.get("cold"): cold_overlay(ov, seg["cold"], tl, seg["dur"]); d = ImageDraw.Draw(ov)
     if seg.get("tag"): tag_overlay(d, seg["tag"], tl, seg["dur"])
     draw_caption(d, t)
@@ -490,9 +541,8 @@ def boom(at):
     y = (np.sin(2 * np.pi * (38 + 70 * np.exp(-tt * 18)) * tt) * np.exp(-tt * 4.5) * 0.9).astype(np.float32)
     i0 = int(at * SR); sfx[i0:i0 + len(y)] += y[:, None]
 boom(0.0)
-for s in segs[1:3]: whoosh(s["t0"])
 hk = [s for s in segs if s.get("title") == "hook"][0]
-boom(hk["t0"] + 0.92)
+boom(hk["t0"] + 1.09)
 w = wave.open(f"{S}/sfx.wav", "w"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((np.clip(sfx, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 a0, a1 = f0 / FPS, f1 / FPS
@@ -502,9 +552,9 @@ w.writeframes((np.clip(v, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 dur = a1 - a0
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{S}/video_only.mp4", "-i", f"{S}/voice.wav",
                 "-ss", f"{a0:.3f}", "-i", f"{S}/music.wav", "-ss", f"{a0:.3f}", "-i", f"{S}/sfx.wav", "-filter_complex",
-                f"[1:a]loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000,aformat=channel_layouts=stereo[v];"
-                f"[2:a]volume='if(lt(t+{a0:.3f},{COLD_END:.3f}),0.34,0.16)':eval=frame,afade=t=out:st={max(0, dur - 1.5):.2f}:d=1.5,aresample=48000[m];"
-                f"[3:a]volume=0.55,aresample=48000[x];[v][m][x]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.89[a]",
+                f"[1:a]loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000,aformat=channel_layouts=stereo,asplit=2[v][sc];"
+                f"[2:a]volume=0.10,afade=t=out:st={max(0, dur - 1.5):.2f}:d=1.5,aresample=48000,aformat=channel_layouts=stereo[m0];[m0][sc]sidechaincompress=threshold=0.015:ratio=12:attack=40:release=450[m];"
+                f"[3:a]volume=0.55,aresample=48000[x];[v][m][x]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.8:level=disabled[a]",
                 "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}",
                 "-movflags", "+faststart", OUT], check=True)
 print("wrote", OUT, file=sys.stderr)
