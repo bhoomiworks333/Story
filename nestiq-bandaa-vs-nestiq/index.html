@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>बंदा vs NestIQ</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    --paper: #f4f2ec; --card: #fbfaf7; --ink: #16150f; --ink2: #4b4840; --ink3: #69655c;
+    --line: #d6d2c7; --line2: #b9b4a8; --green: #059669; --green2: #047857; --red: #dc2626;
+    --sans: "Geist", "Noto Sans Devanagari", system-ui, sans-serif; --mono: "Geist Mono", "Geist", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); font-family: var(--sans); color: var(--ink); }
+  #v { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--paper);
+       background-image: linear-gradient(rgba(22,21,15,.05) 2px, transparent 2px), linear-gradient(90deg, rgba(22,21,15,.05) 2px, transparent 2px);
+       background-size: 60px 60px; }
+  .sc { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; }
+  .mono { font-family: var(--mono); letter-spacing: .04em; }
+  .tag { position: absolute; left: 48px; top: 150px; font-family: var(--mono); font-size: 26px; color: var(--ink3); letter-spacing: .06em; }
+  .card { background: var(--card); border: 3px solid var(--line); border-radius: 14px; box-shadow: 0 2px 0 var(--line), 0 40px 80px -50px rgba(22,21,15,.55); }
+  .chip { display: inline-block; background: #fff; border: 3px solid var(--line2); border-radius: 12px; padding: 10px 22px; font-weight: 700; }
+  b { color: var(--green); font-weight: 800; }
+  /* captions: one white box, middle of the lower half */
+  #cap { position: absolute; left: 0; right: 0; top: 1440px; text-align: center; z-index: 50; }
+  #cap .pill { display: inline-block; background: #fff; color: var(--ink); border-radius: 16px; padding: 16px 32px; font-size: 58px; font-weight: 700;
+               line-height: 1.25; box-shadow: 0 2px 0 var(--line), 0 18px 40px -18px rgba(22,21,15,.5); max-width: 980px; }
+  #cap .pill:empty { display: none; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 60; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="v"><div id="cap"></div><div id="flash"></div></div>
+<audio id="audio" src="mix.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script>
+// ---------- helpers: everything is drawn from t alone ----------
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeIn = p => p * p * p;
+const easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const spring = p => p <= 0 ? 0 : p >= 1 ? 1 : 1 - Math.exp(-6 * p) * Math.cos(9 * p * (1 - p));
+const lerp = (a, b, p) => a + (b - a) * p;
+const rng = s => () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+const $ = id => document.getElementById(id);
+const L = (c, i = 0) => LINES[c][i];               // voice line start (0) / end (1)
+const V = $('v');
+const SVGNS = 'http://www.w3.org/2000/svg';
+const GREEN = '#059669', INK = '#16150f', RED = '#dc2626';
+const LOGO = s => `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><defs><clipPath id="lc${s}"><rect x="4" y="4" width="56" height="56" rx="13"/></clipPath>
+  <linearGradient id="lg${s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea573"/><stop offset="1" stop-color="#047857"/></linearGradient></defs>
+  <g clip-path="url(#lc${s})"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg${s})"/></g></svg>`;
+
+// laser machine, front view (reused in three scenes). Head x is set by id.
+function machine(id, x, y, w) {
+  const h = w * 0.5;
+  return `<g id="${id}" transform="translate(${x} ${y})">
+    <rect x="${w*.06}" y="${h*.62}" width="${w*.88}" height="${h*.34}" rx="10" fill="#e4e1d9" stroke="${INK}" stroke-width="5"/>
+    <rect x="${w*.1}" y="${h*.96}" width="${w*.06}" height="${h*.1}" fill="${INK}"/><rect x="${w*.84}" y="${h*.96}" width="${w*.06}" height="${h*.1}" fill="${INK}"/>
+    <rect x="${w*.03}" y="${h*.56}" width="${w*.94}" height="${h*.07}" rx="4" fill="#fbfaf7" stroke="${INK}" stroke-width="5"/>
+    <rect id="${id}-sheet" x="${w*.08}" y="${h*.52}" width="${w*.84}" height="${h*.04}" fill="#cfd4d9" stroke="#8b929a" stroke-width="3"/>
+    <rect x="${w*.02}" y="${h*.08}" width="${w*.06}" height="${h*.5}" rx="6" fill="#ebe8e1" stroke="${INK}" stroke-width="5"/>
+    <rect x="${w*.92}" y="${h*.08}" width="${w*.06}" height="${h*.5}" rx="6" fill="#ebe8e1" stroke="${INK}" stroke-width="5"/>
+    <rect x="${w*.02}" y="${h*.04}" width="${w*.96}" height="${h*.1}" rx="8" fill="#fbfaf7" stroke="${INK}" stroke-width="5"/>
+    <g id="${id}-head"><rect x="-34" y="${h*.12}" width="68" height="${h*.2}" rx="8" fill="${INK}"/>
+      <path d="M-18 ${h*.32} L18 ${h*.32} L6 ${h*.48} L-6 ${h*.48} Z" fill="#4b4840"/>
+      <circle id="${id}-glow" cx="0" cy="${h*.53}" r="16" fill="#fff6c4" opacity="0"/></g>
+    <rect x="${w*.12}" y="${h*.72}" width="${w*.2}" height="${h*.12}" rx="6" fill="#fbfaf7" stroke="${INK}" stroke-width="4"/>
+    <circle id="${id}-lamp" cx="${w*.8}" cy="${h*.78}" r="${h*.05}" fill="#9aa1a9" stroke="${INK}" stroke-width="4"/>
+  </g>`;
+}
+// sparks under a cutting head (screen-space particles from a seed)
+function sparks(t, n, seed) {
+  const r = rng(seed); let s = '';
+  for (let i = 0; i < n; i++) {
+    const born = r() * 0.4, life = 0.25 + r() * 0.3, a = Math.PI * (0.15 + r() * 0.7), v = 260 + r() * 420;
+    const age = ((t + born) % 0.55) / life; if (age > 1) continue;
+    const x = Math.cos(a) * v * age * (r() > .5 ? 1 : -1) * 0.6, y = -Math.sin(a) * v * age * 0.5 + 520 * age * age;
+    s += `<line x1="${x}" y1="${y}" x2="${x * 0.9}" y2="${y - 10}" stroke="${r() > .5 ? '#ffb020' : '#fff1a8'}" stroke-width="5" stroke-linecap="round" opacity="${1 - age}"/>`;
+  }
+  return s;
+}
+
+const SCENES = [];
+function scene(start, end, html, draw) {
+  const el = document.createElement('div'); el.className = 'sc'; el.innerHTML = html; V.insertBefore(el, $('cap'));
+  SCENES.push({ start, end, el, draw });
+}
+// every scene lands with a small settle: hard cut + 0.22s scale-in
+const land = (lt, el) => { const p = easeOut(prog(lt, 0, 0.22)); el.style.transform = `scale(${1.035 - 0.035 * p})`; };
+
+// ===== 1. CALLOUT: sheet stack, laser head cutting =====
+(() => {
+  const iso = (x, y, z) => [540 + (x - y) * 0.707, 1100 + (x + y) * 0.354 - z];
+  const plate = (z, fill, edge) => {
+    const P = [[-330, -330], [330, -330], [330, 330], [-330, 330]].map(([x, y]) => iso(x, y, z));
+    const B = [[330, -330], [330, 330], [-330, 330]].map(([x, y]) => iso(x, y, z - 16));
+    return `<path d="M${P[1]} L${P[2]} L${P[3]} L${B[2]} L${B[1]} L${B[0]} Z" fill="${edge}" stroke="${INK}" stroke-width="3"/>
+            <path d="M${P.join(' L')} Z" fill="${fill}" stroke="${INK}" stroke-width="3"/>`;
+  };
+  // the part being cut: an L-bracket with a hole, in plate coordinates
+  const cut = [[-200, -200], [120, -200], [120, -60], [-60, -60], [-60, 200], [-200, 200], [-200, -200]];
+  const TOPZ = 6 * 22;
+  const segs = []; let tot = 0;
+  for (let i = 1; i < cut.length; i++) { const d = Math.hypot(cut[i][0] - cut[i-1][0], cut[i][1] - cut[i-1][1]); segs.push(d); tot += d; }
+  const at = p => { let d = p * tot; for (let i = 0; i < segs.length; i++) { if (d <= segs[i]) { const q = d / segs[i]; return [lerp(cut[i][0], cut[i+1][0], q), lerp(cut[i][1], cut[i+1][1], q)]; } d -= segs[i]; } return cut[cut.length - 1]; };
+  let plates = ''; for (let k = 0; k < 7; k++) plates += plate(k * 22, k === 6 ? '#e1e5e9' : ['#d5dade', '#cdd2d7'][k % 2], '#9aa1a9');
+  const html = `<div class="tag">DWG NQ-001 · SHEET STOCK</div>
+    <div class="abs" style="left:60px;right:60px;top:250px;text-align:center"><div id="s1t" style="display:inline-block;background:#fff;border-radius:22px;padding:28px 40px;font-size:96px;font-weight:800;letter-spacing:-.02em;line-height:1.1;box-shadow:0 2px 0 var(--line),0 30px 60px -30px rgba(22,21,15,.5)"><b>Sheet metal</b><br>का काम है?</div></div>
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920">${plates}
+      <path id="s1k" d="" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+      <g id="s1h"></g></svg>`;
+  scene(0, 2.0, html, (lt, el) => {
+    const p = easeInOut(prog(lt, 0.05, 1.95));
+    const n = 60, pts = []; for (let i = 0; i <= n; i++) { const [x, y] = at(p * i / n); pts.push(iso(x, y, TOPZ)); }
+    $('s1k').setAttribute('d', 'M' + pts.join(' L'));
+    const [hx, hy] = pts[pts.length - 1];
+    $('s1h').innerHTML = `<line x1="${hx}" y1="${hy - 160}" x2="${hx}" y2="${hy}" stroke="#ffcf4a" stroke-width="5" opacity=".9"/>
+      <rect x="${hx - 30}" y="${hy - 250}" width="60" height="110" rx="8" fill="${INK}"/><path d="M${hx - 16} ${hy - 140} L${hx + 16} ${hy - 140} L${hx + 5} ${hy - 105} L${hx - 5} ${hy - 105} Z" fill="#4b4840"/>
+      <circle cx="${hx}" cy="${hy}" r="20" fill="#fff6c4"/><circle cx="${hx}" cy="${hy}" r="34" fill="#ffcf4a" opacity=".35"/>
+      <g transform="translate(${hx} ${hy})">${sparks(lt, 26, 7)}</g>`;
+    $('s1t').style.transform = `scale(${1 + 0.02 * Math.sin(lt * 3)})`;
+  });
+})();
+
+// ===== 2. QUESTION: 1110 counter + grid of pieces + ? =====
+(() => {
+  const html = `<div class="tag">QTY CHECK · JOB 1110</div>
+    <div class="abs" style="left:0;right:0;top:300px;text-align:center;white-space:nowrap">
+      <span id="s2n" style="font-size:290px;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums">0</span><span id="s2q" style="display:inline-block;font-size:290px;font-weight:800;color:var(--green);margin-left:20px">?</span>
+      <div class="mono" style="font-size:44px;color:var(--ink3);margin-top:-20px">PIECES</div></div>
+    <canvas id="s2c" class="abs" width="880" height="620" style="left:100px;top:760px"></canvas>
+    <div id="s2h" class="abs card" style="left:220px;right:220px;top:1290px;padding:18px;text-align:center;font-size:48px;font-weight:700;opacity:0">कितनी देर? ⏱</div>`;
+  const cols = 37, rows = 30, cw = 880 / cols, rh = 620 / rows;
+  scene(2.0, 6.4, html, (lt, el, t) => {
+    land(lt, el);
+    const p = easeOut(prog(t, L('01') + 0.75, L('01') + 2.4));
+    const n = Math.round(1110 * p);
+    $('s2n').textContent = n;
+    const q = spring(prog(t, L('01') + 3.0, L('01') + 3.5));
+    $('s2q').style.transform = `scale(${q}) rotate(${(1 - q) * 30}deg)`;
+    const c = $('s2c').getContext('2d'); c.clearRect(0, 0, 880, 620);
+    for (let i = 0; i < n; i++) {
+      const x = (i % cols) * cw, y = Math.floor(i / cols) * rh;
+      c.fillStyle = i % 7 === 0 ? '#cfd4d9' : '#fbfaf7'; c.strokeStyle = '#8f8a80'; c.lineWidth = 1.6;
+      c.beginPath(); c.roundRect(x + 3, y + 3, cw - 6, rh - 6, 3); c.fill(); c.stroke();
+    }
+    $('s2h').style.opacity = prog(t, L('01') + 3.0, L('01') + 3.2);
+  });
+})();
+
+// ===== 3. FRAGMENTS: one person, CAD, one part at a time =====
+(() => {
+  const r = rng(3); let pile = '';
+  for (let i = 0; i < 26; i++) {
+    const x = 700 + r() * 250, y = 560 + r() * 560, w = 40 + r() * 60, h = 30 + r() * 50;
+    pile += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#ebe8e1" stroke="#8f8a80" stroke-width="3" transform="rotate(${r() * 60 - 30} ${x} ${y})"/>`;
+  }
+  const html = `<div class="tag">CAD · MANUAL LAYOUT</div>
+    <div class="abs card" style="left:50px;top:300px;width:980px;height:1050px;overflow:hidden;padding:0">
+      <div style="height:64px;border-bottom:3px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 22px;background:#efede7">
+        <span style="width:18px;height:18px;border-radius:50%;background:#d6d2c7"></span><span style="width:18px;height:18px;border-radius:50%;background:#d6d2c7"></span><span style="width:18px;height:18px;border-radius:50%;background:#d6d2c7"></span>
+        <span class="mono" style="font-size:26px;color:var(--ink2);margin-left:16px">CAD — job_1110.dxf</span></div>
+      <svg width="980" height="986" style="display:block">
+        <rect x="40" y="200" width="600" height="620" fill="#fff" stroke="${INK}" stroke-width="4" stroke-dasharray="14 10"/>
+        <text x="48" y="188" font-family="Geist Mono" font-size="24" fill="#69655c">SHEET 1 · 1500 × 3000</text>
+        <g transform="translate(-50 -300)">${pile}</g>
+        <g id="s3p"></g>
+        <g id="s3cur"><path d="M0,0 L0,64 L17,48 L29,76 L41,71 L29,44 L52,44 Z" fill="${INK}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g>
+        <g id="s3r" opacity="0"><rect x="0" y="0" width="70" height="70" rx="12" fill="${INK}"/><text x="35" y="49" text-anchor="middle" font-family="Geist" font-weight="800" font-size="40" fill="#fff">R</text></g>
+      </svg>
+      <div class="mono" id="s3s" style="position:absolute;left:0;right:0;bottom:0;height:60px;border-top:3px solid var(--line);background:#efede7;display:flex;align-items:center;padding:0 22px;font-size:28px;color:var(--ink2)">PLACED 0 / 1110</div>
+    </div>`;
+  // three drags: from the pile to the sheet, the last one gets rotated
+  const D = [
+    { a: 0.15, from: [760, 380], to: [150, 300], w: 170, h: 110, rot: 0 },
+    { a: 1.15, from: [820, 560], to: [360, 290], w: 150, h: 130, rot: 0 },
+    { a: 2.15, from: [740, 700], to: [210, 480], w: 210, h: 90, rot: 90 },
+  ];
+  scene(6.4, 9.85, html, (lt, el, t) => {
+    land(lt, el);
+    let cx = 900, cy = 900, parts = '', placed = 0, rOp = 0, rx = 0, ry = 0;
+    D.forEach((d, i) => {
+      const toGrab = easeInOut(prog(lt, d.a, d.a + 0.25)), drag = easeInOut(prog(lt, d.a + 0.3, d.a + 0.8));
+      const rot = d.rot ? easeInOut(prog(lt, d.a + 0.85, d.a + 1.15)) * d.rot : 0;
+      const x = lerp(d.from[0], d.to[0], drag), y = lerp(d.from[1], d.to[1], drag);
+      if (lt >= d.a) parts += `<rect x="${-d.w / 2}" y="${-d.h / 2}" width="${d.w}" height="${d.h}" rx="6" fill="${drag >= 1 ? '#fff' : '#f3efe6'}" stroke="${drag > 0 && drag < 1 ? GREEN : INK}" stroke-width="5" transform="translate(${x} ${y}) rotate(${rot})"/>`;
+      if (lt >= d.a && lt < d.a + 1.0) { cx = lerp(cx, x, toGrab); cy = lerp(cy, y, toGrab); if (drag > 0) { cx = x; cy = y; } }
+      if (d.rot && lt >= d.a + 0.8 && lt < d.a + 1.3) { rOp = 1; rx = x + 120; ry = y - 120; }
+      if (drag >= 1) placed++;
+    });
+    $('s3p').innerHTML = parts;
+    $('s3cur').setAttribute('transform', `translate(${cx} ${cy})`);
+    $('s3r').setAttribute('opacity', rOp); $('s3r').setAttribute('transform', `translate(${rx} ${ry})`);
+    $('s3s').textContent = `PLACED ${placed} / 1110`;
+  });
+})();
+
+// ===== 4. TIME: clock spins, the window goes from day to night =====
+(() => {
+  let ticks = ''; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; ticks += `<line x1="${Math.sin(a) * 230}" y1="${-Math.cos(a) * 230}" x2="${Math.sin(a) * 260}" y2="${-Math.cos(a) * 260}" stroke="${INK}" stroke-width="${i % 3 ? 6 : 12}" stroke-linecap="round"/>`; }
+  const r = rng(11); let stars = ''; for (let i = 0; i < 18; i++) stars += `<circle cx="${r() * 560}" cy="${r() * 300}" r="${2 + r() * 3}" fill="#fff"/>`;
+  const html = `<div class="tag">TIME ON LAYOUT</div>
+    <div class="abs" style="left:240px;top:250px;width:600px;height:360px;border:12px solid ${INK};border-radius:10px;overflow:hidden">
+      <svg width="576" height="336" style="display:block"><rect id="s4sky" width="576" height="336" fill="#bfe3f2"/><g id="s4st" opacity="0">${stars}</g>
+        <g id="s4sun"><circle r="54" fill="#ffc83d"/></g><g id="s4moon" opacity="0"><circle r="46" fill="#f4f2ec"/><circle cx="20" cy="-14" r="40" fill="#1e2a44" id="s4mc"/></g>
+        <line x1="288" y1="0" x2="288" y2="336" stroke="${INK}" stroke-width="10"/><line x1="0" y1="168" x2="576" y2="168" stroke="${INK}" stroke-width="10"/></svg></div>
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920"><g transform="translate(540 980)">
+      <circle r="290" fill="#fff" stroke="${INK}" stroke-width="14"/>${ticks}
+      <line id="s4h" x1="0" y1="0" x2="0" y2="-140" stroke="${INK}" stroke-width="22" stroke-linecap="round"/>
+      <line id="s4m" x1="0" y1="0" x2="0" y2="-215" stroke="${GREEN}" stroke-width="12" stroke-linecap="round"/><circle r="20" fill="${INK}"/></g></svg>
+    <div id="s4d" class="abs chip mono" style="left:50%;top:1300px;transform:translateX(-50%);font-size:44px">DAY 1</div>
+    <div id="s4dim" class="abs" style="inset:0;background:#1e2a44;opacity:0;pointer-events:none"></div>`;
+  scene(9.85, 12.55, html, (lt, el, t) => {
+    land(lt, el);
+    const p = prog(lt, 0.1, 2.6), sp = easeIn(prog(lt, 0, 1.2)) * 1.2 + Math.max(0, lt - 1.2);
+    const turns = sp * 2.2;                          // minute hand turns, accelerating
+    $('s4m').setAttribute('transform', `rotate(${turns * 360})`); $('s4h').setAttribute('transform', `rotate(${turns * 30 + 60})`);
+    const sky = (a, b, q) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], q))).join(',')})`;
+    const dusk = [236, 150, 120], day = [191, 227, 242], night = [30, 42, 68];
+    $('s4sky').setAttribute('fill', p < .5 ? sky(day, dusk, p * 2) : sky(dusk, night, (p - .5) * 2));
+    $('s4sun').setAttribute('transform', `translate(${lerp(110, 470, p)} ${100 + Math.pow(p * 1.6, 2) * 160})`);
+    $('s4moon').setAttribute('opacity', prog(p, .6, .85)); $('s4moon').setAttribute('transform', `translate(${lerp(140, 300, prog(p, .6, 1))} ${lerp(260, 110, easeOut(prog(p, .6, 1)))})`);
+    $('s4mc').setAttribute('fill', sky(dusk, night, clamp((p - .5) * 2)));
+    $('s4st').setAttribute('opacity', prog(p, .7, .95));
+    $('s4dim').style.opacity = 0.12 * prog(p, .5, 1);
+    const d2 = t >= L('03') + 1.5;
+    $('s4d').textContent = d2 ? 'DAY 2' : 'DAY 1';
+    $('s4d').style.borderColor = d2 ? RED : '';
+    $('s4d').style.color = d2 ? RED : '';
+    const k = d2 ? spring(prog(t, L('03') + 1.5, L('03') + 1.9)) : 1;
+    $('s4d').style.transform = `translateX(-50%) scale(${0.7 + 0.3 * k})`;
+  });
+})();
+
+// ===== 5. CONSEQUENCE: the machine stands idle =====
+(() => {
+  const html = `<div class="tag">MACHINE 01 · STATUS</div>
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920"><g id="s5g">${machine('m5', 90, 640, 900)}</g><g id="s5dust"></g></svg>
+    <div id="s5i" class="abs" style="left:50%;top:420px;transform:translateX(-50%);background:${RED};color:#fff;font-family:var(--mono);font-weight:700;font-size:96px;padding:12px 44px;border-radius:14px;letter-spacing:.12em">IDLE</div>
+    <div class="abs mono" style="left:0;right:0;top:1240px;text-align:center;font-size:40px;color:var(--ink3)">SHEETS CUT TODAY: <span style="color:${RED}">0</span></div>
+    <div id="s5v" class="abs" style="inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(22,21,15,.45) 100%);opacity:0"></div>`;
+  scene(12.55, 16.9, html, (lt, el, t) => {
+    land(lt, el);
+    $('m5-head').setAttribute('transform', 'translate(450 0)');
+    // dust drifting in the still air
+    const r = rng(5); let d = '';
+    for (let i = 0; i < 40; i++) {
+      const x0 = r() * 1080, y0 = 300 + r() * 1100, sp = 8 + r() * 22, ph = r() * 6;
+      d += `<circle cx="${x0 + Math.sin(lt * .6 + ph) * 30}" cy="${y0 + ((lt * sp) % 120) - 60}" r="${2 + r() * 4}" fill="#8f8a80" opacity="${0.25 + 0.35 * r()}"/>`;
+    }
+    $('s5dust').innerHTML = d;
+    const pulse = 0.5 + 0.5 * Math.sin(lt * 5);
+    $('s5i').style.boxShadow = `0 0 ${20 + 40 * pulse}px rgba(220,38,38,${0.25 + 0.35 * pulse})`;
+    const z = easeInOut(prog(t, L('04c'), L('04c') + 1.6));     // slow push on "बस खड़ी", held in silence
+    el.style.transform = `scale(${1 + 0.06 * z})`; el.style.filter = `saturate(${1 - 0.6 * z})`;
+    $('s5v').style.opacity = z;
+  });
+})();
+
+// ===== 6. TURN: green wipe, clean sheet, NestIQ =====
+(() => {
+  const html = `<div id="s6w" class="abs" style="top:0;bottom:0;width:1300px;left:-1300px;background:var(--green)"></div>
+    <div id="s6l" class="abs" style="left:0;right:0;top:640px;text-align:center"><div style="display:inline-flex;align-items:center;gap:30px">${LOGO(170)}<span style="font-size:140px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div>
+    <div class="mono" style="font-size:36px;color:var(--ink3);margin-top:24px">TRUE-SHAPE NESTING</div></div>`;
+  scene(16.9, 18.15, html, (lt, el) => {
+    const w = easeInOut(prog(lt, 0, 0.5));
+    $('s6w').style.left = `${lerp(-1300, 1080, w)}px`;
+    const l = spring(prog(lt, 0.3, 0.8));
+    $('s6l').style.opacity = prog(lt, 0.25, 0.4); $('s6l').style.transform = `scale(${0.85 + 0.15 * l})`;
+  });
+})();
+
+// ===== 7. SPECIFICS: 103 part types, 1110 pieces, Run all nests =====
+const PARTS = (() => {      // 103 part types whose quantities add up to 1110
+  const base = ['BRACKET_L', 'GUSSET', 'FLANGE', 'BASE_PLATE', 'HEX_SPACER', 'SLIDE_SHOE', 'PIN_WASHER', 'RIB', 'CLAMP', 'COVER', 'HINGE_PLT', 'MOUNT'];
+  const r = rng(21), out = []; let sum = 0;
+  for (let i = 0; i < 103; i++) { const q = 2 + Math.floor(r() * 18); out.push({ n: `${base[i % base.length]}_${(i * 7 + 40) % 300 + 20}`, w: 60 + Math.floor(r() * 900), h: 40 + Math.floor(r() * 500), q }); sum += q; }
+  out[0].q += 1110 - sum; if (out[0].q < 1) { out[1].q += out[0].q - 1; out[0].q = 1; }
+  return out;
+})();
+(() => {
+  const rows = PARTS.map((p, i) => `<div style="display:flex;justify-content:space-between;align-items:center;height:76px;border-bottom:2px solid var(--line);padding:0 24px;font-size:30px">
+     <span class="mono" style="color:var(--ink2);width:70px">${String(i + 1).padStart(3, '0')}</span><span class="mono" style="flex:1;font-weight:600">${p.n}</span>
+     <span class="mono" style="color:var(--ink3);width:230px">${p.w} × ${p.h}</span><span class="mono" style="font-weight:700;width:70px;text-align:right">${p.q}</span></div>`).join('');
+  const html = `<div class="tag">NESTIQ · JOB 1110</div>
+    <div class="abs card" style="left:50px;top:250px;width:980px;height:1110px;overflow:hidden">
+      <div style="height:96px;display:flex;align-items:center;gap:18px;padding:0 24px;border-bottom:3px solid var(--line)">${LOGO(54)}<span style="font-size:40px;font-weight:800">NestIQ</span>
+        <span class="mono" style="margin-left:auto;font-size:24px;color:var(--ink3)">STEEL · 3 MM · LASER</span></div>
+      <div style="display:flex;gap:18px;padding:22px 24px;border-bottom:3px solid var(--line)">
+        <div id="s7a" class="chip" style="font-size:40px"><b>103</b> part types</div><div id="s7b" class="chip" style="font-size:40px"><b>1110</b> pieces</div></div>
+      <div style="position:relative;height:740px;overflow:hidden"><div id="s7l">${rows}</div>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--card))"></div></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:150px;border-top:3px solid var(--line);display:flex;align-items:center;justify-content:center;background:#fff">
+        <div id="s7btn" style="background:var(--ink);color:#fff;font-size:46px;font-weight:800;padding:22px 60px;border-radius:12px">▶ Run all nests</div></div>
+    </div>
+    <svg class="abs" style="left:0;top:0;pointer-events:none" width="1080" height="1920"><circle id="s7rip" cx="540" cy="1285" r="0" fill="none" stroke="${GREEN}" stroke-width="8"/>
+      <g id="s7cur"><path d="M0,0 L0,64 L17,48 L29,76 L41,71 L29,44 L52,44 Z" fill="${INK}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g></svg>`;
+  scene(18.15, 22.85, html, (lt, el, t) => {
+    land(lt, el);
+    const a = spring(prog(t, L('06'), L('06') + 0.4)), b = spring(prog(t, L('06') + 1.64, L('06') + 2.04));
+    $('s7a').style.transform = `scale(${0.6 + 0.4 * a})`; $('s7a').style.opacity = prog(t, L('06'), L('06') + 0.1);
+    $('s7b').style.transform = `scale(${0.6 + 0.4 * b})`; $('s7b').style.opacity = prog(t, L('06') + 1.64, L('06') + 1.74);
+    const sc = easeInOut(prog(lt, 0.4, 3.4)) * (103 * 76 - 700);  // the whole list flies past
+    $('s7l').style.transform = `translateY(${-sc}px)`;
+    const click = L('06') + 3.55;                                   // "NestIQ में"
+    const m = easeInOut(prog(t, click - 0.7, click - 0.05));
+    $('s7cur').setAttribute('transform', `translate(${lerp(900, 560, m)} ${lerp(1650, 1290, m)})`);
+    const pr = t >= click && t < click + 0.15;
+    $('s7btn').style.transform = `scale(${pr ? 0.94 : 1})`; $('s7btn').style.background = t >= click ? 'var(--green)' : 'var(--ink)';
+    const rp = prog(t, click, click + 0.5);
+    $('s7rip').setAttribute('r', 40 + 260 * easeOut(rp)); $('s7rip').setAttribute('opacity', rp > 0 && rp < 1 ? 1 - rp : 0);
+  });
+})();
+
+// ===== 8. SPEED: sheets fill on true shape, timer freezes at 1:08 =====
+(() => {
+  // pre-packed parts per sheet: shelf rows of mixed shapes, then small parts dropped into the gaps
+  const r = rng(33), SH = [];
+  const shapes = (x, y, w, h) => {
+    const k = Math.floor(r() * 4);
+    if (k === 0) return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`;
+    if (k === 1) return `<path d="M${x} ${y}h${w}v${h * .45}h${-w * .55}v${h * .55}h${-w * .45}z"/>`;
+    if (k === 2) return `<circle cx="${x + w / 2}" cy="${y + h / 2}" r="${Math.min(w, h) / 2}"/>`;
+    return `<path d="M${x} ${y + h}L${x + w / 2} ${y}L${x + w} ${y + h}z"/>`;
+  };
+  for (let s = 0; s < 6; s++) {
+    const P = []; let y = 6;
+    while (y < 186) { const h = 26 + r() * 30; let x = 6; while (x < 400) { const w = 24 + r() * 60; if (x + w > 414) break; P.push(shapes(x, y, w, Math.min(h, 194 - y))); x += w + 4; } y += h + 4; }
+    SH.push(P);
+  }
+  const sheets = SH.map((P, s) => `<g transform="translate(${70 + (s % 2) * 480} ${330 + Math.floor(s / 2) * 290})">
+      <rect width="420" height="200" fill="#fff" stroke="${INK}" stroke-width="4"/>
+      <g id="s8s${s}" fill="rgba(5,150,105,.16)" stroke="${GREEN}" stroke-width="2.5">${P.map((d, i) => d.replace('/>', ` data-i="${i}" opacity="0"/>`)).join('')}</g>
+      <text x="0" y="-12" font-family="Geist Mono" font-size="22" fill="#69655c">SHEET ${s + 1}</text></g>`).join('');
+  const html = `<div class="tag">NESTIQ · RUN ALL NESTS</div>
+    <div id="s8ts" class="abs chip" style="left:48px;top:205px;font-size:36px"><b>True shape</b> nesting</div>
+    <div id="s8tm" class="abs chip mono" style="right:48px;top:195px;font-size:58px;padding:8px 24px">⏱ 0:00</div>
+    <div id="s8ff" class="abs mono" style="right:56px;top:300px;font-size:24px;color:var(--ink3)">▶▶ SPED UP</div>
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920">${sheets}</svg>
+    <div id="s8d" class="abs" style="left:0;right:0;top:1240px;text-align:center;opacity:0"><span class="chip" style="font-size:44px;border-color:var(--green)">✓ 1110 / 1110 placed</span></div>`;
+  scene(22.85, 26.5, html, (lt, el, t) => {
+    land(lt, el);
+    const freeze = L('07') + 2.62;                  // "आठ second"
+    const p = prog(t, L('07') + 0.1, freeze);
+    const secs = Math.round(68 * p);
+    $('s8tm').innerHTML = `⏱ ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+    const fr = t >= freeze;
+    $('s8tm').style.borderColor = fr ? GREEN : ''; $('s8tm').style.color = fr ? GREEN : '';
+    $('s8tm').style.transform = `scale(${fr ? 1 + 0.15 * (1 - spring(prog(t, freeze, freeze + 0.4))) + 0.06 : 1})`;
+    $('s8ff').style.opacity = fr ? 0 : 1;
+    $('s8ts').style.opacity = prog(t, L('07'), L('07') + 0.15);
+    SH.forEach((P, s) => {
+      const g = $('s8s' + s), q = clamp(p * 1.15 - s * 0.03), n = Math.round(P.length * q);
+      [...g.children].forEach((c, i) => c.setAttribute('opacity', i < n ? 1 : 0));
+    });
+    $('s8d').style.opacity = prog(t, freeze, freeze + 0.2);
+    $('flash').style.opacity = 0.7 * (1 - prog(t, freeze, freeze + 0.18)) * (t >= freeze ? 1 : 0);
+  });
+})();
+
+// ===== 9. OUTPUT: file flies to the machine, cutting starts =====
+(() => {
+  const html = `<div class="tag">EXPORT · DXF · G-CODE</div>
+    <div id="s9f" class="abs card" style="left:0;top:0;width:250px;padding:20px;text-align:center"><div style="font-size:90px;line-height:1">📄</div>
+      <div class="mono" style="font-size:28px;font-weight:700;margin-top:8px">job_1110.nc</div><div class="mono" style="font-size:22px;color:var(--ink3)">G-CODE</div></div>
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920">${machine('m9', 90, 760, 900)}<g id="s9sp"></g></svg>
+    <div id="s9r" class="abs" style="left:50%;top:600px;transform:translateX(-50%);background:var(--green);color:#fff;font-family:var(--mono);font-weight:700;font-size:72px;padding:10px 40px;border-radius:14px;letter-spacing:.1em;opacity:0">CUTTING</div>`;
+  scene(26.5, 28.85, html, (lt, el, t) => {
+    land(lt, el);
+    const f = easeInOut(prog(lt, 0.15, 0.95));
+    const fx = lerp(120, 560, f), fy = lerp(300, 820, f) - Math.sin(Math.PI * f) * 260;
+    $('s9f').style.transform = `translate(${fx - 125}px, ${fy}px) scale(${1 - 0.6 * f}) rotate(${-8 + 16 * f}deg)`;
+    $('s9f').style.opacity = 1 - prog(lt, 0.9, 1.0);
+    const on = lt >= 1.0;
+    const hx = 450 + Math.sin((lt - 1.0) * 3.2) * 300 * (on ? 1 : 0);
+    $('m9-head').setAttribute('transform', `translate(${hx} 0)`);
+    $('m9-glow').setAttribute('opacity', on ? 1 : 0);
+    $('m9-lamp').setAttribute('fill', on ? GREEN : '#9aa1a9');
+    $('s9sp').innerHTML = on ? `<g transform="translate(${90 + hx} ${760 + 450 * .53})">${sparks(lt, 34, 9)}</g>` : '';
+    $('s9r').style.opacity = on ? 1 : 0; $('s9r').style.transform = `translateX(-50%) scale(${on ? 0.8 + 0.2 * spring(prog(lt, 1.0, 1.4)) : 0.8})`;
+  });
+})();
+
+// ===== 10. HUMAN OUTCOME: the operator walks from the PC to the machine =====
+(() => {
+  const person = `<g id="s10p"><circle cx="0" cy="-250" r="44" fill="#c58c5c" stroke="${INK}" stroke-width="5"/>
+      <path d="M-46 -262 Q0 -320 46 -262 Q30 -286 0 -288 Q-30 -286 -46 -262Z" fill="${INK}"/>
+      <rect x="-50" y="-200" width="100" height="150" rx="26" fill="#2f5d8a" stroke="${INK}" stroke-width="5"/>
+      <line id="s10l1" x1="-20" y1="-56" x2="-20" y2="40" stroke="${INK}" stroke-width="22" stroke-linecap="round"/>
+      <line id="s10l2" x1="20" y1="-56" x2="20" y2="40" stroke="${INK}" stroke-width="22" stroke-linecap="round"/></g>`;
+  const html = `<div class="tag">SHOP FLOOR</div>
+    <div class="abs" style="left:0;right:0;top:250px;text-align:center;white-space:nowrap">
+      <span id="s10a" class="chip" style="font-size:52px">Nesting</span><span style="font-size:52px;margin:0 22px">→</span><span id="s10b" class="chip" style="font-size:52px;border-color:var(--green)"><b>Production</b></span></div>
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920">
+      <g transform="translate(70 900)"><rect x="0" y="0" width="300" height="190" rx="10" fill="#fbfaf7" stroke="${INK}" stroke-width="5"/>
+        <rect x="20" y="20" width="260" height="130" fill="#e7f5ef"/><text x="150" y="105" text-anchor="middle" font-family="Geist" font-weight="800" font-size="42" fill="${GREEN}" id="s10ok" opacity="0">✓ Nested</text>
+        <rect x="130" y="190" width="40" height="60" fill="${INK}"/><rect x="-20" y="250" width="380" height="24" rx="6" fill="#8f8a80"/></g>
+      ${machine('m10', 520, 820, 520)}<g id="s10sp"></g>
+      <line x1="0" y1="1180" x2="1080" y2="1180" stroke="${INK}" stroke-width="5"/>
+      <g id="s10pw">${person}</g></svg>`;
+  scene(28.85, 32.9, html, (lt, el, t) => {
+    land(lt, el);
+    const w = easeInOut(prog(t, L('09') + 1.0, L('09') + 2.6));          // walks on "अब nesting नहीं, production"
+    const x = lerp(440, 720, w), walking = w > 0 && w < 1;
+    const sw = walking ? Math.sin(t * 14) * 28 : 0;
+    $('s10pw').setAttribute('transform', `translate(${x} ${1140 + (walking ? -Math.abs(Math.sin(t * 14)) * 10 : 0)})`);
+    $('s10l1').setAttribute('x2', -20 + sw); $('s10l2').setAttribute('x2', 20 - sw);
+    $('s10ok').setAttribute('opacity', prog(t, L('09') + 1.1, L('09') + 1.3));
+    const strike = prog(t, L('09') + 1.1, L('09') + 1.4);
+    $('s10a').style.textDecoration = strike > 0 ? 'line-through' : 'none'; $('s10a').style.opacity = 1 - 0.55 * strike;
+    const b = spring(prog(t, L('09') + 2.27, L('09') + 2.7));
+    $('s10b').style.transform = `scale(${1 + 0.15 * Math.sin(Math.PI * clamp(b))})`;
+    const hx = 260 + Math.sin(lt * 3) * 170;
+    $('m10-head').setAttribute('transform', `translate(${hx} 0)`); $('m10-glow').setAttribute('opacity', 1); $('m10-lamp').setAttribute('fill', GREEN);
+    $('s10sp').innerHTML = `<g transform="translate(${520 + hx} ${820 + 260 * .53}) scale(.6)">${sparks(lt, 22, 13)}</g>`;
+  });
+})();
+
+// ===== 11. OFFER + CTA =====
+(() => {
+  const html = `<div class="abs" style="left:0;right:0;top:240px;text-align:center"><div style="display:inline-flex;align-items:center;gap:26px">${LOGO(130)}<span style="font-size:118px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div></div>
+    <div id="s11o" class="abs" style="left:0;right:0;top:500px;text-align:center"><span class="chip" style="font-size:58px;padding:18px 34px">हर महीने <b>15 nests free</b></span></div>
+    <div id="s11c" class="abs" style="left:110px;right:110px;top:700px;background:var(--ink);color:#fff;border-radius:22px;padding:36px;text-align:center;font-size:84px;font-weight:800;opacity:0">Comment <span style="color:#34d399">NEST</span> 👇</div>
+    <div class="abs mono" style="left:0;right:0;top:960px;text-align:center;font-size:64px;font-weight:700;color:var(--ink)">nestiq.si</div>
+    <div class="abs mono" style="left:0;right:0;top:1070px;text-align:center;font-size:28px;color:var(--ink3)">Free plan: up to 100 parts per project</div>`;
+  scene(32.9, END + 1, html, (lt, el, t) => {
+    land(lt, el);
+    const o = spring(prog(t, L('10'), L('10') + 0.45));
+    $('s11o').style.transform = `scale(${0.7 + 0.3 * o})`; $('s11o').style.opacity = prog(t, L('10'), L('10') + 0.1);
+    const c = spring(prog(t, L('10') + 1.94, L('10') + 2.4));
+    $('s11c').style.opacity = prog(t, L('10') + 1.94, L('10') + 2.04); $('s11c').style.transform = `scale(${0.75 + 0.25 * c})`;
+  });
+})();
+
+// ---------- captions ----------
+function caption(t) {
+  const c = CAPS.find((c, i) => i > 0 && t >= c.s && t < Math.min(c.e + 0.3, (CAPS[i + 1] || { s: 1e9 }).s));  // line 0 is the on-screen hook
+  const p = c ? easeOut(prog(t, c.s, c.s + 0.15)) : 0;
+  $('cap').innerHTML = c ? `<div class="pill" style="opacity:${p};transform:translateY(${(1 - p) * 14}px)">${c.t}</div>` : '';
+}
+
+function seek(t) {
+  $('flash').style.opacity = 0;
+  SCENES.forEach(s => {
+    const on = t >= s.start && t < s.end;
+    s.el.style.display = on ? 'block' : 'none';
+    if (on) s.draw(t - s.start, s.el, t);
+  });
+  caption(t);
+}
+window.seek = seek;
+window.DURATION = END;
+
+if (!location.search.includes('render')) {
+  const a = $('audio'); let t0 = performance.now();
+  document.body.addEventListener('click', () => { a.currentTime = 0; a.play(); t0 = performance.now(); });
+  (function loop() { seek(a.paused ? ((performance.now() - t0) / 1000) % END : a.currentTime); requestAnimationFrame(loop); })();
+} else { seek(Number(new URLSearchParams(location.search).get('t')) || 0); }
+</script>
+</body>
+</html>
