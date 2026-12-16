@@ -8,17 +8,17 @@ PLAN = [('00', 0.30), ('01', 2.08), ('02', 6.55), ('03', 9.98),
 END = 38.4
 # caption fragments: (clip, local start seconds from the pauses in each clip, text). <b> = green keyword
 FRAG = [
- ('00', 0.00, 'Sheet metal का काम है?'),
- ('01', 0.00, 'तो सोचो,'), ('01', 0.80, '<b>1110</b> pieces की nesting,'), ('01', 3.03, 'कितनी देर में होगी?'),
- ('02', 0.00, 'एक बंदा,'), ('02', 0.83, '<b>CAD</b> खोलेगा,'), ('02', 1.84, 'एक-एक part घुमाएगा.'),
- ('03', 0.00, 'घंटे निकल जाएंगे.'), ('03', 1.50, 'शायद दिन भी.'),
- ('04a', 0.00, 'और तब तक,'), ('04b', 0.00, 'machine,'), ('04c', 0.00, 'बस खड़ी.'),
- ('05', 0.00, 'अब ये देखो,'),
- ('06', 0.00, '<b>103</b> part types,'), ('06', 1.64, '<b>1110</b> pieces,'), ('06', 3.12, '<b>NestIQ</b> में.'),
- ('07', 0.00, '<b>True shape</b> पे nesting,'), ('07', 1.42, 'सिर्फ़ एक मिनट,'), ('07', 2.49, 'आठ second में.'),
- ('08', 0.00, 'File तैयार,'), ('08', 0.95, 'सीधा machine पे.'),
- ('09', 0.00, 'और आपका बंदा,'), ('09', 1.12, 'अब nesting नहीं,'), ('09', 2.27, '<b>production</b> सँभालेगा.'),
- ('10', 0.00, 'हर महीने <b>15 nests free</b>.'), ('10', 1.94, 'Comment में लिखो <b>NEST</b>.'),
+ ('00', 0.00, 'Sheet metal ka kaam hai?'),
+ ('01', 0.00, 'Toh socho,'), ('01', 0.80, '<b>1110</b> pieces ki nesting,'), ('01', 3.03, 'kitni der mein hogi?'),
+ ('02', 0.00, 'Ek banda,'), ('02', 0.83, '<b>CAD</b> kholega,'), ('02', 1.84, 'ek-ek part ghumayega.'),
+ ('03', 0.00, 'Ghante nikal jayenge.'), ('03', 1.50, 'Shayad din bhi.'),
+ ('04a', 0.00, 'Aur tab tak,'), ('04b', 0.00, 'machine,'), ('04c', 0.00, 'bas khadi.'),
+ ('05', 0.00, 'Ab ye dekho,'),
+ ('06', 0.00, '<b>103</b> part types,'), ('06', 1.64, '<b>1110</b> pieces,'), ('06', 3.12, '<b>NestIQ</b> mein.'),
+ ('07', 0.00, '<b>True shape</b> pe nesting,'), ('07', 1.42, 'sirf ek minute,'), ('07', 2.49, 'aath second mein.'),
+ ('08', 0.00, 'File taiyaar,'), ('08', 0.95, 'seedha machine pe.'),
+ ('09', 0.00, 'Aur aapka banda,'), ('09', 1.12, 'ab nesting nahi,'), ('09', 2.27, '<b>production</b> sambhalega.'),
+ ('10', 0.00, 'Har mahine <b>15 nests free</b>.'), ('10', 1.94, 'Comment mein likho <b>NEST</b>.'),
 ]
 out = np.zeros(int(END * SR)); lines = {}
 for clip, st in PLAN:

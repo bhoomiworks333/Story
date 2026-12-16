@@ -108,7 +108,7 @@ const land = (lt, el) => { const p = easeOut(prog(lt, 0, 0.22)); el.style.transf
   const at = p => { let d = p * tot; for (let i = 0; i < segs.length; i++) { if (d <= segs[i]) { const q = d / segs[i]; return [lerp(cut[i][0], cut[i+1][0], q), lerp(cut[i][1], cut[i+1][1], q)]; } d -= segs[i]; } return cut[cut.length - 1]; };
   let plates = ''; for (let k = 0; k < 7; k++) plates += plate(k * 22, k === 6 ? '#e1e5e9' : ['#d5dade', '#cdd2d7'][k % 2], '#9aa1a9');
   const html = `<div class="tag">DWG NQ-001 · SHEET STOCK</div>
-    <div class="abs" style="left:60px;right:60px;top:250px;text-align:center"><div id="s1t" style="display:inline-block;background:#fff;border-radius:22px;padding:28px 40px;font-size:96px;font-weight:800;letter-spacing:-.02em;line-height:1.1;box-shadow:0 2px 0 var(--line),0 30px 60px -30px rgba(22,21,15,.5)"><b>Sheet metal</b><br>का काम है?</div></div>
+    <div class="abs" style="left:60px;right:60px;top:250px;text-align:center"><div id="s1t" style="display:inline-block;background:#fff;border-radius:22px;padding:28px 40px;font-size:96px;font-weight:800;letter-spacing:-.02em;line-height:1.1;box-shadow:0 2px 0 var(--line),0 30px 60px -30px rgba(22,21,15,.5)"><b>Sheet metal</b><br>ka kaam hai?</div></div>
     <svg class="abs" style="left:0;top:0" width="1080" height="1920">${plates}
       <path id="s1k" d="" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
       <g id="s1h"></g></svg>`;
@@ -132,7 +132,7 @@ const land = (lt, el) => { const p = easeOut(prog(lt, 0, 0.22)); el.style.transf
       <span id="s2n" style="font-size:290px;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums">0</span><span id="s2q" style="display:inline-block;font-size:290px;font-weight:800;color:var(--green);margin-left:20px">?</span>
       <div class="mono" style="font-size:44px;color:var(--ink3);margin-top:-20px">PIECES</div></div>
     <canvas id="s2c" class="abs" width="880" height="620" style="left:100px;top:760px"></canvas>
-    <div id="s2h" class="abs card" style="left:220px;right:220px;top:1290px;padding:18px;text-align:center;font-size:48px;font-weight:700;opacity:0">कितनी देर? ⏱</div>`;
+    <div id="s2h" class="abs card" style="left:220px;right:220px;top:1290px;padding:18px;text-align:center;font-size:48px;font-weight:700;opacity:0">Kitni der? ⏱</div>`;
   const cols = 37, rows = 30, cw = 880 / cols, rh = 620 / rows;
   scene(2.0, 6.4, html, (lt, el, t) => {
     land(lt, el);
@@ -422,7 +422,7 @@ const PARTS = (() => {      // 103 part types whose quantities add up to 1110
 // ===== 11. OFFER + CTA =====
 (() => {
   const html = `<div class="abs" style="left:0;right:0;top:240px;text-align:center"><div style="display:inline-flex;align-items:center;gap:26px">${LOGO(130)}<span style="font-size:118px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div></div>
-    <div id="s11o" class="abs" style="left:0;right:0;top:500px;text-align:center"><span class="chip" style="font-size:58px;padding:18px 34px">हर महीने <b>15 nests free</b></span></div>
+    <div id="s11o" class="abs" style="left:0;right:0;top:500px;text-align:center"><span class="chip" style="font-size:58px;padding:18px 34px">Har mahine <b>15 nests free</b></span></div>
     <div id="s11c" class="abs" style="left:110px;right:110px;top:700px;background:var(--ink);color:#fff;border-radius:22px;padding:36px;text-align:center;font-size:84px;font-weight:800;opacity:0">Comment <span style="color:#34d399">NEST</span> 👇</div>
     <div class="abs mono" style="left:0;right:0;top:960px;text-align:center;font-size:64px;font-weight:700;color:var(--ink)">nestiq.si</div>
     <div class="abs mono" style="left:0;right:0;top:1070px;text-align:center;font-size:28px;color:var(--ink3)">Free plan: up to 100 parts per project</div>`;

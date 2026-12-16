@@ -4,52 +4,52 @@ window.CAPS = [
 {
 "s": 0.3,
 "e": 1.78,
-"t": "Sheet metal का काम है?"
+"t": "Sheet metal ka kaam hai?"
 },
 {
 "s": 2.08,
 "e": 2.88,
-"t": "तो सोचो,"
+"t": "Toh socho,"
 },
 {
 "s": 2.88,
 "e": 5.11,
-"t": "<b>1110</b> pieces की nesting,"
+"t": "<b>1110</b> pieces ki nesting,"
 },
 {
 "s": 5.11,
 "e": 6.199,
-"t": "कितनी देर में होगी?"
+"t": "kitni der mein hogi?"
 },
 {
 "s": 6.55,
 "e": 7.38,
-"t": "एक बंदा,"
+"t": "Ek banda,"
 },
 {
 "s": 7.38,
 "e": 8.39,
-"t": "<b>CAD</b> खोलेगा,"
+"t": "<b>CAD</b> kholega,"
 },
 {
 "s": 8.39,
 "e": 9.677,
-"t": "एक-एक part घुमाएगा."
+"t": "ek-ek part ghumayega."
 },
 {
 "s": 9.98,
 "e": 11.48,
-"t": "घंटे निकल जाएंगे."
+"t": "Ghante nikal jayenge."
 },
 {
 "s": 11.48,
 "e": 12.333,
-"t": "शायद दिन भी."
+"t": "Shayad din bhi."
 },
 {
 "s": 12.68,
 "e": 13.595,
-"t": "और तब तक,"
+"t": "Aur tab tak,"
 },
 {
 "s": 13.95,
@@ -59,12 +59,12 @@ window.CAPS = [
 {
 "s": 15.19,
 "e": 16.084,
-"t": "बस खड़ी."
+"t": "bas khadi."
 },
 {
 "s": 16.98,
 "e": 17.901,
-"t": "अब ये देखो,"
+"t": "Ab ye dekho,"
 },
 {
 "s": 18.25,
@@ -79,57 +79,57 @@ window.CAPS = [
 {
 "s": 21.37,
 "e": 22.681,
-"t": "<b>NestIQ</b> में."
+"t": "<b>NestIQ</b> mein."
 },
 {
 "s": 22.98,
 "e": 24.4,
-"t": "<b>True shape</b> पे nesting,"
+"t": "<b>True shape</b> pe nesting,"
 },
 {
 "s": 24.4,
 "e": 25.47,
-"t": "सिर्फ़ एक मिनट,"
+"t": "sirf ek minute,"
 },
 {
 "s": 25.47,
 "e": 26.299,
-"t": "आठ second में."
+"t": "aath second mein."
 },
 {
 "s": 26.65,
 "e": 27.6,
-"t": "File तैयार,"
+"t": "File taiyaar,"
 },
 {
 "s": 27.6,
 "e": 28.616,
-"t": "सीधा machine पे."
+"t": "seedha machine pe."
 },
 {
 "s": 28.97,
 "e": 30.09,
-"t": "और आपका बंदा,"
+"t": "Aur aapka banda,"
 },
 {
 "s": 30.09,
 "e": 31.24,
-"t": "अब nesting नहीं,"
+"t": "ab nesting nahi,"
 },
 {
 "s": 31.24,
 "e": 32.652,
-"t": "<b>production</b> सँभालेगा."
+"t": "<b>production</b> sambhalega."
 },
 {
 "s": 33.05,
 "e": 34.99,
-"t": "हर महीने <b>15 nests free</b>."
+"t": "Har mahine <b>15 nests free</b>."
 },
 {
 "s": 34.99,
 "e": 36.137,
-"t": "Comment में लिखो <b>NEST</b>."
+"t": "Comment mein likho <b>NEST</b>."
 }
 ];
 window.END = 38.4;
