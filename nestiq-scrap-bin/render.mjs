@@ -3,6 +3,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } 
 import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const dir = path.dirname(fileURLToPath(import.meta.url)); const args = process.argv.slice(2);
+const range = args.includes('--range') ? args[args.indexOf('--range') + 1].split(',').map(Number) : null;
 const stills = args.includes('--stills') ? args[args.indexOf('--stills') + 1] : null;
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files', '--force-color-profile=srgb'] });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
@@ -16,7 +17,7 @@ if (stills) {
 } else {
   const out = path.join(dir, 'frames'); fs.mkdirSync(out, { recursive: true });
   const total = Math.round(dur * fps);
-  for (let i = 0; i < total; i++) { await page.evaluate(t => seek(t), i / fps); await page.screenshot({ path: path.join(out, String(i).padStart(6, '0') + '.jpg'), type: 'jpeg', quality: 95 }); if (i % 60 === 0) process.stdout.write(`\r${i}/${total}`); }
+  for (let i = range ? range[0] : 0; i < (range ? range[1] : total); i++) { await page.evaluate(t => seek(t), i / fps); await page.screenshot({ path: path.join(out, String(i).padStart(6, '0') + '.jpg'), type: 'jpeg', quality: 95 }); if (i % 60 === 0) process.stdout.write(`\r${i}/${total}`); }
 }
 await browser.close();
 if (errors.length) { console.error([...new Set(errors)].join('\n')); }

@@ -82,7 +82,7 @@
   <img id="o_pre" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0.01" alt="">
 </div>
 <audio id="audio" src="mix.wav" preload="auto"></audio>
-<script src="timeline.js"></script>
+<script src="timeline.js"></script><script src="hero_frames.js"></script>
 <script type="module">
 import * as THREE from './vendor/three.module.js';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
@@ -324,7 +324,7 @@ function overlays(t) {
   $('shade').style.background = card ? 'rgba(20,22,26,.35)' : t >= T.s6 ? `rgba(20,22,26,${.25 * prog(t, nT - .2, nT + .3)})` : 'rgba(0,0,0,0)';
   // 7: site hero capture
   if (t >= T.s7 && t < T.s8) {
-    show('o_hero', 1); const lt = t - T.s7; const f = clamp(Math.floor(lt * 30) + 1, 1, 600);
+    show('o_hero', 1); const lt = t - T.s7; const f = HERO_OK[clamp(Math.floor(lt * 30) + 40, 0, HERO_OK.length - 1)];
     $('o_heroi').src = `site/hero/${String(f).padStart(4, '0')}.jpg`;
     const hT = wordT(6, 'chhote'); const z = 1 + .35 * easeInOut(prog(t, hT, hT + 1.2));
     $('o_heroi').style.transform = `translate(-50%,-50%) scale(${z})`;
