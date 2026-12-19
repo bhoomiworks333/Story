@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts/fonts.css"><style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Geist,sans-serif;background:#000}
+.f{position:relative;overflow:hidden;background:#a9a9a9}
+.bg{position:absolute;background-size:cover;background-repeat:no-repeat}
+.k{display:inline-block;background:#16150f;color:#fff;font-family:'Geist Mono',monospace;font-weight:600;letter-spacing:.06em;border-radius:10px}
+.big{font-weight:900;letter-spacing:-.04em;line-height:.9;color:#fff;-webkit-text-stroke:0;text-shadow:0 6px 0 #b3261e,0 14px 30px rgba(0,0,0,.35)}
+.red{color:#ff3b30;text-shadow:0 6px 0 #7a1410,0 14px 30px rgba(0,0,0,.3)}
+.w{background:#fff;color:#16150f;font-weight:800;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.logo{display:inline-flex;align-items:center;gap:14px;background:#fff;border-radius:16px;font-weight:800;color:#16150f;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.fine{font-family:'Geist Mono',monospace;color:#16150f;background:rgba(255,255,255,.85);border-radius:8px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><clipPath id="lc"><rect x="4" y="4" width="56" height="56" rx="13"/></clipPath><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea573"/><stop offset="1" stop-color="#047857"/></linearGradient>
+<symbol id="L" viewBox="0 0 64 64"><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></symbol></defs></svg>
+
+<!-- Instagram cover 1080x1920; everything that matters sits in the centre 1080x1350 the grid shows -->
+<div id="ig" class="f" style="width:1080px;height:1920px">
+  <div class="bg" style="inset:0;background-image:url(bg-2.6.png);background-size:1250px auto;background-position:-60px 60px"></div>
+  <div style="position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(176,176,176,1) 75%,rgba(176,176,176,0))"></div>
+  <div style="position:absolute;left:0;right:0;top:330px;text-align:center">
+    <div class="k" style="font-size:40px;padding:12px 26px">LASER SHOP OWNERS</div>
+    <div class="big red" style="font-size:220px;margin-top:34px">₹87,500*</div>
+    <div class="w" style="display:inline-block;font-size:72px;padding:14px 36px;margin-top:30px">har mahine scrap bin mein?</div>
+  </div>
+  <div class="fine" style="position:absolute;left:50%;transform:translateX(-50%);top:1495px;font-size:24px;padding:8px 16px;white-space:nowrap">*Example from NestIQ ROI calculator · 200 sheets/month</div>
+  <div class="logo" style="position:absolute;left:50%;transform:translateX(-50%);top:1600px;font-size:44px;padding:14px 26px"><svg width="56" height="56"><use href="#L"/></svg>NestIQ</div>
+</div>
+
+<!-- YouTube 1280x720 -->
+<div id="yt" class="f" style="width:1280px;height:720px;margin-top:20px">
+  <div class="bg" style="inset:0;background-image:url(bg-10.8.png);background-size:1150px auto;background-position:420px -330px"></div>
+  <div style="position:absolute;left:0;top:0;bottom:0;width:720px;background:linear-gradient(90deg,rgba(169,169,169,1) 60%,rgba(169,169,169,0))"></div>
+  <div style="position:absolute;left:56px;top:70px">
+    <div class="k" style="font-size:26px;padding:9px 18px">LASER SHOP OWNERS</div>
+    <div class="big red" style="font-size:150px;margin-top:24px">₹87,500*</div>
+    <div class="w" style="display:inline-block;font-size:50px;padding:10px 24px;margin-top:22px">har mahine<br>scrap bin mein?</div>
+    <br><div class="fine" style="font-size:17px;padding:6px 12px;margin-top:18px;display:inline-block">*NestIQ ROI calculator example</div>
+  </div>
+  <div class="logo" style="position:absolute;right:28px;top:26px;font-size:32px;padding:10px 18px"><svg width="40" height="40"><use href="#L"/></svg>NestIQ</div>
+</div>
+</body></html>
