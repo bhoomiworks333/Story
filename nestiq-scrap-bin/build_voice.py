@@ -27,8 +27,11 @@ def voiced(path):
         cur = b
     if cur < dur: spans.append([cur, dur])
     return dur, spans
+import os
+STARTS = json.load(open('vo/starts.json')) if os.path.exists('vo/starts.json') else None
 t = 0.25; words = []; lines = []; out = []
 for i, text in enumerate(LINES):
+    if STARTS: t = 0.25 + STARTS[i]
     a, sr = sf.read(f'vo/t_{i:02d}.wav'); a = a if a.ndim == 1 else a.mean(1); assert sr == SR
     dur, spans = voiced(f'vo/t_{i:02d}.wav')
     out.append((t, a)); lines.append([round(t, 3), round(t + dur, 3)])
@@ -48,6 +51,6 @@ END = round(t + 2.2, 2)
 buf = np.zeros(int(END * SR))
 for st, a in out:
     i = int(st * SR); f = np.ones(len(a)); k = int(.01 * SR); f[:k] = np.linspace(0, 1, k); f[-k:] = np.linspace(1, 0, k); buf[i:i + len(a)] += a * f
-buf *= 0.5 / np.abs(buf).max(); sf.write('voice.wav', buf, SR)
+buf *= 0.7 / np.abs(buf).max(); sf.write('voice.wav', buf, SR)
 open('timeline.js', 'w').write('// written by build_voice.py\nwindow.LINES = ' + json.dumps(lines) + ';\nwindow.WORDS = ' + json.dumps(words, ensure_ascii=False) + ';\nwindow.END = ' + str(END) + ';\n')
 print(json.dumps(lines), END)
