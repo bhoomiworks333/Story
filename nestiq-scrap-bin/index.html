@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NestIQ — Scrap bin</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --ink: #16150f; --green: #059669; --green2: #047857; --coral: #e8735a; --red: #dc2626; --paper: #f4f2ec;
+          --sans: "Geist", "Noto Sans Devanagari", system-ui, sans-serif; --mono: "Geist Mono", monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #b9bcc0; font-family: var(--sans); }
+  #v { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .o { position: absolute; display: none; }
+  .chip { background: #fff; color: var(--ink); border-radius: 16px; padding: 14px 26px; font-weight: 800; box-shadow: 0 20px 40px -18px rgba(0,0,0,.5); white-space: nowrap; }
+  .tag { font-family: var(--mono); font-weight: 700; letter-spacing: .06em; }
+  .card { background: var(--paper); border-radius: 22px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); overflow: hidden; }
+  #cap { position: absolute; left: 40px; right: 40px; top: 1420px; text-align: center; z-index: 50; font-size: 70px; font-weight: 800; line-height: 1.15; color: #fff;
+         -webkit-text-stroke: 14px rgba(15,15,15,.92); paint-order: stroke fill; letter-spacing: -.01em; }
+  #cap span { display: inline-block; margin: 0 .12em; padding: 0 .14em; border-radius: 12px; }
+  #cap span.on { background: var(--green); -webkit-text-stroke: 0; }
+  #shade { position: absolute; inset: 0; background: rgba(20,22,26,.0); pointer-events: none; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 60; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="v">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="shade"></div>
+  <!-- 2. numbers -->
+  <div id="o_sheets" class="o chip" style="font-size:54px">200 sheets <span style="color:#69655c">/ month</span></div>
+  <div id="o_pct" class="o chip" style="font-size:64px;background:var(--red);color:#fff">7% better yield</div>
+  <div id="o_rs" class="o" style="left:0;right:0;top:250px;text-align:center">
+    <div style="display:block;font-size:170px;font-weight:900;color:#fff;letter-spacing:-.04em;-webkit-text-stroke:16px var(--red);paint-order:stroke fill" id="o_rsn">₹0</div>
+    <div class="tag" style="font-size:40px;color:#fff;background:var(--red);display:inline-block;padding:6px 18px;border-radius:10px;margin-top:6px">HAR MAHINE*</div>
+  </div>
+  <div id="o_fine" class="o tag" style="left:40px;right:40px;top:1560px;text-align:center;font-size:24px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.8)">*Example from NestIQ ROI calculator: 200 sheets × ₹4,500, utilization 65% → 72%</div>
+  <!-- 3/4/5 tags -->
+  <div id="o_rect" class="o chip tag" style="font-size:44px">BOUNDING BOX</div>
+  <div id="o_bin" class="o chip tag" style="font-size:52px;background:var(--red);color:#fff">→ BIN</div>
+  <div id="o_hole" class="o chip tag" style="font-size:44px;background:var(--red);color:#fff">HOLE = SCRAP</div>
+  <div id="o_kg" class="o chip" style="font-size:64px;background:#ffd34d">₹ / kg</div>
+  <!-- 6. logo -->
+  <div id="o_logo" class="o" style="left:0;right:0;top:560px;text-align:center">
+    <div class="chip" style="display:inline-flex;align-items:center;gap:28px;padding:30px 50px;border-radius:30px" id="o_logoc">
+      <svg width="130" height="130" viewBox="0 0 64 64"><defs><clipPath id="lc"><rect x="4" y="4" width="56" height="56" rx="13"/></clipPath><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea573"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
+      <span style="font-size:130px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div>
+    <div class="tag" style="margin-top:22px;font-size:38px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)">TRUE-SHAPE NESTING</div>
+  </div>
+  <!-- 7. site hero capture -->
+  <div id="o_hero" class="o card" style="left:40px;width:1000px;top:330px;height:880px">
+    <div class="tag" style="height:84px;display:flex;align-items:center;gap:14px;padding:0 28px;font-size:28px;color:#4b4840;border-bottom:3px solid #d6d2c7;background:#fbfaf7">
+      <span style="width:16px;height:16px;border-radius:50%;background:var(--green)"></span>nestiq.si · live demo</div>
+    <div style="position:relative;height:796px;overflow:hidden;background:#fbfaf7"><img id="o_heroi" style="position:absolute;left:50%;top:50%;width:1600px;transform:translate(-50%,-50%)"></div>
+  </div>
+  <div id="o_heroT" class="o chip" style="left:50%;top:1240px;transform:translateX(-50%);font-size:46px"></div>
+  <!-- 8. site inspection capture: the two sheets stacked -->
+  <div id="o_insp" class="o card" style="left:40px;width:1000px;top:250px;padding:26px">
+    <div class="tag" style="display:flex;justify-content:space-between;font-size:28px;color:#4b4840;margin-bottom:18px"><span>DEMO JOB · 66 PARTS</span><span id="o_inspM">ROW BY ROW</span></div>
+    <div id="o_s1" style="width:948px;height:461px;background-size:2120px auto;border-radius:6px"></div>
+    <div style="height:18px"></div>
+    <div id="o_s2" style="width:948px;height:440px;background-size:1986px auto;border-radius:6px"></div>
+  </div>
+  <div id="o_21" class="o chip" style="left:50%;top:1270px;transform:translateX(-50%);font-size:76px;border:6px solid var(--green)">2 → <span style="color:var(--green)">1 sheet</span></div>
+  <!-- 9. by hand vs NestIQ -->
+  <div id="o_hand" class="o" style="left:110px;right:110px;top:380px;border:6px solid var(--red);background:rgba(22,21,15,.88);border-radius:26px;padding:34px;text-align:center;color:#fff">
+    <div class="tag" style="font-size:58px;color:#ff8a7a">HAATH SE</div><div style="font-size:46px;margin-top:10px;font-weight:600">layout banana · <b style="color:#ff8a7a">ghante</b></div></div>
+  <div id="o_nq" class="o" style="left:110px;right:110px;top:720px;border:6px solid #34d399;background:rgba(22,21,15,.88);border-radius:26px;padding:34px;text-align:center;color:#fff">
+    <div class="tag" style="font-size:58px;color:#34d399">NESTIQ</div><div style="font-size:46px;margin-top:10px;font-weight:600">pehla layout · <b style="color:#34d399">kuch seconds</b></div></div>
+  <!-- 10. CTA -->
+  <div id="o_end" class="o" style="left:0;right:0;top:330px;text-align:center">
+    <div class="chip" style="display:inline-flex;align-items:center;gap:22px;padding:24px 40px;border-radius:26px">
+      <svg width="100" height="100" viewBox="0 0 64 64"><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
+      <span style="font-size:100px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div>
+    <div style="margin-top:40px"><span class="chip" style="font-size:52px;background:#34d399">FREE MEIN TRY KARO</span></div>
+    <div id="o_cta" style="margin:40px 100px 0;background:var(--ink);color:#fff;border-radius:24px;padding:34px;font-size:84px;font-weight:800">Comment <span style="color:#34d399">NEST</span> 👇</div>
+    <div class="tag" style="margin-top:36px;font-size:64px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.6)">nestiq.si</div>
+    <div class="tag" style="margin-top:16px;font-size:26px;color:#fff;opacity:.85">Free plan: up to 100 parts per project</div>
+  </div>
+  <div id="cap"></div>
+  <div id="flash"></div>
+  <img id="o_pre" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0.01" alt="">
+</div>
+<audio id="audio" src="mix.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script type="module">
+import * as THREE from './vendor/three.module.js';
+import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
+
+// ---------- helpers ----------
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const spring = p => p <= 0 ? 0 : p >= 1 ? 1 : 1 - Math.exp(-6 * p) * Math.cos(9 * p * (1 - p));
+const lerp = (a, b, p) => a + (b - a) * p;
+const rng = s => () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+const $ = id => document.getElementById(id);
+const LS = i => LINES[i][0], LE = i => LINES[i][1];
+const W = i => { const w = WORDS.filter(w => w.l === i); return n => w[n]; };   // n-th word of line i
+const wordT = (line, text) => (WORDS.find(w => w.l === line && w.w.toLowerCase().replace(/[^a-z0-9₹%]/g, '').startsWith(text)) || { s: LS(line) }).s;
+
+// ---------- renderer, scene, light ----------
+const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1080, 1920, false); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#b4b8bd');
+const HALF = 10, cam = new THREE.OrthographicCamera(-HALF * 9 / 16, HALF * 9 / 16, HALF, -HALF, 0.1, 400);
+const DIR = new THREE.Vector3(1, 1.15, 1.25).normalize();
+scene.add(new THREE.HemisphereLight('#ffffff', '#7d838b', 1.7));
+const sun = new THREE.DirectionalLight('#fff1e2', 2.7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 120 }); sun.shadow.radius = 5; sun.shadow.bias = -0.0006;
+scene.add(sun, sun.target);
+
+const mats = {};
+const M = c => mats[c] || (mats[c] = new THREE.MeshStandardMaterial({ color: c, roughness: .82, metalness: 0 }));
+function mesh(geo, c, x = 0, y = 0, z = 0, parent = scene) { const m = new THREE.Mesh(geo, typeof c === 'string' ? M(c) : c); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
+const rbox = (w, h, d, c, x, y, z, p, r = 0.06) => mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.1, h / 2.1, d / 2.1)), c, x, y, z, p);
+const box = (w, h, d, c, x, y, z, p) => mesh(new THREE.BoxGeometry(w, h, d), c, x, y, z, p);
+const group = (x = 0, y = 0, z = 0, p = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
+const CORAL = '#e8735a', CORAL2 = '#f19479', STEEL = '#c9ced4', DARK = '#33363b', ORANGE = '#f26b1d';
+
+// ---------- the factory ----------
+box(160, .2, 160, '#8f949b', 0, -.1, 0);
+for (const [w, d, x, z, c] of [[60, .22, 0, 3.2, '#e2633b'], [.22, 60, -9.5, 0, '#e2633b'], [60, .16, 0, -2.4, '#e9e9e6'], [.16, 60, 10.5, 0, '#e9e9e6'], [60, .22, 0, 13, '#e2633b']]) box(w, .02, d, c, x, .011, z);
+// two walls with windows
+const wall = group(0, 0, 0);
+box(60, 8, .5, '#c6c9cd', 0, 4, -14, wall); box(.5, 8, 60, '#bfc2c6', -16, 4, 0, wall);
+for (let i = 0; i < 6; i++) { const x = -12 + i * 5; box(3.4, 2.6, .2, '#41464d', x, 5, -13.7, wall); box(3.6, .14, .3, '#e9e9e6', x, 3.65, -13.6, wall); box(.14, 2.6, .25, '#e9e9e6', x, 5, -13.6, wall); }
+for (let i = 0; i < 6; i++) { const z = -10 + i * 5; box(.2, 2.6, 3.4, '#41464d', -15.7, 5, z, wall); box(.3, .14, 3.6, '#e9e9e6', -15.6, 3.65, z, wall); }
+box(5, 5.5, .3, '#e2633b', 8, 2.75, -13.8, wall);   // big orange roller door
+
+// laser machines with moving gantries
+const lasers = [];
+function laser(x, z) {
+  const g = group(x, 0, z);
+  rbox(7.6, 1.5, 3.8, '#ecebe7', 0, .75, 0, g, .12); box(7.2, .12, 3.4, '#2b2d31', 0, 1.56, 0, g);
+  for (let i = -3.3; i <= 3.3; i += .45) box(.07, .05, 3.3, '#55585e', i, 1.64, 0, g);
+  rbox(.5, 1.7, 4.1, '#d9d8d2', -4, .85, 0, g); rbox(1.4, 1.2, 1, DARK, 3.2, 2.1, 2.5, g);
+  const sheet = box(6.4, .05, 3.0, CORAL2, -.2, 1.68, 0, g);
+  const gan = group(0, 0, 0, g); rbox(.55, .45, 4.3, DARK, 0, 2.45, 0, gan); const head = rbox(.55, .9, .55, ORANGE, 0, 2.1, .2, gan);
+  const glow = mesh(new THREE.SphereGeometry(.12, 12, 8), new THREE.MeshBasicMaterial({ color: '#fff2b0' }), 0, 1.72, .2, gan); glow.castShadow = false;
+  lasers.push({ gan, head, glow, ph: x * .37 + z * .11 }); return g;
+}
+laser(-3, -7.5); laser(6, -7.5); laser(-3, -1.5);
+
+// sheet rack
+const rack = group(7.5, 0, 0.5); rack.rotation.y = -Math.PI / 2;
+for (const [x, z] of [[-2.3, -1.1], [2.3, -1.1], [-2.3, 1.1], [2.3, 1.1]]) box(.18, 4.6, .18, '#3a3d42', x, 2.3, z, rack);
+for (let l = 0; l < 4; l++) { box(4.8, .12, 2.4, '#4a4e54', 0, .35 + l * 1.25, 0, rack); for (let k = 0; k < 4; k++) box(4.2 - k * .3, .07, 2 - k * .15, k % 2 ? CORAL : CORAL2, (k - 1.5) * .1, .45 + l * 1.25 + k * .08, 0, rack); }
+
+// pallet with the month's sheets (40 slabs stand for 200 sheets)
+const pallet = group(1.5, 0, 7.5);
+rbox(4.2, .35, 2.6, '#b9875a', 0, .18, 0, pallet, .04);
+const slabs = []; for (let k = 0; k < 40; k++) slabs.push(box(4, .055, 2.4, k % 2 ? CORAL : CORAL2, 0, .4 + k * .06, 0, pallet));
+
+// skeletons: cut sheets with holes
+function skeleton(seed, w = 2.6, h = 1.5) {
+  const r = rng(seed), s = new THREE.Shape(); s.moveTo(-w / 2, -h / 2); s.lineTo(w / 2, -h / 2); s.lineTo(w / 2, h / 2); s.lineTo(-w / 2, h / 2); s.lineTo(-w / 2, -h / 2);
+  for (let i = 0; i < 5; i++) {
+    const cx = -w / 2 + .35 + (i % 3) * (w - .7) / 2 + (r() - .5) * .1, cy = (i < 3 ? .3 : -.35) + (r() - .5) * .08, p = new THREE.Path();
+    if (r() < .45) p.absarc(cx, cy, .18 + r() * .07, 0, Math.PI * 2, true);
+    else { const a = .22 + r() * .12, b = .16 + r() * .08; p.moveTo(cx - a, cy - b); p.lineTo(cx - a, cy + b); p.lineTo(cx + a, cy + b); p.lineTo(cx + a, cy - b); p.lineTo(cx - a, cy - b); }
+    s.holes.push(p);
+  }
+  const g = new THREE.ExtrudeGeometry(s, { depth: .05, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g;
+}
+// scrap bin (skip) with a heap of skeletons
+function skip(x, z, n, seed) {
+  const g = group(x, 0, z), c = '#3a3f46';
+  rbox(3.4, .2, 2.2, c, 0, .1, 0, g, .04); rbox(3.4, 1.5, .15, c, 0, .85, -1.05, g, .04); rbox(3.4, 1.5, .15, c, 0, .85, 1.05, g, .04);
+  rbox(.15, 1.5, 2.2, c, -1.65, .85, 0, g, .04); rbox(.15, 1.5, 2.2, c, 1.65, .85, 0, g, .04);
+  box(3.6, .12, .25, '#e2633b', 0, 1.62, 1.1, g);
+  const r = rng(seed), heap = group(0, 0, 0, g);
+  for (let k = 0; k < n; k++) { const m = mesh(skeleton(seed * 13 + k, 2.4 + r() * .5, 1.3 + r() * .4), k % 3 ? CORAL : STEEL, (r() - .5) * .6, .3 + k * .16, (r() - .5) * .4, heap); m.rotation.set((r() - .5) * .5, r() * Math.PI, (r() - .5) * .6); }
+  return { g, heap };
+}
+const BIN = skip(-6, 7, 11, 3);
+
+// workers
+const workers = [];
+function worker(x, z, ry = 0) {
+  const g = group(x, 0, z); g.rotation.y = ry; const c = ORANGE;
+  const body = mesh(new THREE.CapsuleGeometry(.33, .72, 6, 14), c, 0, 1.18, 0, g);
+  const head = mesh(new THREE.SphereGeometry(.27, 18, 14), c, 0, 2.0, 0, g);
+  const helmet = mesh(new THREE.SphereGeometry(.29, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), '#ffd34d', 0, 2.05, 0, g);
+  const legs = [-.15, .15].map(sx => { const p = group(sx, .78, 0, g); mesh(new THREE.CapsuleGeometry(.13, .5, 4, 8), c, 0, -.38, 0, p); return p; });
+  const arms = [-.42, .42].map(sx => { const p = group(sx, 1.5, 0, g); mesh(new THREE.CapsuleGeometry(.1, .5, 4, 8), c, 0, -.32, 0, p); return p; });
+  const w = { g, legs, arms, base: [x, z] }; workers.push(w); return w;
+}
+const wA = worker(-0.5, 2.2, .4), wB = worker(4.5, -4.2, -1.2), wC = worker(-7.5, 3.6, .9), wD = worker(10.5, 5, -2.2);
+const walk = (w, t, on) => { const s = on ? Math.sin(t * 9) * .6 : 0; w.legs[0].rotation.x = s; w.legs[1].rotation.x = -s; w.arms[0].rotation.x = -s * .6; w.arms[1].rotation.x = s * .6; w.g.position.y = on ? Math.abs(Math.sin(t * 9)) * .05 : 0; };
+
+// kabaadi hand-cart with a load of skeletons, pushed by a worker
+const cart = group(-3, 0, 10);
+rbox(3.2, .16, 1.8, '#b9875a', 0, 1.0, 0, cart, .03);
+for (const z of [-1, 1]) { const wh = mesh(new THREE.TorusGeometry(.55, .1, 10, 28), DARK, 0, .58, z, cart); }
+for (const z of [-.75, .75]) { const h = box(1.6, .08, .08, '#7a5a3a', -2.2, 1.15, z, cart); h.rotation.z = -.2; }
+const cartLoad = group(0, 0, 0, cart); { const r = rng(41); for (let k = 0; k < 7; k++) { const m = mesh(skeleton(500 + k, 2.4, 1.3), k % 2 ? CORAL : STEEL, (r() - .5) * .3, 1.12 + k * .09, (r() - .5) * .2, cartLoad); m.rotation.set((r() - .5) * .3, (r() - .5) * .5, (r() - .5) * .25); } }
+const wCart = worker(-5.6, 10, -Math.PI / 2 + Math.PI);
+wCart.g.rotation.y = Math.PI / 2;
+
+// ---------- staging A (x=40): a sheet with parts and their bounding boxes ----------
+const SA = group(40, 0, 0);
+rbox(7.4, .9, 4.4, '#ecebe7', 0, .45, 0, SA, .1);
+box(7, .06, 4, STEEL, 0, .93, 0, SA);
+const partsA = [], frames = [], gaps = [];
+function part(shape, x, z, bw, bd) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth: .14, bevelEnabled: false }); g.rotateX(-Math.PI / 2);
+  const m = mesh(g, CORAL, x, .97, z, SA); partsA.push(m);
+  // bounding box frame (4 thin bars) and the red gap plate under it
+  const f = group(x, 1.13, z, SA), th = .05;
+  for (const [w, d, px, pz] of [[bw, th, 0, -bd / 2], [bw, th, 0, bd / 2], [th, bd, -bw / 2, 0], [th, bd, bw / 2, 0]]) { const b = box(w, .03, d, '#ffffff', px, 0, pz, f); b.castShadow = false; }
+  frames.push(f);
+  const gm = new THREE.MeshBasicMaterial({ color: '#ff3b30', transparent: true, opacity: 0 });
+  const gp = mesh(new THREE.PlaneGeometry(bw - .06, bd - .06), gm, x, .965, z, SA); gp.rotation.x = -Math.PI / 2; gp.castShadow = false; gaps.push(gp);
+}
+const sh = (pts) => { const s = new THREE.Shape(); s.moveTo(...pts[0]); for (const p of pts.slice(1)) s.lineTo(...p); return s; };
+// shapes are centred on their bounding box
+part(sh([[-1, -.8], [1, -.8], [1, -.3], [-.4, -.3], [-.4, .8], [-1, .8]]), -2.3, -.7, 2, 1.6);          // L-bracket
+part(sh([[-.9, -.8], [.9, -.8], [-.9, .8]]), .1, -.7, 1.8, 1.6);                                          // gusset (triangle)
+{ const s = new THREE.Shape(); s.absarc(0, 0, .75, 0, Math.PI * 2); part(s, 2.3, -.75, 1.5, 1.5); }      // round plate
+part(sh([[-.9, -.4], [.9, -.4], [.4, .4], [-.4, .4]]), -2.3, 1.15, 1.8, .8);                              // trapezoid
+part(sh([[0, -.75], [.75, 0], [0, .75], [-.75, 0]]), .1, 1.1, 1.5, 1.5);                                  // diamond
+part(sh([[-.9, -.6], [.9, -.6], [.9, .6], [-.9, .6]]).clone(), 2.3, 1.15, 1.8, 1.2);
+{ const p = partsA[5]; const s = sh([[-.9, -.6], [.9, -.6], [.9, -.1], [0, .6], [-.9, -.1]]); const g = new THREE.ExtrudeGeometry(s, { depth: .14, bevelEnabled: false }); g.rotateX(-Math.PI / 2); p.geometry = g; }  // house shape
+const SAbin = skip(-1, 5.5, 4, 77); SAbin.g.parent.remove(SAbin.g); SA.add(SAbin.g); SAbin.g.position.set(6.5, 0, 4.2);
+
+// ---------- staging B (x=40, z=14): a big ring with its slug ----------
+const SB = group(40, 0, 14);
+rbox(6, .9, 4.4, '#ecebe7', 0, .45, 0, SB, .1); box(5.6, .06, 4, STEEL, 0, .93, 0, SB);
+{ const s = new THREE.Shape(); s.absarc(0, 0, 1.6, 0, Math.PI * 2); const h = new THREE.Path(); h.absarc(0, 0, .95, 0, Math.PI * 2, true); s.holes.push(h);
+  const g = new THREE.ExtrudeGeometry(s, { depth: .16, bevelEnabled: false, curveSegments: 48 }); g.rotateX(-Math.PI / 2); mesh(g, CORAL, -.6, .97, 0, SB); }
+const slug = (() => { const g = new THREE.CylinderGeometry(.93, .93, .16, 48); return mesh(g, STEEL, -.6, 1.05, 0, SB); })();
+const SBbin = skip(0, 0, 3, 91); SBbin.g.parent.remove(SBbin.g); SB.add(SBbin.g); SBbin.g.position.set(4.6, 0, 1.6);
+
+// ---------- shots ----------
+// camera: target, zoom (bigger = closer). Each shot interpolates within its window.
+const SH = [];
+const shot = (a, b, from, to, ease = easeInOut) => SH.push({ a, b, from, to, ease });
+const T = {
+  s2a: LS(1) - .3, s2b: wordT(1, 'matlab') - .15, s3: LS(2) - .25, s4: LS(3) - .25, s5: LS(4) - .25,
+  s6: LS(5) - .5, s7: LS(6) - .2, s8: LS(7) - .2, s9: LS(8) - .2, s10: LS(9) - .25,
+};
+shot(0, T.s2a, { t: [0, 0, 0], z: .62 }, { t: [-6, 1.2, 7], z: 1.75 });
+shot(T.s2a, T.s2b, { t: [1.5, 1.6, 7.5], z: 1.9 }, { t: [1.5, 2.0, 7.5], z: 2.15 }, p => p);
+shot(T.s2b, T.s3, { t: [-6, 1.0, 7], z: 1.55 }, { t: [-6, 1.0, 7], z: 1.8 }, p => p);
+shot(T.s3, T.s4, { t: [40.5, 1, .8], z: 1.55 }, { t: [40.8, 1, 1.2], z: 1.42 }, p => p);
+shot(T.s4, T.s5, { t: [41, 1, 14.6], z: 2.0 }, { t: [41.5, 1, 15], z: 1.85 }, p => p);
+shot(T.s5, T.s6, { t: [-4, 1, 10], z: 1.7 }, { t: [-10, 1, 10], z: 1.5 }, p => p);
+shot(T.s6, T.s7, { t: [-2, 0, 2], z: 1.2 }, { t: [0, 0, 0], z: .62 });
+shot(T.s7, END + 1, { t: [0, 0, 0], z: .7 }, { t: [0, 0, 0], z: .78 }, p => p);
+const v3 = a => new THREE.Vector3(...a);
+
+function cameraAt(t) {
+  const s = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1];
+  const p = s.ease(prog(t, s.a, s.b));
+  const tgt = v3(s.from.t).lerp(v3(s.to.t), p); const z = lerp(s.from.z, s.to.z, p);
+  // after the logo: a slow orbit behind the cards
+  const orb = t > T.s7 ? (t - T.s7) * .05 : 0;
+  const d = DIR.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), orb);
+  cam.position.copy(tgt).addScaledVector(d, 80); cam.up.set(0, 1, 0); cam.lookAt(tgt); cam.zoom = z; cam.updateProjectionMatrix();
+  sun.position.copy(tgt).add(new THREE.Vector3(14, 30, 9)); sun.target.position.copy(tgt);
+  return tgt;
+}
+const toScreen = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * 1080, (1 - v.y) / 2 * 1920]; };
+const place = (id, wx, wy, wz, dx = 0, dy = 0) => { const [x, y] = toScreen(wx, wy, wz); const e = $(id); e.style.left = (x + dx) + 'px'; e.style.top = (y + dy) + 'px'; e.style.transform = `translate(-50%,-100%) ${e.dataset.s || ''}`; };
+const show = (id, on, op = 1) => { const e = $(id); e.style.display = on ? 'block' : 'none'; e.style.opacity = op; };
+
+// ---------- the world, from t ----------
+function world(t) {
+  lasers.forEach(L => { const x = Math.sin(t * 1.3 + L.ph) * 2.8; L.gan.position.x = x; L.head.position.z = Math.sin(t * 2.1 + L.ph) * 1.2; L.glow.position.z = L.head.position.z; L.glow.position.x = 0; L.glow.visible = (t * 3 + L.ph) % 1 < .8; });
+  [wA, wB, wC, wD].forEach((w, i) => { w.g.rotation.y += 0; w.g.position.y = Math.abs(Math.sin(t * 2 + i)) * .03; });
+  // the 7% slice
+  const pctT = wordT(1, '7'), lift = easeOut(prog(t, pctT, pctT + .5));
+  slabs.forEach((s, k) => { const top = k >= 37; s.material = top && t >= pctT ? M('#ff3b30') : M(k % 2 ? CORAL : CORAL2); s.position.y = .4 + k * .06 + (top ? lift * .5 : 0); });
+  // staging A: frames on "rectangle", red gaps on "Beech", gaps fly to the bin on "Bin"
+  const rT = wordT(2, 'rectangle'), gT = wordT(2, 'beech'), bT = wordT(2, 'bin');
+  frames.forEach((f, i) => { const p = spring(prog(t, rT + i * .06, rT + i * .06 + .35)); f.scale.set(lerp(.6, 1, p), 1, lerp(.6, 1, p)); f.visible = t >= rT + i * .06; });
+  gaps.forEach((g, i) => { const p = prog(t, gT + i * .05, gT + i * .05 + .25), fly = easeInOut(prog(t, bT + i * .05, bT + i * .05 + .6));
+    g.material.opacity = .75 * p * (1 - prog(fly, .85, 1)); const [x0, z0] = [[-2.3, -.7], [.1, -.7], [2.3, -.75], [-2.3, 1.15], [.1, 1.1], [2.3, 1.15]][i];
+    g.position.set(lerp(x0, 6.5, fly), .965 + Math.sin(Math.PI * fly) * 2.5 + fly * .8, lerp(z0, 4.2, fly)); g.scale.setScalar(1 - .6 * fly); });
+  // staging B: the slug pops on "hole", arcs into the bin on "bin"
+  const hT = wordT(3, 'hole'), sT = wordT(3, 'bin');
+  const up = easeOut(prog(t, hT, hT + .4)), arc = easeInOut(prog(t, sT - .55, sT + .2));
+  slug.position.set(lerp(-.6, 4.6, arc), 1.05 + up * .9 + Math.sin(Math.PI * arc) * 2.2 - arc * .4, lerp(0, 1.6, arc)); slug.rotation.z = arc * 3.5 + up * .3;
+  // the cart leaves for the kabaadi
+  const cp = easeInOut(prog(t, LS(4), LE(4) + .4));
+  cart.position.x = lerp(-3, -12, cp); wCart.g.position.x = cart.position.x + 2.7; wCart.g.position.z = 10; walk(wCart, t, cp > 0 && cp < 1);
+}
+
+// ---------- overlays, from t ----------
+function overlays(t) {
+  ['o_sheets', 'o_pct', 'o_rs', 'o_fine', 'o_rect', 'o_bin', 'o_hole', 'o_kg', 'o_logo', 'o_hero', 'o_heroT', 'o_insp', 'o_21', 'o_hand', 'o_nq', 'o_end'].forEach(id => show(id, false));
+  $('flash').style.opacity = 0;
+  // 2a
+  if (t >= T.s2a && t < T.s2b) {
+    const a = spring(prog(t, T.s2a + .1, T.s2a + .5)); $('o_sheets').dataset.s = `scale(${a})`; show('o_sheets', 1); place('o_sheets', 1.5, 3.1, 7.5, 0, -10);
+    const pT = wordT(1, '7'); if (t >= pT) { $('o_pct').dataset.s = `scale(${spring(prog(t, pT, pT + .4))})`; show('o_pct', 1); place('o_pct', 1.5, 2.9, 7.5, 0, 150); }
+  }
+  // 2b: the rupee number counts up on its words
+  if (t >= T.s2b && t < T.s3) {
+    show('o_rs', 1); show('o_fine', 1);
+    const rT = wordT(1, '₹'), p = easeOut(prog(t, rT, rT + 1.2));
+    $('o_rsn').textContent = '₹' + Math.round(87500 * p).toLocaleString('en-IN');
+    $('o_rs').style.transform = `scale(${0.8 + 0.2 * spring(prog(t, T.s2b, T.s2b + .4))})`;
+  }
+  // 3
+  if (t >= T.s3 && t < T.s4) {
+    const rT = wordT(2, 'rectangle'); if (t >= rT) { show('o_rect', 1); $('o_rect').dataset.s = `scale(${spring(prog(t, rT, rT + .4))})`; place('o_rect', 40, 1.2, -1.6, 0, -40); }
+    const bT = wordT(2, 'bin'); if (t >= bT) { show('o_bin', 1); $('o_bin').dataset.s = `scale(${spring(prog(t, bT, bT + .4))})`; place('o_bin', 46.5, 2.2, 4.2, 0, -20); }
+  }
+  // 4
+  if (t >= T.s4 && t < T.s5) { const hT = wordT(3, 'hole'); if (t >= hT) { show('o_hole', 1); $('o_hole').dataset.s = `scale(${spring(prog(t, hT, hT + .4))})`; place('o_hole', 39.4, 2.6, 14, 0, -70); } }
+  // 5
+  if (t >= T.s5 && t < T.s6) { const kT = wordT(4, 'kilo'); if (t >= kT) { show('o_kg', 1); $('o_kg').dataset.s = `scale(${spring(prog(t, kT, kT + .4))}) rotate(-6deg)`; place('o_kg', cart.position.x, 2.6, 10, 0, -30); } }
+  // 6: logo
+  const nT = wordT(5, 'nestiq');
+  if (t >= T.s6 && t < T.s7) { if (t >= nT - .1) { show('o_logo', 1); const p = spring(prog(t, nT - .1, nT + .35)); $('o_logo').style.transform = `scale(${0.6 + 0.4 * p})`; $('o_logo').style.opacity = prog(t, nT - .1, nT + .05); } }
+  // backdrop for the cards: blur the factory and darken
+  const card = t >= T.s7;
+  $('gl').style.filter = card ? 'blur(14px) saturate(.8)' : 'none';
+  $('shade').style.background = card ? 'rgba(20,22,26,.35)' : t >= T.s6 ? `rgba(20,22,26,${.25 * prog(t, nT - .2, nT + .3)})` : 'rgba(0,0,0,0)';
+  // 7: site hero capture
+  if (t >= T.s7 && t < T.s8) {
+    show('o_hero', 1); const lt = t - T.s7; const f = clamp(Math.floor(lt * 30) + 1, 1, 600);
+    $('o_heroi').src = `site/hero/${String(f).padStart(4, '0')}.jpg`;
+    const hT = wordT(6, 'chhote'); const z = 1 + .35 * easeInOut(prog(t, hT, hT + 1.2));
+    $('o_heroi').style.transform = `translate(-50%,-50%) scale(${z})`;
+    $('o_hero').style.transform = `scale(${0.94 + 0.06 * spring(prog(lt, 0, .4))})`;
+    show('o_heroT', 1); $('o_heroT').innerHTML = t < hT ? 'Har part, <b style="color:var(--green)">asli shape</b> pe' : 'Chhote parts, <b style="color:var(--green)">holes ke andar</b>';
+  }
+  // 8: site inspection: row by row, then NestIQ nest; 2 -> 1 sheet on "ek sheet"
+  if (t >= T.s8 && t < T.s9) {
+    show('o_insp', 1); const lt = t - T.s8;
+    const f = clamp(Math.floor(lt * 30 * 1.0) + 1, 1, 315), src = `url(site/inspect/${String(f).padStart(4, '0')}.jpg)`;
+    // crops from the 2304 x 1054 frame: sheet 1 at (40,180) 1090 x 530; sheet 2 at (1170,180) 1100 x 510
+    $('o_s1').style.backgroundImage = src; $('o_s1').style.backgroundPosition = `${-40 * 2120 / 2304}px ${-180 * 2120 / 2304}px`;
+    $('o_pre').src = `site/inspect/${String(f).padStart(4, '0')}.jpg`; $('o_s2').style.backgroundImage = src; $('o_s2').style.backgroundPosition = `${-1170 * 1986 / 2304}px ${-180 * 1986 / 2304}px`;
+    $('o_inspM').textContent = f < 46 ? 'ROW BY ROW · 2 SHEETS' : 'NESTIQ NEST · 1 SHEET';
+    $('o_inspM').style.color = f < 46 ? '#4b4840' : 'var(--green)';
+    $('o_insp').style.transform = `scale(${0.94 + 0.06 * spring(prog(lt, 0, .4))})`;
+    const eT = wordT(7, 'sirf'); if (t >= eT) { show('o_21', 1); $('o_21').style.transform = `translateX(-50%) scale(${spring(prog(t, eT, eT + .45))})`; }
+  }
+  // 9: by hand vs NestIQ
+  if (t >= T.s9 && t < T.s10) {
+    show('o_hand', 1); $('o_hand').style.transform = `translateX(${(1 - easeOut(prog(t, T.s9, T.s9 + .35))) * -900}px)`;
+    const qT = wordT(8, 'nestiq'); if (t >= qT - .1) { show('o_nq', 1); $('o_nq').style.transform = `translateX(${(1 - easeOut(prog(t, qT - .1, qT + .25))) * 900}px)`; }
+  }
+  // 10: CTA
+  if (t >= T.s10) {
+    show('o_end', 1); $('o_end').style.transform = `scale(${0.85 + 0.15 * spring(prog(t, T.s10, T.s10 + .5))})`;
+    const cT = wordT(9, 'comment'); $('o_cta').style.transform = `scale(${t >= cT ? 1 + .08 * Math.sin(Math.PI * prog(t, cT, cT + .4)) : 1})`;
+  }
+}
+
+// ---------- captions: up to 3 words, current word in a green box ----------
+const CH = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const nx = WORDS[i + 1]; if (cur.length >= 3 || /[,.?]$/.test(w.w) || !nx || nx.l !== w.l) { CH.push(cur); cur = []; } }); }
+function captions(t) {
+  const c = CH.find((c, i) => t >= (i ? c[0].s - .03 : 0) && t < Math.min(c[c.length - 1].e + .25, (CH[i + 1] || [{ s: 1e9 }])[0].s - .03));
+  $('cap').innerHTML = c ? c.map(w => `<span class="${t >= w.s && t < w.e + .05 ? 'on' : ''}">${w.w}</span>`).join('') : '';
+}
+
+function seek(t) { world(t); cameraAt(t); overlays(t); captions(t); renderer.render(scene, cam);
+  return Promise.all([...document.images].filter(i => i.getAttribute('src') && i.offsetParent).map(i => i.decode().catch(() => {}))); }
+window.seek = seek; window.DURATION = END; window.READY = true;
+if (!location.search.includes('render')) {
+  const a = $('audio'); let t0 = performance.now();
+  document.body.addEventListener('click', () => { a.currentTime = 0; a.play(); t0 = performance.now(); });
+  (function loop() { seek(a.paused ? ((performance.now() - t0) / 1000) % END : a.currentTime); requestAnimationFrame(loop); })();
+} else { seek(Number(new URLSearchParams(location.search).get('t')) || 0); }
+</script>
+</body>
+</html>
