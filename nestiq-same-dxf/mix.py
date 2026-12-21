@@ -1,6 +1,6 @@
 # 12 s seamless loop: lo-fi bed (4 bars at 80 bpm, tails wrapped round to the start) + soft sfx on the nest and the stamp.
 import numpy as np, soundfile as sf
-SR = 48000; DUR = 9.0; N = int(DUR * SR); rng = np.random.default_rng(3)
+SR = 48000; DUR = 12.0; N = int(DUR * SR); rng = np.random.default_rng(3)
 mus = np.zeros(N); sfx = np.zeros(N)
 def put(buf, t, sig, g=1.0):              # circular: anything past the end wraps to the start, so the loop has no seam
     i = int(t * SR) % N
@@ -23,13 +23,17 @@ for bar in range(4):
         if j % 2 == 0: put(mus, bt, tone(55, .3, .002, .1) * 1.3)
         put(mus, bt + beat / 2, noise(.04) * env(int(.04 * SR), .0005, .008) * .3)
         if j in (1, 3): put(mus, bt, lp(noise(.12), .5) * env(int(.12 * SR), .001, .04) * .6)
-# nest: rising shimmer from 1.8 to 5.5, soft click per part landing
-d = 3.7; x = np.arange(int(d * SR)) / SR
-put(sfx, 1.5, np.sin(2 * np.pi * np.cumsum(400 + 500 * (x / d) ** 1.5) / SR) * .12 * np.sin(np.pi * x / d) + lp(noise(d), .1) * .25 * (x / d), .8)
-for k in range(28): put(sfx, 1.6 + 3.5 * (k / 28) ** .8 + rng.random() * .05, tone(2600 + rng.random() * 600, .03, .0005, .006), .25)
-# stamp thunk + chime
-put(sfx, 5.4, tone(85, .35, .002, .12), .9); put(sfx, 5.4, noise(.05) * env(int(.05 * SR), .0005, .01), .55)
-put(sfx, 5.45, sum(a * tone(1046 * k, 1.2, .002, .5 / k) for k, a in [(1, .6), (2, .25), (3, .12)]), .35)
+# nest: rising shimmer while the parts move (2.0-6.7), soft click per part landing
+d = 4.7; x = np.arange(int(d * SR)) / SR
+put(sfx, 2.0, np.sin(2 * np.pi * np.cumsum(400 + 500 * (x / d) ** 1.5) / SR) * .12 * np.sin(np.pi * x / d) + lp(noise(d), .1) * .25 * (x / d), .8)
+for k in range(32): put(sfx, 2.1 + 4.4 * (k / 32) ** .8 + rng.random() * .05, tone(2600 + rng.random() * 600, .03, .0005, .006), .25)
+# zoom into the holes: soft whoosh in and out
+def whoosh(d):
+    n = noise(d); xx = np.linspace(0, 1, len(n)); return lp(n, .15) * np.sin(np.pi * xx) ** 2
+put(sfx, 6.85, whoosh(.6), .5); put(sfx, 8.7, whoosh(.5), .35)
+# stamp thunk + chime on "NOT NEEDED"
+put(sfx, 9.2, tone(85, .35, .002, .12), .9); put(sfx, 9.2, noise(.05) * env(int(.05 * SR), .0005, .01), .55)
+put(sfx, 9.25, sum(a * tone(1046 * k, 1.2, .002, .5 / k) for k, a in [(1, .6), (2, .25), (3, .12)]), .35)
 mix = mus / np.abs(mus).max() * .55 + sfx / np.abs(sfx).max() * .45
 mix = np.tanh(mix * 1.3) / 1.3; mix *= .89 / np.abs(mix).max()
 sf.write('mix-pre.wav', np.stack([mix, mix], 1), SR)

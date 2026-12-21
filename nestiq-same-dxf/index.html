@@ -2,7 +2,7 @@
 <html><head><meta charset="utf-8"><title>NestIQ · Wahi DXF loop</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--paper:#f4f2ec;--ink:#16150f;--green:#059669;--green2:#047857;--muted:#6b675c}
+:root{--paper:#f4f2ec;--ink:#16150f;--green:#059669;--green2:#047857;--muted:#6b675c;--coral:#e4572e}
 *{box-sizing:border-box;margin:0}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
 body{font-family:Geist,sans-serif;color:var(--ink);position:relative;
@@ -10,69 +10,82 @@ body{font-family:Geist,sans-serif;color:var(--ink);position:relative;
 .mono{font-family:'Geist Mono',monospace}
 #tag{position:absolute;left:0;right:0;top:170px;text-align:center}
 #tag span{display:inline-block;background:var(--ink);color:#fff;font-size:30px;letter-spacing:.08em;padding:10px 22px;border-radius:10px;font-weight:600}
-#head{position:absolute;left:0;right:0;top:246px;text-align:center;font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:112px}
-#head .g{color:var(--green)}
-.card{position:absolute;left:60px;width:960px;background:#fff;border-radius:22px;box-shadow:0 2px 0 rgba(22,21,15,.06),0 18px 40px rgba(22,21,15,.10);overflow:hidden;border:2px solid rgba(22,21,15,.08)}
-.card .lab{position:absolute;left:22px;top:16px;z-index:3;font-size:24px;font-weight:700;letter-spacing:.06em;padding:6px 14px;border-radius:8px;background:var(--ink);color:#fff}
-.card .img{position:absolute;left:0;top:0;width:960px;height:445px;background-size:960px 445px}
-#A{top:540px;height:445px} #B{top:1010px;height:445px}
-#stamp{position:absolute;left:50%;top:1232px;z-index:5;transform:translate(-50%,-50%) rotate(-6deg);font-size:64px;font-weight:900;letter-spacing:.02em;color:var(--green2);border:8px solid var(--green2);border-radius:18px;padding:10px 30px;background:rgba(255,255,255,.92);white-space:nowrap}
-#stats{position:absolute;left:60px;right:60px;top:1488px;display:flex;gap:20px}
+.step{position:absolute;left:0;right:0;top:250px;text-align:center;font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:104px;opacity:0}
+.step .g{color:var(--green)} .step .r{color:var(--coral)}
+.card{position:absolute;left:24px;width:1032px;height:463px;background:#fbfaf7;border-radius:20px;box-shadow:0 2px 0 rgba(22,21,15,.06),0 18px 40px rgba(22,21,15,.12);overflow:hidden;border:3px solid var(--ink)}
+.card .lab{position:absolute;left:16px;top:14px;z-index:3;font-size:26px;font-weight:700;letter-spacing:.06em;padding:6px 14px;border-radius:8px;background:var(--ink);color:#fff}
+.zoom{position:absolute;inset:0;transform-origin:1.5% 100%}
+.img{position:absolute;inset:0;background-size:100% 100%}
+#A{top:540px} #B{top:1028px}
+#stamp{position:absolute;left:50%;top:1259px;z-index:5;transform:translate(-50%,-50%) rotate(-6deg);font-size:76px;font-weight:900;letter-spacing:.02em;color:var(--green2);border:9px solid var(--green2);border-radius:20px;padding:12px 34px;background:rgba(255,255,255,.94);white-space:nowrap}
+#stats{position:absolute;left:24px;right:24px;top:1516px;display:flex;gap:18px}
 .st{flex:1;background:var(--ink);color:#fff;border-radius:18px;padding:16px 24px}
 .st .k{font-size:22px;letter-spacing:.1em;color:#b9b5a8;font-weight:600}
-.st .v{font-size:62px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+.st .v{font-size:64px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
 .st .v b{color:#34d399}
-#foot{position:absolute;left:0;right:0;top:1640px;text-align:center}
-#foot .l{display:inline-flex;align-items:center;gap:14px;font-size:44px;font-weight:800;background:#fff;border-radius:16px;padding:12px 24px;box-shadow:0 8px 24px rgba(22,21,15,.10)}
-#foot .s{font-size:24px;color:var(--muted);margin-top:14px}
+#foot{position:absolute;left:0;right:0;top:1668px;text-align:center}
+#foot .l{display:inline-flex;align-items:center;gap:14px;font-size:42px;font-weight:800;background:#fff;border-radius:16px;padding:10px 22px;box-shadow:0 8px 24px rgba(22,21,15,.10)}
+#foot .s{font-size:24px;color:var(--muted);margin-top:12px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><clipPath id="lc"><rect x="4" y="4" width="56" height="56" rx="13"/></clipPath><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea573"/><stop offset="1" stop-color="#047857"/></linearGradient>
 <symbol id="L" viewBox="0 0 64 64"><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></symbol></defs></svg>
 
 <div id="tag" class="mono"><span>DEMO JOB · 66 PARTS · SAME DXF</span></div>
-<div id="head">Wahi DXF.<br>2 sheet ki jagah <span class="g">1.</span></div>
+<div class="step" id="s1">Haath se:<br><span class="r">2 sheets</span></div>
+<div class="step" id="s2">Wahi DXF,<br><span class="g">NestIQ</span> mein…</div>
+<div class="step" id="s3">Chhote parts,<br><span class="g">holes ke andar</span></div>
+<div class="step" id="s4"><span class="g">1 sheet.</span><br>65.5% yield.</div>
 
-<div id="A" class="card"><div class="lab mono" id="la">SHEET 1</div><div class="img" id="a0"></div><div class="img" id="a1"></div></div>
-<div id="B" class="card"><div class="lab mono" id="lb">SHEET 2</div><div class="img" id="b0"></div><div class="img" id="b1"></div></div>
+<div id="A" class="card"><div class="lab mono" id="la">SHEET 1</div><div class="zoom" id="za"><div class="img" id="a0"></div><div class="img" id="a1"></div></div></div>
+<div id="B" class="card"><div class="lab mono" id="lb">SHEET 2</div><div class="zoom"><div class="img" id="b0"></div><div class="img" id="b1"></div></div></div>
 <div id="stamp">NOT NEEDED</div>
 
 <div id="stats">
   <div class="st"><div class="k mono">SHEETS</div><div class="v" id="sv">2</div></div>
   <div class="st" style="flex:1.5"><div class="k mono">MATERIAL YIELD</div><div class="v" id="yv">32.8%</div></div>
 </div>
-<div id="foot"><div class="l"><svg width="54" height="54"><use href="#L"/></svg>NestIQ</div><div class="s mono">true-shape nesting · nestiq.si</div></div>
+<div id="foot"><div class="l"><svg width="52" height="52"><use href="#L"/></svg>NestIQ</div><div class="s mono">true-shape nesting · nestiq.si</div></div>
 
 <script>
-const DUR = 9;
+const DUR = 12;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), prog = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
 const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const easeOut = p => 1 - Math.pow(1 - p, 3);
 const spring = p => p <= 0 ? 0 : p >= 1 ? 1 : 1 - Math.exp(-6 * p) * Math.cos(9 * p);
 const $ = id => document.getElementById(id);
-const src = (s, f) => `url(crops/${s}${String(f).padStart(4, '0')}.jpg)`;
-// timeline: hold row-by-row, slow-mo the NestIQ nest, hold the result, cross back to the start for a seamless loop
-const T1 = 1.5, T2 = 5.2, T3 = 8.3, LAST = 110, FINAL = 111;
-function frameAt(t) {                  // returns [frameA, frameB, mix]
+const src = (s, f) => `url(crops/${s}${f === 'final' ? 'final' : String(f).padStart(4, '0')}.jpg)`;
+// 0 before · 2.0 the nest plays · 6.9 zoom into the holes · 9.2 back out, sheet 2 stamped · 11.2 cross back to the start
+const T1 = 2.0, T2 = 6.7, Z0 = 6.9, Z1 = 7.5, Z2 = 8.7, Z3 = 9.2, T3 = 11.2, LAST = 140;
+function frameAt(t) {
   if (t < T1) return [0, 0, 0];
-  if (t < T2) { const x = LAST * prog(t, T1, T2); return [Math.floor(x), Math.min(LAST, Math.floor(x) + 1), x % 1]; }
-  if (t < T2 + .4) return [LAST, FINAL, prog(t, T2, T2 + .4)];
-  if (t < T3) return [FINAL, FINAL, 0];
-  return [FINAL, 0, ease(prog(t, T3, DUR))];
+  if (t < T2) { const x = LAST * Math.pow(prog(t, T1, T2), .7); return [Math.floor(x), Math.min(LAST, Math.floor(x) + 1), x % 1]; }
+  if (t < T2 + .3) return [LAST, 'final', prog(t, T2, T2 + .3)];
+  if (t < T3) return ['final', 'final', 0];
+  return ['final', 0, ease(prog(t, T3, DUR))];
 }
+// [id, from, to]; s1 also comes back at the loop's end, so the cut back to frame 0 is clean
+const STEPS = [['s1', 0, T1], ['s2', T1, Z0], ['s3', Z0, Z3 - .1], ['s4', Z3 - .1, T3 + .4]];
 function seek(t) {
   t = ((t % DUR) + DUR) % DUR;
   const [f0, f1, m] = frameAt(t);
   for (const s of ['a', 'b']) { $(s + '0').style.backgroundImage = src(s, f0); $(s + '1').style.backgroundImage = src(s, f1); $(s + '1').style.opacity = m; }
-  // stamp on sheet 2 once the nest lands
-  const sp = spring(prog(t, T2 + .2, T2 + .7)), out = 1 - prog(t, T3, T3 + .3);
-  $('stamp').style.opacity = t > T2 + .2 ? out : 0;
+  STEPS.forEach(([id, a, b]) => {
+    const tail = id === 's1' && t >= T3 + .4, on = (t >= a && t < b) || tail;
+    const st = tail ? T3 + .4 : a, p = st === 0 ? 1 : easeOut(prog(t, st, st + .35));
+    $(id).style.opacity = on ? p : 0;
+    $(id).style.transform = `translateY(${on ? (1 - p) * 40 : 0}px)`;
+  });
+  const z = ease(prog(t, Z0, Z1)) * (1 - ease(prog(t, Z2, Z3)));
+  $('za').style.transform = `scale(${1 + 1.6 * z})`;
+  $('B').style.opacity = 1 - .65 * z;
+  const sp = spring(prog(t, Z3, Z3 + .5)), out = 1 - prog(t, T3, T3 + .3);
+  $('stamp').style.opacity = t > Z3 ? out : 0;
   $('stamp').style.transform = `translate(-50%,-50%) rotate(-6deg) scale(${1.6 - .6 * sp})`;
-  $('B').style.filter = `saturate(${1 - .6 * prog(t, T2, T2 + .4) * out})`;
-  // counters
   const yp = ease(prog(t, T1 + .3, T2)) * (t < (T3 + DUR) / 2 ? 1 : 0);
   $('yv').innerHTML = yp > .999 ? '32.8% → <b>65.5%</b>' : yp < .001 ? '32.8%' : `<b>${(32.8 + 32.7 * yp).toFixed(1)}%</b>`;
-  $('sv').innerHTML = (t > T2 - .4 && t < T3 + .4) ? '2 → <b>1</b>' : '2';
-  $('la').textContent = 'SHEET 1'; $('lb').textContent = 'SHEET 2';
-  $('la').style.background = $('lb').style.background = (t >= T2 - .4 && t < T3 + .4) ? 'var(--green2)' : 'var(--ink)';
+  const one = t > T2 && t < (T3 + DUR) / 2;
+  $('sv').innerHTML = one ? '2 → <b>1</b>' : '2';
+  $('la').style.background = $('lb').style.background = one ? 'var(--green2)' : 'var(--ink)';
   return Promise.all([...document.querySelectorAll('.img')].map(el => new Promise(r => { const u = el.style.backgroundImage.slice(5, -2); const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
 }
 window.seek = seek; window.DURATION = DUR; window.READY = true;
