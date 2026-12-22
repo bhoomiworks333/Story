@@ -317,7 +317,7 @@ function overlays(t) {
   // 2b: the rupee number counts up on its words
   if (t >= T.s2b && t < T.s3) {
     show('o_rs', 1); show('o_fine', 1);
-    const rT = wordT(1, '₹'), p = easeOut(prog(t, rT, rT + 1.2));
+    const rT = wordT(1, 'matlab') + .2, p = easeOut(prog(t, rT, wordT(1, '₹') + .9));
     $('o_rsn').textContent = '₹' + Math.round(1050000 * p).toLocaleString('en-IN');
     $('o_rs').style.transform = `scale(${0.8 + 0.2 * spring(prog(t, T.s2b, T.s2b + .4))})`;
   }
