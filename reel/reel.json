@@ -1,0 +1,20 @@
+{
+  "bpm": 116.5,
+  "music": null,
+  "music_start": 0,
+  "accent": "#FFC83D",
+  "end": ["One person shouldn't", "have to remember", "all of this."],
+  "shots": [
+    {"id": "00_hook",      "caption": "POV: You are a founder", "do": "Writing at the desk, looking down. Phone close, chest up.", "focus": [0.5, 0.42], "size": 1.0},
+    {"id": "01_commute",   "caption": "Heading to office",  "do": "Driving or in a cab. Film from the back seat.",      "focus": [0.6, 0.45], "size": 0.75},
+    {"id": "02_whiteboard","caption": "Product review",     "do": "Drawing a system on the whiteboard, back half-turned.", "focus": [0.4, 0.45], "size": 0.6},
+    {"id": "03_client",    "caption": "Client call",        "do": "Pacing in a corridor on the phone. Film from far.",  "focus": [0.35, 0.5], "size": 0.45},
+    {"id": "04_factory",   "caption": "On the shop floor",  "do": "At a client site, pointing at a machine or stock.",  "focus": [0.6, 0.5], "size": 0.55},
+    {"id": "05_debug",     "caption": "Fixing a bug",       "do": "Leaning into the screen, over the shoulder.",        "focus": [0.45, 0.4], "size": 0.85},
+    {"id": "06_hiring",    "caption": "Hiring",             "do": "Side profile across a table, listening.",            "focus": [0.4, 0.4], "size": 0.8},
+    {"id": "07_lunch",     "caption": "Short lunch break",  "do": "Laughing over a tiffin. The one light moment.",      "focus": [0.5, 0.42], "size": 0.65},
+    {"id": "08_team",      "caption": "Team review",        "do": "Two or three people round one laptop, standing.",    "focus": [0.45, 0.42], "size": 0.55},
+    {"id": "09_late",      "caption": "Late night",         "do": "Dark office, only the laptop lighting the face.",    "focus": [0.55, 0.42], "size": 0.75},
+    {"id": "10_papa",      "caption": "Calling Papa",       "do": "Sitting alone, on the phone, smiling. Hold still.",  "focus": [0.5, 0.45], "size": 0.7}
+  ]
+}
