@@ -348,7 +348,7 @@ function overlays(t) {
   }
   if (t >= T.s6b && t < T.s7) {
     show('o_rs', 1); show('o_fine', 1);
-    const rT = wordT(6, 'matlab') + .2, p = easeOut(prog(t, rT, wordT(6, '₹') + .9));
+    const rT = T.s6b + .05, p = easeOut(prog(t, rT, wordT(6, '₹') + .9));
     $('o_rsn').textContent = '₹' + Math.round(1050000 * p).toLocaleString('en-IN');
     $('o_rs').style.transform = `scale(${0.8 + 0.2 * spring(prog(t, T.s6b, T.s6b + .4))})`;
   }
