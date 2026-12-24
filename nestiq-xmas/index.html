@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NestIQ — Scrap ka Christmas tree</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --ink: #16150f; --green: #059669; --green2: #047857; --coral: #e8735a; --red: #dc2626; --paper: #f4f2ec;
+          --sans: "Geist", "Noto Sans Devanagari", system-ui, sans-serif; --mono: "Geist Mono", monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #b9bcc0; font-family: var(--sans); }
+  #v { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .o { position: absolute; display: none; }
+  .chip { background: #fff; color: var(--ink); border-radius: 16px; padding: 14px 26px; font-weight: 800; box-shadow: 0 20px 40px -18px rgba(0,0,0,.5); white-space: nowrap; }
+  .tag { font-family: var(--mono); font-weight: 700; letter-spacing: .06em; }
+  .card { background: var(--paper); border-radius: 22px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); overflow: hidden; }
+  #cap { position: absolute; left: 40px; right: 40px; top: 1420px; text-align: center; z-index: 50; font-size: 70px; font-weight: 800; line-height: 1.15; color: #fff;
+         -webkit-text-stroke: 14px rgba(15,15,15,.92); paint-order: stroke fill; letter-spacing: -.01em; }
+  #cap span { display: inline-block; margin: 0 .12em; padding: 0 .14em; border-radius: 12px; }
+  #cap span.on { background: var(--green); -webkit-text-stroke: 0; }
+  #shade { position: absolute; inset: 0; background: rgba(20,22,26,.0); pointer-events: none; }
+  .ish { position: relative; width: 1020px; height: 458px; border: 4px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fbfaf7; }
+  .ii { position: absolute; inset: 0; background-size: 100% 100%; }
+  .isl { position: absolute; left: 14px; top: 12px; z-index: 3; font-size: 26px; padding: 6px 14px; border-radius: 8px; background: var(--ink); color: #fff; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 60; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="v">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="shade"></div>
+  <!-- 1. hook -->
+  <div id="o_q" class="o" style="left:60px;right:60px;top:300px;text-align:center">
+    <div class="chip" style="display:inline-block;font-size:86px;line-height:1.05;padding:28px 40px;border-radius:28px">Har factory ka<br><span style="color:var(--red)">Christmas tree</span> 🎄</div></div>
+  <div id="o_sk" class="o chip tag" style="font-size:64px;background:var(--red);color:#fff">SCRAP KA ↓</div>
+  <!-- 2. what the tree is made of -->
+  <div id="o_ta" class="o chip tag" style="font-size:44px">BACHE HUE TUKDE</div>
+  <div id="o_tb" class="o chip tag" style="font-size:44px">HOLES KA METAL</div>
+  <div id="o_tc" class="o chip tag" style="font-size:44px">BEECH KI JAGAH</div>
+  <!-- 3. numbers -->
+  <div id="o_sheets" class="o chip" style="font-size:54px">200 sheets <span style="color:#69655c">/ month</span></div>
+  <div id="o_pct" class="o chip" style="font-size:64px;background:var(--red);color:#fff">7% better yield</div>
+  <div id="o_rs" class="o" style="left:0;right:0;top:250px;text-align:center">
+    <div style="display:block;font-size:150px;font-weight:900;color:#fff;letter-spacing:-.04em;-webkit-text-stroke:16px var(--red);paint-order:stroke fill" id="o_rsn">₹0</div>
+    <div class="tag" style="font-size:40px;color:#fff;background:var(--red);display:inline-block;padding:6px 18px;border-radius:10px;margin-top:6px">SAAL KE*</div>
+  </div>
+  <div id="o_fine" class="o tag" style="left:40px;right:40px;top:1560px;text-align:center;font-size:24px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.8)">*Example from NestIQ ROI calculator: 200 sheets × ₹4,500, utilization 65% → 72% = ₹87,500/month × 12</div>
+  <!-- 4. the gift -->
+  <div id="o_santa" class="o chip" style="font-size:60px">🎅 Santa? <span style="color:var(--red)">Nahi.</span></div>
+  <div id="o_logo" class="o">
+    <div class="chip" style="display:inline-flex;align-items:center;gap:24px;padding:26px 44px;border-radius:30px">
+      <svg width="110" height="110" viewBox="0 0 64 64"><defs><clipPath id="lc"><rect x="4" y="4" width="56" height="56" rx="13"/></clipPath><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea573"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
+      <span style="font-size:110px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div></div>
+  <!-- 5. the coral nest, close up -->
+  <div id="o_hero" class="o card" style="left:30px;width:1020px;top:420px;height:458px;border:4px solid var(--ink);background:#fbfaf7">
+    <div id="o_heroz" style="position:absolute;inset:0;transform-origin:1.5% 100%;background:url(coral/afinal.jpg) 0 0/100% 100%"></div>
+    <div class="tag" style="position:absolute;left:14px;top:12px;font-size:26px;padding:6px 14px;border-radius:8px;background:var(--green2);color:#fff">SHEET 1 · NESTIQ</div>
+  </div>
+  <div id="o_heroT" class="o chip" style="left:50%;top:930px;transform:translateX(-50%);font-size:46px"></div>
+  <!-- 6. next year -->
+  <div id="o_small" class="o chip tag" style="font-size:52px">AGLE SAAL: <span style="color:var(--green)">CHHOTA TREE</span></div>
+  <div id="o_profit" class="o chip" style="font-size:76px;background:var(--green);color:#fff">Bada profit ↑</div>
+  <!-- 7. CTA -->
+  <div id="o_end" class="o" style="left:0;right:0;top:300px;text-align:center">
+    <div class="tag" style="font-size:44px;color:#fff;margin-bottom:28px;text-shadow:0 3px 10px rgba(0,0,0,.6)">🎄 MERRY CHRISTMAS 🎄</div>
+    <div class="chip" style="display:inline-flex;align-items:center;gap:22px;padding:24px 40px;border-radius:26px">
+      <svg width="100" height="100" viewBox="0 0 64 64"><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
+      <span style="font-size:100px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div>
+    <div style="margin-top:40px"><span class="chip" style="font-size:52px;background:#34d399">PEHLA JOB FREE</span></div>
+    <div id="o_cta" style="margin:40px 100px 0;background:var(--ink);color:#fff;border-radius:24px;padding:34px;font-size:84px;font-weight:800">Comment <span style="color:#34d399">NEST</span> 👇</div>
+    <div class="tag" style="margin-top:36px;font-size:64px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.6)">nestiq.si</div>
+    <div class="tag" style="margin-top:16px;font-size:26px;color:#fff;opacity:.85">Pehla job free · card nahi chahiye</div>
+  </div>
+  <div id="cap"></div>
+  <div id="flash"></div>
+  <img id="o_pre" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0.01" alt="">
+</div>
+<audio id="audio" src="mix.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script type="module">
+import * as THREE from './vendor/three.module.js';
+import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
+
+// ---------- helpers ----------
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const spring = p => p <= 0 ? 0 : p >= 1 ? 1 : 1 - Math.exp(-6 * p) * Math.cos(9 * p * (1 - p));
+const lerp = (a, b, p) => a + (b - a) * p;
+const rng = s => () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+const $ = id => document.getElementById(id);
+const LS = i => LINES[i][0], LE = i => LINES[i][1];
+const W = i => { const w = WORDS.filter(w => w.l === i); return n => w[n]; };   // n-th word of line i
+const wordT = (line, text) => (WORDS.find(w => w.l === line && w.w.toLowerCase().replace(/[^a-z0-9₹%]/g, '').startsWith(text)) || { s: LS(line) }).s;
+
+// ---------- renderer, scene, light ----------
+const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1080, 1920, false); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#b4b8bd');
+const HALF = 10, cam = new THREE.OrthographicCamera(-HALF * 9 / 16, HALF * 9 / 16, HALF, -HALF, 0.1, 400);
+const DIR = new THREE.Vector3(1, 1.15, 1.25).normalize();
+scene.add(new THREE.HemisphereLight('#ffffff', '#7d838b', 1.7));
+const sun = new THREE.DirectionalLight('#fff1e2', 2.7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 120 }); sun.shadow.radius = 5; sun.shadow.bias = -0.0006;
+scene.add(sun, sun.target);
+
+const mats = {};
+const M = c => mats[c] || (mats[c] = new THREE.MeshStandardMaterial({ color: c, roughness: .82, metalness: 0 }));
+function mesh(geo, c, x = 0, y = 0, z = 0, parent = scene) { const m = new THREE.Mesh(geo, typeof c === 'string' ? M(c) : c); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
+const rbox = (w, h, d, c, x, y, z, p, r = 0.06) => mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.1, h / 2.1, d / 2.1)), c, x, y, z, p);
+const box = (w, h, d, c, x, y, z, p) => mesh(new THREE.BoxGeometry(w, h, d), c, x, y, z, p);
+const group = (x = 0, y = 0, z = 0, p = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
+const CORAL = '#e8735a', CORAL2 = '#f19479', STEEL = '#c9ced4', DARK = '#33363b', ORANGE = '#f26b1d';
+
+// ---------- the factory ----------
+box(160, .2, 160, '#8f949b', 0, -.1, 0);
+for (const [w, d, x, z, c] of [[60, .22, 0, 3.2, '#e2633b'], [.22, 60, -9.5, 0, '#e2633b'], [60, .16, 0, -2.4, '#e9e9e6'], [.16, 60, 10.5, 0, '#e9e9e6'], [60, .22, 0, 13, '#e2633b']]) box(w, .02, d, c, x, .011, z);
+// two walls with windows
+const wall = group(0, 0, 0);
+box(60, 8, .5, '#c6c9cd', 0, 4, -14, wall); box(.5, 8, 60, '#bfc2c6', -16, 4, 0, wall);
+for (let i = 0; i < 6; i++) { const x = -12 + i * 5; box(3.4, 2.6, .2, '#41464d', x, 5, -13.7, wall); box(3.6, .14, .3, '#e9e9e6', x, 3.65, -13.6, wall); box(.14, 2.6, .25, '#e9e9e6', x, 5, -13.6, wall); }
+for (let i = 0; i < 6; i++) { const z = -10 + i * 5; box(.2, 2.6, 3.4, '#41464d', -15.7, 5, z, wall); box(.3, .14, 3.6, '#e9e9e6', -15.6, 3.65, z, wall); }
+box(5, 5.5, .3, '#e2633b', 8, 2.75, -13.8, wall);   // big orange roller door
+
+// laser machines with moving gantries
+const lasers = [];
+function laser(x, z) {
+  const g = group(x, 0, z);
+  rbox(7.6, 1.5, 3.8, '#ecebe7', 0, .75, 0, g, .12); box(7.2, .12, 3.4, '#2b2d31', 0, 1.56, 0, g);
+  for (let i = -3.3; i <= 3.3; i += .45) box(.07, .05, 3.3, '#55585e', i, 1.64, 0, g);
+  rbox(.5, 1.7, 4.1, '#d9d8d2', -4, .85, 0, g); rbox(1.4, 1.2, 1, DARK, 3.2, 2.1, 2.5, g);
+  const sheet = box(6.4, .05, 3.0, CORAL2, -.2, 1.68, 0, g);
+  const gan = group(0, 0, 0, g); rbox(.55, .45, 4.3, DARK, 0, 2.45, 0, gan); const head = rbox(.55, .9, .55, ORANGE, 0, 2.1, .2, gan);
+  const glow = mesh(new THREE.SphereGeometry(.12, 12, 8), new THREE.MeshBasicMaterial({ color: '#fff2b0' }), 0, 1.72, .2, gan); glow.castShadow = false;
+  lasers.push({ gan, head, glow, ph: x * .37 + z * .11 }); return g;
+}
+laser(-3, -7.5); laser(6, -7.5); laser(-3, -1.5);
+
+// sheet rack
+const rack = group(7.5, 0, 0.5); rack.rotation.y = -Math.PI / 2;
+for (const [x, z] of [[-2.3, -1.1], [2.3, -1.1], [-2.3, 1.1], [2.3, 1.1]]) box(.18, 4.6, .18, '#3a3d42', x, 2.3, z, rack);
+for (let l = 0; l < 4; l++) { box(4.8, .12, 2.4, '#4a4e54', 0, .35 + l * 1.25, 0, rack); for (let k = 0; k < 4; k++) box(4.2 - k * .3, .07, 2 - k * .15, k % 2 ? CORAL : CORAL2, (k - 1.5) * .1, .45 + l * 1.25 + k * .08, 0, rack); }
+
+// pallet with the month's sheets (40 slabs stand for 200 sheets)
+const pallet = group(1.5, 0, 7.5);
+rbox(4.2, .35, 2.6, '#b9875a', 0, .18, 0, pallet, .04);
+const slabs = []; for (let k = 0; k < 40; k++) slabs.push(box(4, .055, 2.4, k % 2 ? CORAL : CORAL2, 0, .4 + k * .06, 0, pallet));
+
+// skeletons: cut sheets with holes
+function skeleton(seed, w = 2.6, h = 1.5) {
+  const r = rng(seed), s = new THREE.Shape(); s.moveTo(-w / 2, -h / 2); s.lineTo(w / 2, -h / 2); s.lineTo(w / 2, h / 2); s.lineTo(-w / 2, h / 2); s.lineTo(-w / 2, -h / 2);
+  for (let i = 0; i < 5; i++) {
+    const cx = -w / 2 + .35 + (i % 3) * (w - .7) / 2 + (r() - .5) * .1, cy = (i < 3 ? .3 : -.35) + (r() - .5) * .08, p = new THREE.Path();
+    if (r() < .45) p.absarc(cx, cy, .18 + r() * .07, 0, Math.PI * 2, true);
+    else { const a = .22 + r() * .12, b = .16 + r() * .08; p.moveTo(cx - a, cy - b); p.lineTo(cx - a, cy + b); p.lineTo(cx + a, cy + b); p.lineTo(cx + a, cy - b); p.lineTo(cx - a, cy - b); }
+    s.holes.push(p);
+  }
+  const g = new THREE.ExtrudeGeometry(s, { depth: .05, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g;
+}
+// scrap bin (skip) with a heap of skeletons
+function skip(x, z, n, seed) {
+  const g = group(x, 0, z), c = '#3a3f46';
+  rbox(3.4, .2, 2.2, c, 0, .1, 0, g, .04); rbox(3.4, 1.5, .15, c, 0, .85, -1.05, g, .04); rbox(3.4, 1.5, .15, c, 0, .85, 1.05, g, .04);
+  rbox(.15, 1.5, 2.2, c, -1.65, .85, 0, g, .04); rbox(.15, 1.5, 2.2, c, 1.65, .85, 0, g, .04);
+  box(3.6, .12, .25, '#e2633b', 0, 1.62, 1.1, g);
+  const r = rng(seed), heap = group(0, 0, 0, g);
+  for (let k = 0; k < n; k++) { const m = mesh(skeleton(seed * 13 + k, 2.4 + r() * .5, 1.3 + r() * .4), k % 3 ? CORAL : STEEL, (r() - .5) * .6, .3 + k * .16, (r() - .5) * .4, heap); m.rotation.set((r() - .5) * .5, r() * Math.PI, (r() - .5) * .6); }
+  return { g, heap };
+}
+const BIN = skip(-6, 7, 11, 3);
+
+// workers
+const workers = [];
+function worker(x, z, ry = 0) {
+  const g = group(x, 0, z); g.rotation.y = ry; const c = ORANGE;
+  const body = mesh(new THREE.CapsuleGeometry(.33, .72, 6, 14), c, 0, 1.18, 0, g);
+  const head = mesh(new THREE.SphereGeometry(.27, 18, 14), c, 0, 2.0, 0, g);
+  const helmet = mesh(new THREE.SphereGeometry(.29, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), '#ffd34d', 0, 2.05, 0, g);
+  const legs = [-.15, .15].map(sx => { const p = group(sx, .78, 0, g); mesh(new THREE.CapsuleGeometry(.13, .5, 4, 8), c, 0, -.38, 0, p); return p; });
+  const arms = [-.42, .42].map(sx => { const p = group(sx, 1.5, 0, g); mesh(new THREE.CapsuleGeometry(.1, .5, 4, 8), c, 0, -.32, 0, p); return p; });
+  const w = { g, legs, arms, base: [x, z] }; workers.push(w); return w;
+}
+const wA = worker(-1.2, 2.4, .4), wB = worker(4.5, -4.2, -1.2), wC = worker(-7.5, 3.6, .9), wD = worker(10.5, 5, -2.2);
+const walk = (w, t, on) => { const s = on ? Math.sin(t * 9) * .6 : 0; w.legs[0].rotation.x = s; w.legs[1].rotation.x = -s; w.arms[0].rotation.x = -s * .6; w.arms[1].rotation.x = s * .6; w.g.position.y = on ? Math.abs(Math.sin(t * 9)) * .05 : 0; };
+
+// kabaadi hand-cart with a load of skeletons, pushed by a worker
+const cart = group(-3, 0, 10);
+rbox(3.2, .16, 1.8, '#b9875a', 0, 1.0, 0, cart, .03);
+for (const z of [-1, 1]) { const wh = mesh(new THREE.TorusGeometry(.55, .1, 10, 28), DARK, 0, .58, z, cart); }
+for (const z of [-.75, .75]) { const h = box(1.6, .08, .08, '#7a5a3a', -2.2, 1.15, z, cart); h.rotation.z = -.2; }
+const cartLoad = group(0, 0, 0, cart); { const r = rng(41); for (let k = 0; k < 7; k++) { const m = mesh(skeleton(500 + k, 2.4, 1.3), k % 2 ? CORAL : STEEL, (r() - .5) * .3, 1.12 + k * .09, (r() - .5) * .2, cartLoad); m.rotation.set((r() - .5) * .3, (r() - .5) * .5, (r() - .5) * .25); } }
+const wCart = worker(-5.6, 10, -Math.PI / 2 + Math.PI);
+wCart.g.rotation.y = Math.PI / 2;
+
+
+// ---------- the scrap Christmas tree ----------
+const TX = 3.6, TZ = 3.0;
+const tree = group(TX, 0, TZ);
+const tm = { a: new THREE.MeshStandardMaterial({ color: STEEL, roughness: .7 }), a2: new THREE.MeshStandardMaterial({ color: CORAL2, roughness: .7 }),
+  b: new THREE.MeshStandardMaterial({ color: '#d9dde1', roughness: .5, metalness: .2 }), c: new THREE.MeshStandardMaterial({ color: CORAL, roughness: .7 }) };
+Object.values(tm).forEach(m => { m.emissive = new THREE.Color('#ffc94d'); m.emissiveIntensity = 0; });
+rbox(.7, .9, .7, '#5b5f66', 0, .45, 0, tree, .05);                                   // trunk: a stub of stacked plate
+const TL = 12, layers = [];
+for (let k = 0; k < TL; k++) {
+  const y = .9 + k * .42, r = 2.4 * (1 - k / (TL + .6)) + .15, g = group(0, y, 0, tree), n = Math.max(4, Math.round(r * 4.2)), type = k < 4 ? 'a' : k < 8 ? 'b' : 'c';
+  for (let i = 0; i < n; i++) {
+    const ang = i / n * Math.PI * 2 + k * .5, px = Math.cos(ang) * r * .55, pz = Math.sin(ang) * r * .55; let m;
+    if (type === 'a') { m = mesh(new RoundedBoxGeometry(r * .95, .07, .55, 2, .02), i % 2 ? tm.a : tm.a2, px, 0, pz, g); }
+    else if (type === 'b') { m = mesh(new THREE.CylinderGeometry(.3, .3, .07, 28), tm.b, px * 1.1, 0, pz * 1.1, g); }
+    else { m = mesh(skeleton(700 + k * 13 + i, .9, .55), tm.c, px, 0, pz, g); }
+    m.rotation.y = -ang; m.rotation.z = type === 'b' ? .35 : .28; m.rotation.order = 'YZX';
+  }
+  layers.push({ g, type });
+}
+const star = (() => { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 - Math.PI / 2, rr = i % 2 ? .22 : .55; i ? s.lineTo(Math.cos(a) * rr, -Math.sin(a) * rr) : s.moveTo(Math.cos(a) * rr, -Math.sin(a) * rr); }
+  const geo = new THREE.ExtrudeGeometry(s, { depth: .14, bevelEnabled: true, bevelSize: .03, bevelThickness: .03 }); geo.center();
+  const m = mesh(geo, new THREE.MeshStandardMaterial({ color: '#ffd34d', emissive: '#ffb300', emissiveIntensity: .5, roughness: .4 }), 0, .9 + TL * .42 + .35, 0, tree); return m; })();
+const bulbs = []; { const cols = ['#ff3b30', '#ffd34d', '#34d399', '#5ac8fa', '#ff9f0a'];
+  for (let i = 0; i < 46; i++) { const f = i / 46, y = .95 + f * (TL * .42 - .2), r = (2.4 * (1 - (y - .9) / .42 / (TL + .6)) + .15) * .62 + .12, a = f * Math.PI * 2 * 5.5;
+    const b = mesh(new THREE.SphereGeometry(.09, 10, 8), new THREE.MeshBasicMaterial({ color: cols[i % 5] }), Math.cos(a) * r, y + .05, Math.sin(a) * r, tree); b.castShadow = false; bulbs.push({ b, c: new THREE.Color(cols[i % 5]), ph: i * .7 }); } }
+// gifts under the tree; the red one opens on "NestIQ"
+const GX = TX + 2.3, GZ = TZ + 1.9;
+const gift = group(GX, 0, GZ);
+rbox(1.3, 1.1, 1.3, '#d62828', 0, .55, 0, gift, .05); box(1.34, 1.12, .22, '#0f9d58', 0, .55, 0, gift); box(.22, 1.12, 1.34, '#0f9d58', 0, .55, 0, gift);
+const lid = group(0, 1.1, 0, gift); rbox(1.45, .26, 1.45, '#e63939', 0, .13, 0, lid, .05); box(1.48, .27, .24, '#0f9d58', 0, .13, 0, lid); box(.24, .27, 1.48, '#0f9d58', 0, .13, 0, lid);
+for (const sx of [-1, 1]) { const bw = mesh(new THREE.TorusGeometry(.2, .07, 8, 18), '#0f9d58', sx * .2, .38, 0, lid); bw.rotation.y = Math.PI / 2; bw.rotation.x = sx * .6; }
+rbox(.9, .7, .9, '#0f9d58', TX - 2.1, .35, TZ + 1.7, scene, .04); box(.94, .72, .14, '#ffd34d', TX - 2.1, .35, TZ + 1.7);
+rbox(.8, .6, .8, '#ffd34d', TX + .2, .3, TZ + 2.5, scene, .04); box(.14, .62, .84, '#d62828', TX + .2, .3, TZ + 2.5);
+
+// ---------- staging A (x=40): a sheet with parts and their bounding boxes ----------
+const SA = group(40, 0, 0);
+rbox(7.4, .9, 4.4, '#ecebe7', 0, .45, 0, SA, .1);
+box(7, .06, 4, STEEL, 0, .93, 0, SA);
+const partsA = [], frames = [], gaps = [];
+function part(shape, x, z, bw, bd) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth: .14, bevelEnabled: false }); g.rotateX(-Math.PI / 2);
+  const m = mesh(g, CORAL, x, .97, z, SA); partsA.push(m);
+  // bounding box frame (4 thin bars) and the red gap plate under it
+  const f = group(x, 1.13, z, SA), th = .05;
+  for (const [w, d, px, pz] of [[bw, th, 0, -bd / 2], [bw, th, 0, bd / 2], [th, bd, -bw / 2, 0], [th, bd, bw / 2, 0]]) { const b = box(w, .03, d, '#ffffff', px, 0, pz, f); b.castShadow = false; }
+  frames.push(f);
+  const gm = new THREE.MeshBasicMaterial({ color: '#ff3b30', transparent: true, opacity: 0 });
+  const gp = mesh(new THREE.PlaneGeometry(bw - .06, bd - .06), gm, x, .965, z, SA); gp.rotation.x = -Math.PI / 2; gp.castShadow = false; gaps.push(gp);
+}
+const sh = (pts) => { const s = new THREE.Shape(); s.moveTo(...pts[0]); for (const p of pts.slice(1)) s.lineTo(...p); return s; };
+// shapes are centred on their bounding box
+part(sh([[-1, -.8], [1, -.8], [1, -.3], [-.4, -.3], [-.4, .8], [-1, .8]]), -2.3, -.7, 2, 1.6);          // L-bracket
+part(sh([[-.9, -.8], [.9, -.8], [-.9, .8]]), .1, -.7, 1.8, 1.6);                                          // gusset (triangle)
+{ const s = new THREE.Shape(); s.absarc(0, 0, .75, 0, Math.PI * 2); part(s, 2.3, -.75, 1.5, 1.5); }      // round plate
+part(sh([[-.9, -.4], [.9, -.4], [.4, .4], [-.4, .4]]), -2.3, 1.15, 1.8, .8);                              // trapezoid
+part(sh([[0, -.75], [.75, 0], [0, .75], [-.75, 0]]), .1, 1.1, 1.5, 1.5);                                  // diamond
+part(sh([[-.9, -.6], [.9, -.6], [.9, .6], [-.9, .6]]).clone(), 2.3, 1.15, 1.8, 1.2);
+{ const p = partsA[5]; const s = sh([[-.9, -.6], [.9, -.6], [.9, -.1], [0, .6], [-.9, -.1]]); const g = new THREE.ExtrudeGeometry(s, { depth: .14, bevelEnabled: false }); g.rotateX(-Math.PI / 2); p.geometry = g; }  // house shape
+const SAbin = skip(-1, 5.5, 4, 77); SAbin.g.parent.remove(SAbin.g); SA.add(SAbin.g); SAbin.g.position.set(6.5, 0, 4.2);
+
+// ---------- staging B (x=40, z=14): a big ring with its slug ----------
+const SB = group(40, 0, 14);
+rbox(6, .9, 4.4, '#ecebe7', 0, .45, 0, SB, .1); box(5.6, .06, 4, STEEL, 0, .93, 0, SB);
+{ const s = new THREE.Shape(); s.absarc(0, 0, 1.6, 0, Math.PI * 2); const h = new THREE.Path(); h.absarc(0, 0, .95, 0, Math.PI * 2, true); s.holes.push(h);
+  const g = new THREE.ExtrudeGeometry(s, { depth: .16, bevelEnabled: false, curveSegments: 48 }); g.rotateX(-Math.PI / 2); mesh(g, CORAL, -.6, .97, 0, SB); }
+const slug = (() => { const g = new THREE.CylinderGeometry(.93, .93, .16, 48); return mesh(g, STEEL, -.6, 1.05, 0, SB); })();
+const SBbin = skip(0, 0, 3, 91); SBbin.g.parent.remove(SBbin.g); SB.add(SBbin.g); SBbin.g.position.set(4.6, 0, 1.6);
+
+// ---------- shots ----------
+// camera: target, zoom (bigger = closer). Each shot interpolates within its window.
+const SH = [];
+const shot = (a, b, from, to, ease = easeInOut) => SH.push({ a, b, from, to, ease });
+const T = {
+  scrap: wordT(1, 'scrap') - .15, s6: LS(6) - .25, s6b: wordT(6, 'matlab') - .15, s7: LS(7) - .2, card: LS(9) - .2, s11: LS(11) - .25, s12: LS(12) - .2,
+};
+const TC = [TX, 0, TZ];
+shot(0, T.scrap, { t: [2.6, 2.0, 2.4], z: .95 }, { t: [3.0, 2.3, 2.7], z: 1.05 }, p => p);
+shot(T.scrap, LS(2) - .2, { t: [TX, 2.8, TZ], z: 1.12 }, { t: [TX, 2.8, TZ], z: 1.28 }, easeOut);
+shot(LS(2) - .2, LS(3) - .2, { t: [TX, 1.5, TZ], z: 1.75 }, { t: [TX, 1.5, TZ], z: 1.88 }, easeOut);
+shot(LS(3) - .2, LS(4) - .2, { t: [TX, 3.0, TZ], z: 1.85 }, { t: [TX, 3.0, TZ], z: 1.95 }, easeOut);
+shot(LS(4) - .2, LS(5) - .2, { t: [TX, 4.4, TZ], z: 1.95 }, { t: [TX, 4.4, TZ], z: 2.05 }, easeOut);
+shot(LS(5) - .2, T.s6, { t: [TX, 2.9, TZ], z: 1.35 }, { t: [TX, 2.9, TZ], z: 1.15 }, easeOut);
+shot(T.s6, T.s6b, { t: [1.5, 1.6, 7.5], z: 1.9 }, { t: [1.5, 2.0, 7.5], z: 2.15 }, p => p);
+shot(T.s6b, T.s7, { t: [TX, 2.6, TZ], z: 1.05 }, { t: [TX, 2.6, TZ], z: 1.2 }, p => p);
+shot(T.s7, T.card, { t: [GX, 1.3, GZ], z: 1.9 }, { t: [GX, 1.6, GZ], z: 2.1 }, p => p);
+shot(T.card, T.s11, { t: [TX, 2.6, TZ], z: 1.0 }, { t: [TX, 2.6, TZ], z: 1.05 }, p => p);
+shot(T.s11, T.s12, { t: [TX, 2.0, TZ], z: 1.2 }, { t: [TX, 1.6, TZ], z: 1.4 }, easeOut);
+shot(T.s12, END + 1, { t: [TX, 2.4, TZ], z: .95 }, { t: [TX, 2.4, TZ], z: 1.05 }, p => p);
+const v3 = a => new THREE.Vector3(...a);
+
+function cameraAt(t) {
+  const s = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1];
+  const p = s.ease(prog(t, s.a, s.b));
+  const tgt = v3(s.from.t).lerp(v3(s.to.t), p); const z = lerp(s.from.z, s.to.z, p);
+  // after the logo: a slow orbit behind the cards
+  const orb = t > T.s12 ? (t - T.s12) * .05 : 0;
+  const d = DIR.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), orb);
+  cam.position.copy(tgt).addScaledVector(d, 80); cam.up.set(0, 1, 0); cam.lookAt(tgt); cam.zoom = z; cam.updateProjectionMatrix();
+  sun.position.copy(tgt).add(new THREE.Vector3(14, 30, 9)); sun.target.position.copy(tgt);
+  return tgt;
+}
+const toScreen = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * 1080, (1 - v.y) / 2 * 1920]; };
+const place = (id, wx, wy, wz, dx = 0, dy = 0) => { const [x, y] = toScreen(wx, wy, wz); const e = $(id), hw = e.offsetWidth / 2; e.style.left = Math.min(1080 - hw - 30, Math.max(hw + 30, x + dx)) + 'px'; e.style.top = (y + dy) + 'px'; e.style.transform = `translate(-50%,-100%) ${e.dataset.s || ''}`; };
+const show = (id, on, op = 1) => { const e = $(id); e.style.display = on ? 'block' : 'none'; e.style.opacity = op; };
+
+// ---------- the world, from t ----------
+function world(t) {
+  lasers.forEach(L => { const x = Math.sin(t * 1.3 + L.ph) * 2.8; L.gan.position.x = x; L.head.position.z = Math.sin(t * 2.1 + L.ph) * 1.2; L.glow.position.z = L.head.position.z; L.glow.position.x = 0; L.glow.visible = (t * 3 + L.ph) % 1 < .8; });
+  [wA, wB, wC, wD].forEach((w, i) => { w.g.position.y = Math.abs(Math.sin(t * 2 + i)) * .03; });
+  // blinking lights, a turning star
+  bulbs.forEach(B => { const on = .55 + .45 * Math.sin(t * 5 + B.ph); B.b.material.color.copy(B.c).multiplyScalar(.35 + .9 * on); });
+  star.rotation.y = t * 1.2;
+  // the layer that is being named glows and bounces
+  const hl = { a: [LS(2), LE(2) + .2], b: [LS(3), LE(3) + .2], c: [LS(4), LE(4) + .2] };
+  for (const k of ['a', 'b', 'c']) { const [x0, x1] = hl[k], on = Math.min(prog(t, x0 - .1, x0 + .2), 1 - prog(t, x1, x1 + .3)) + (t >= LS(5) && t < LE(5) + .3 ? .5 : 0);
+    const mm = k === 'a' ? [tm.a, tm.a2] : [tm[k]]; mm.forEach(m => m.emissiveIntensity = .55 * Math.max(0, Math.min(1, on)) * (.7 + .3 * Math.sin(t * 10))); }
+  layers.forEach((L, k) => { const [x0] = hl[L.type], p = prog(t, x0 + (k % 4) * .08, x0 + (k % 4) * .08 + .35); L.g.position.y = .9 + k * .42 + Math.sin(Math.PI * p) * .18; });
+  // the 7% slice
+  const pctT = wordT(6, '7'), lift = easeOut(prog(t, pctT, pctT + .5));
+  slabs.forEach((s, k) => { const top = k >= 37; s.material = top && t >= pctT ? M('#ff3b30') : M(k % 2 ? CORAL : CORAL2); s.position.y = .4 + k * .06 + (top ? lift * .5 : 0); });
+  // the gift: shakes on "gift", the lid flies off on "NestIQ"
+  const gT = wordT(7, 'gift'), nT = wordT(8, 'nestiq'), lp = easeOut(prog(t, nT - .15, nT + .35));
+  gift.rotation.z = t > gT && t < nT - .15 ? Math.sin(t * 30) * .03 * (1 - prog(t, gT + .8, nT)) : 0;
+  lid.position.set(lp * .6, 1.1 + lp * 1.9, lp * .4); lid.rotation.set(lp * .5, lp * 1.2, -lp * .9);
+  // next year: a smaller tree
+  const sT = wordT(11, 'chhota') - .1, sc = lerp(1, .42, easeInOut(prog(t, sT, sT + .8)));
+  tree.scale.setScalar(sc);
+  gift.visible = t < T.card;
+}
+
+// ---------- overlays, from t ----------
+function overlays(t) {
+  ['o_q', 'o_sk', 'o_ta', 'o_tb', 'o_tc', 'o_sheets', 'o_pct', 'o_rs', 'o_fine', 'o_santa', 'o_logo', 'o_hero', 'o_heroT', 'o_small', 'o_profit', 'o_end'].forEach(id => show(id, false));
+  $('flash').style.opacity = 0;
+  const pop = (id, at) => { show(id, 1); $(id).dataset.s = `scale(${spring(prog(t, at, at + .4))})`; };
+  // 1: the hook over the wide factory, then "Scrap ka" over the tree
+  if (t < T.scrap) { show('o_q', 1); $('o_q').style.transform = `scale(${1 + .03 * Math.sin(t * 2)})`; }
+  if (t >= T.scrap && t < LS(2) - .2) { pop('o_sk', T.scrap + .1); place('o_sk', TX, 6.6, TZ, 0, -10); }
+  // 2: what the tree is made of
+  const both = t >= LS(5) - .2 && t < T.s6;
+  const col = (id, y) => { const e = $(id); e.style.left = '540px'; e.style.top = y + 'px'; e.style.transform = `translate(-50%,-100%) ${e.dataset.s}`; };
+  if ((t >= LS(2) - .1 && t < LS(3) - .2) || both) { pop('o_ta', both ? LS(5) - .2 : LS(2)); both ? col('o_ta', 540) : place('o_ta', TX + 2.4, 1.8, TZ, 0, 0); }
+  if ((t >= LS(3) - .1 && t < LS(4) - .2) || both) { pop('o_tb', both ? LS(5) - .1 : LS(3)); both ? col('o_tb', 430) : place('o_tb', TX - 2.0, 3.3, TZ, 0, 0); }
+  if ((t >= LS(4) - .1 && t < LS(5) - .2) || both) { pop('o_tc', both ? LS(5) : LS(4)); both ? col('o_tc', 320) : place('o_tc', TX + 1.4, 5.2, TZ, 0, 0); }
+  // 3: pallet, then the rupee number over the tree
+  if (t >= T.s6 && t < T.s6b) {
+    pop('o_sheets', T.s6 + .1); place('o_sheets', 1.5, 3.1, 7.5, 0, -10);
+    const pT = wordT(6, '7'); if (t >= pT) { pop('o_pct', pT); place('o_pct', 1.5, 2.9, 7.5, 0, 150); }
+  }
+  if (t >= T.s6b && t < T.s7) {
+    show('o_rs', 1); show('o_fine', 1);
+    const rT = wordT(6, 'matlab') + .2, p = easeOut(prog(t, rT, wordT(6, '₹') + .9));
+    $('o_rsn').textContent = '₹' + Math.round(1050000 * p).toLocaleString('en-IN');
+    $('o_rs').style.transform = `scale(${0.8 + 0.2 * spring(prog(t, T.s6b, T.s6b + .4))})`;
+  }
+  // 4: the gift
+  if (t >= T.s7 && t < T.card) {
+    const sT = wordT(7, 'santa'), nT = wordT(8, 'nestiq');
+    if (t >= sT - .05 && t < nT - .1) { pop('o_santa', sT - .05); place('o_santa', GX, 3.0, GZ, 0, -20); }
+    if (t >= nT - .05) { pop('o_logo', nT - .05); place('o_logo', GX, 3.2 + .4 * easeOut(prog(t, nT, nT + .5)), GZ, 0, 0); }
+  }
+  const card = (t >= T.card && t < T.s11) || t >= T.s12;
+  $('gl').style.filter = card ? 'blur(14px) saturate(.8)' : 'none';
+  $('shade').style.background = card ? 'rgba(20,22,26,.35)' : 'rgba(0,0,0,0)';
+  // 5: the coral nest close up; zoom into the holes on "chhote"
+  if (t >= T.card && t < T.s11) {
+    show('o_hero', 1); const lt = t - T.card, hT = wordT(10, 'chhote');
+    const z = 1 + .12 * prog(t, T.card, hT) + 1.48 * easeInOut(prog(t, hT - .1, hT + .7));
+    $('o_heroz').style.transform = `scale(${z})`;
+    $('o_hero').style.transform = `scale(${0.94 + 0.06 * spring(prog(lt, 0, .4))})`;
+    show('o_heroT', 1); $('o_heroT').innerHTML = t < hT ? 'Har part, <b style="color:var(--green)">asli shape</b> pe' : 'Chhote parts, <b style="color:var(--green)">holes ke andar</b>';
+  }
+  // 6: next year
+  if (t >= T.s11 && t < T.s12) {
+    const cT = wordT(11, 'chhota'), bT = wordT(11, 'bada');
+    if (t >= cT - .1) { pop('o_small', cT - .1); place('o_small', TX, 4.6, TZ, 0, 0); }
+    if (t >= bT - .1) { pop('o_profit', bT - .1); place('o_profit', TX, -1.2, TZ, 0, 0); }
+  }
+  // 7: CTA
+  if (t >= T.s12) {
+    show('o_end', 1); $('o_end').style.transform = `scale(${0.85 + 0.15 * spring(prog(t, T.s12, T.s12 + .5))})`;
+    const cT = wordT(12, 'comment'); $('o_cta').style.transform = `scale(${t >= cT ? 1 + .08 * Math.sin(Math.PI * prog(t, cT, cT + .4)) : 1})`;
+  }
+}
+
+// ---------- captions: up to 3 words, current word in a green box ----------
+const CH = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const nx = WORDS[i + 1]; if (cur.length >= 3 || /[,.?]$/.test(w.w) || !nx || nx.l !== w.l) { CH.push(cur); cur = []; } }); }
+function captions(t) {
+  const c = CH.find((c, i) => t >= (i ? c[0].s - .03 : 0) && t < Math.min(c[c.length - 1].e + .25, (CH[i + 1] || [{ s: 1e9 }])[0].s - .03));
+  $('cap').innerHTML = c ? c.map(w => `<span class="${t >= w.s && t < w.e + .05 ? 'on' : ''}">${w.w}</span>`).join('') : '';
+}
+
+function seek(t) { world(t); cameraAt(t); overlays(t); captions(t); renderer.render(scene, cam);
+  return Promise.all([...document.images].filter(i => i.getAttribute('src') && i.offsetParent).map(i => i.decode().catch(() => {}))); }
+window.seek = seek; window.DURATION = END; window.READY = true;
+if (!location.search.includes('render')) {
+  const a = $('audio'); let t0 = performance.now();
+  document.body.addEventListener('click', () => { a.currentTime = 0; a.play(); t0 = performance.now(); });
+  (function loop() { seek(a.paused ? ((performance.now() - t0) / 1000) % END : a.currentTime); requestAnimationFrame(loop); })();
+} else { seek(Number(new URLSearchParams(location.search).get('t')) || 0); }
+</script>
+</body>
+</html>
