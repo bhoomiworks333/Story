@@ -1,0 +1,78 @@
+<!doctype html><meta charset=utf-8>
+<style>@font-face{font-family:N;src:url(../animation/fonts/Nunito.woff2);font-weight:200 1000}body{margin:0;background:#000}canvas{display:block}</style>
+<canvas id=c width=1080 height=1920></canvas>
+<script>
+const X=document.getElementById('c').getContext('2d'),K=1080/852,W=852,H=1920/K,DUR=16;
+const I={};window.ready=Promise.all([...['profile','profile_nobubble','hat','tree','gift'].map(n=>new Promise(r=>{I[n]=new Image;I[n].onload=r;I[n].src='assets/'+n+'.png'})),document.fonts.load('900 60px N')]);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),P=(t,a,b)=>cl((t-a)/(b-a)),io=x=>x*x*(3-2*x),out=x=>1-(1-x)**3;
+const back=x=>1+2.2*(x-1)**3+1.2*(x-1)**2,rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const drop=x=>{ // gravity fall with two small bounces
+  if(x<.5)return 1-(x/.5)**2; if(x<.8){const u=(x-.5)/.3;return .1*4*u*(1-u)} const u=cl((x-.8)/.2);return .025*4*u*(1-u)};
+// ---- light strings: polylines in profile coordinates
+function swags(pts,sag){const o=[];for(let i=0;i<pts.length-1;i++){const[a,b]=[pts[i],pts[i+1]];for(let k=0;k<40;k++){const u=k/40;o.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u+sag*4*u*(1-u)])}}o.push(pts.at(-1));return o}
+const cx=144.5,cy=254,ring=[];for(let i=0;i<=160;i++){const a=.62+i/160*Math.PI*2;ring.push([cx+107*Math.cos(a),cy+107*Math.sin(a)])}
+const S=[{p:swags([[-6,84],[213,84],[426,84],[639,84],[858,84]],24),a:.35,b:2.0,n:21},{p:ring,a:2.0,b:3.1,n:15},{p:swags([[20,590],[223,590],[426,590],[629,590],[832,590]],20),a:3.1,b:4.4,n:21}];
+for(const s of S){s.L=[0];for(let i=1;i<s.p.length;i++)s.L.push(s.L[i-1]+Math.hypot(s.p[i][0]-s.p[i-1][0],s.p[i][1]-s.p[i-1][1]));s.T=s.L.at(-1)}
+const at=(s,d)=>{let i=1;while(i<s.L.length-1&&s.L[i]<d)i++;const u=(d-s.L[i-1])/(s.L[i]-s.L[i-1]||1),a=s.p[i-1],b=s.p[i];return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,Math.atan2(b[1]-a[1],b[0]-a[0])]};
+function glow(x,y,r,a,c='255,170,60'){const g=X.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(.3,`rgba(${c},${a*.35})`);g.addColorStop(1,`rgba(${c},0)`);X.fillStyle=g;X.fillRect(x-r,y-r,2*r,2*r)}
+const ON=6.0;
+function lights(t){let id=0;for(const s of S){const q=io(P(t,s.a,s.b));if(!q){id+=s.n;continue}
+  const D=q*s.T,wob=(1-P(t,s.b,s.b+.9))*4*Math.sin(t*11);
+  const off=d=>wob*Math.sin(Math.PI*cl(d/s.T));
+  for(const[w,c,dy]of[[3.4,'rgba(0,0,0,.55)',1.6],[2.1,'#4b3a22',0],[.8,'#8d7142',-.4]]){X.lineWidth=w;X.strokeStyle=c;X.lineJoin='round';X.beginPath();for(let i=0;i<=90;i++){const d=D*i/90,p=at(s,d);X[i?'lineTo':'moveTo'](p[0],p[1]+off(d)+dy)}X.stroke()}
+  for(let i=0;i<s.n;i++,id++){const d=s.T*(i+.5)/s.n;if(d>D)continue;const p=at(s,d),isR=s.p===ring,pop=back(P(D,d,d+40)),y=p[1]+off(d);
+    const lit=P(t,ON+id*.016,ON+id*.016+.1),tw=lit*(.62+.38*Math.sin(t*4.2-id*2.1));
+    X.save();X.translate(p[0],y);X.rotate(isR?p[2]+Math.PI:Math.sin(t*2+id)*.08);X.scale(pop,pop);
+    X.fillStyle='#2a2116';X.fillRect(-2.2,0,4.4,5);X.beginPath();X.ellipse(0,9.5,3.9,5.6,0,0,7);
+    X.fillStyle=lit?`rgb(255,${200+45*tw|0},${110+110*tw|0})`:'#776a55';X.fill();X.fillStyle='rgba(255,255,255,.55)';X.beginPath();X.ellipse(-1.2,7.6,.9,1.7,0,0,7);X.fill();X.restore();
+    if(lit){const bx=isR?p[0]+Math.cos(p[2]-Math.PI/2)*9:p[0],by=isR?y+Math.sin(p[2]-Math.PI/2)*9:y+9;X.globalCompositeOperation='lighter';glow(bx,by,34,.75*tw);glow(bx,by,9,.6*tw,'255,235,190');X.globalCompositeOperation='source-over'}}
+  if(q<1){const p=at(s,D);X.globalCompositeOperation='lighter';glow(p[0],p[1],22,.55,'255,220,160');X.globalCompositeOperation='source-over'}}}
+// ---- snow
+const caps=[[27,592,799],[27,737,391],[433,737,393],[0,914,281],[286,914,281],[572,914,280]];
+function capsDraw(t){const g=io(P(t,6.8,10.5));if(!g)return;caps.forEach(([x,y,w],k)=>{const h=u=>g*(5+4*Math.sin(u*.045+k*2)+2.6*Math.sin(u*.13+k)+1.5*rnd(Math.round(u/4)+k*99))*Math.min(1,u/16,(w-u)/16);
+  const path=()=>{X.beginPath();X.moveTo(x,y+2);for(let u=0;u<=w;u+=4)X.lineTo(x+u,y-Math.max(0,h(u)));for(let u=w;u>=0;u-=4)X.lineTo(x+u,y+2+Math.max(0,h(u+37>w?u:u+37))*.55);X.closePath()};
+  X.save();X.shadowColor='rgba(20,40,80,.55)';X.shadowBlur=5;X.shadowOffsetY=3;const gr=X.createLinearGradient(0,y-12,0,y+8);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#b9cbe2');X.fillStyle=gr;path();X.fill();X.restore()})}
+function snow(t,front){for(let i=0;i<150;i++){const big=i%5==0;if(big!=front)continue;const born=6.3+rnd(i)*2.4;if(t<born)continue;const v=(big?150:70)+rnd(i+500)*60,r=big?2.6+rnd(i+9)*2.6:1+rnd(i+9)*1.6;
+  const y=((t-born)*v)%(H+40)-20,x=((rnd(i+77)*W+22*Math.sin(t*.9+i)+t*8)%(W+20)+W+20)%(W+20)-10;const g=X.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,255,${big?.9:.75})`);g.addColorStop(.6,`rgba(255,255,255,${big?.65:.5})`);g.addColorStop(1,'rgba(255,255,255,0)');X.fillStyle=g;X.beginPath();X.arc(x,y,r,0,7);X.fill()}}
+function puff(t,t0,x,y,n,sp){const u=P(t,t0,t0+.8);if(!u||u==1)return;for(let i=0;i<n;i++){const a=rnd(i+t0*7)*6.283,d=out(u)*sp*(.35+rnd(i+31)),r=(3+rnd(i+61)*7)*(1-u*.4);glow(x+Math.cos(a)*d,y+Math.sin(a)*d*.7+u*u*18,r*2.6,.95*(1-u),'240,247,255')}}
+function spr(n,x,y,w,rot,ax=.5,ay=1,sx=1,sy=1){const i=I[n],h=w*i.height/i.width;X.save();X.translate(x,y);X.rotate(rot);X.scale(sx,sy);X.drawImage(i,-w*ax,-h*ay,w,h);X.restore()}
+function shadow(x,y,w,a){X.save();X.translate(x,y);X.scale(1,.13);glow(0,0,w,a,'0,0,0');X.restore()}
+const HAT=5.0,TREE=7.6,GIFT=9.6,HERO=11.1;
+function txt(s,y,size,wt,col,a,dy){if(!a)return;X.save();X.globalAlpha=a;X.font=`${wt} ${size}px N`;X.textAlign='center';X.fillStyle=col;X.shadowColor='rgba(0,0,0,.8)';X.shadowBlur=18;X.fillText(s,W/2,y+dy);X.restore()}
+window.renderAt=t=>{X.setTransform(K,0,0,K,0,0);X.globalAlpha=1;
+  // gift impact shake
+  const sh=t>GIFT+.35&&t<GIFT+.75?(1-P(t,GIFT+.35,GIFT+.75))*5*Math.sin(t*75):0;
+  X.fillStyle='#050809';X.fillRect(0,0,W,H);X.save();X.translate(0,sh);
+  X.drawImage(t<HAT?I.profile:I.profile_nobubble,0,0);
+  snow(t,false);capsDraw(t);
+  lights(t);
+  const pimg=t<HAT?I.profile:I.profile_nobubble; // keep the bubble and "+" badge above the wire
+  if(t<HAT){X.save();X.beginPath();X.roundRect(65,120,159,92,26);X.clip();X.drawImage(pimg,0,0);X.restore()}
+  X.save();X.beginPath();X.arc(213,324,20,0,7);X.clip();X.drawImage(pimg,0,0);X.restore();
+  // hat
+  if(t>HAT-.55){const u=P(t,HAT-.55,HAT),v=P(t,HAT,HAT+.5),sq=v&&v<1?Math.sin(v*Math.PI*3)*(1-v)*.16:0;
+    spr('hat',HX+(1-u)*120,HY-(1-u*u)*330,HW,HR+(1-u)*2.4,.62,.62,1+sq,1-sq)}
+  puff(t,HAT-.02,145,175,34,95);
+  // plug spark on + badge
+  const s=P(t,ON-.25,ON+.3);if(s&&s<1){X.globalCompositeOperation='lighter';glow(213,324,26+70*s,1-s,'255,225,150');X.strokeStyle=`rgba(255,240,190,${1-s})`;X.lineWidth=2;for(let i=0;i<11;i++){const a=i*.571+.2,r0=20+45*out(s)*rnd(i+3),r1=r0+14*(1-s)+4;X.beginPath();X.moveTo(213+Math.cos(a)*r0,324+Math.sin(a)*r0);X.lineTo(213+Math.cos(a)*r1,324+Math.sin(a)*r1);X.stroke()}X.globalCompositeOperation='source-over'}
+  // tree
+  if(t>TREE){const u=P(t,TREE,TREE+1.15),e=out(u),w=P(t,TREE+1.0,TREE+2),rot=(1-u)*.12*Math.sin(t*16)+(w&&w<1?.035*Math.sin(w*14)*(1-w):0),x=664+(1-e)*480,y=1496;
+    shadow(x,y-4,190,.9);spr('tree',x,y,356,rot);X.save();X.globalCompositeOperation='lighter';
+    for(let i=0;i<26;i++){const v=rnd(i+200),ty=y-90-v*440,tx=x+(rnd(i+300)-.5)*300*(1-v*.86);glow(tx+rot*(y-ty),ty,17,.75*Math.max(0,Math.sin(t*3.6+i*1.7))**2)}glow(x+rot*560,y-575,60,.35+.15*Math.sin(t*3));X.restore()}
+  // gift: shadow pass, drop, then hero move
+  const h=io(P(t,HERO,HERO+.9));
+  if(h){X.fillStyle=`rgba(3,5,8,${.8*h})`;X.fillRect(0,-20,W,H+40)}
+  if(t>GIFT-.4){const f=P(t,GIFT-.1,GIFT+.8),yy=drop(f),gx=250+(426-250)*h,gy0=1480+(1010-1480)*h,w=400+(690-400)*h,fl=h*Math.sin((t-HERO)*2.1)*6;
+    const imp=P(t,GIFT+.35,GIFT+.7),sq=imp&&imp<1?Math.sin(imp*Math.PI)*.07:0,wig=(t>12.2&&t<12.9)?Math.sin((t-12.2)*36)*.03*(1-P(t,12.2,12.9)):0;
+    if(!h)shadow(gx,1478,210*(1-.5*yy),.95*(1-yy));
+    if(h){X.save();X.globalCompositeOperation='lighter';glow(gx,gy0-230,430,.3*h);X.restore()}
+    spr('gift',gx,gy0-yy*1500+fl,w,(yy>.2?yy*.12:0)+wig,.5,1,1+sq,1-sq)}
+  puff(t,GIFT+.35,250,1470,40,230);
+  snow(t,true);X.restore();
+  const a=(q0,q1)=>out(P(t,q0,q1)),A=a(11.7,12.1),B=a(12.5,12.9),C=a(13.2,13.6);
+  txt('Comment',400,104,900,'#fff',A,(1-A)*26);
+  txt("and I'll send you the guide",1108,50,800,'#fff',B,(1-B)*20);
+  txt('Merry Christmas, everyone!',1180,44,800,'#f0bf62',C,(1-C)*20);
+};
+const HX=150,HY=230,HW=124,HR=.36;
+</script>
