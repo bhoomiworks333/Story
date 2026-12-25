@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NestIQ — Factory ke New Year resolutions</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --ink: #16150f; --green: #059669; --green2: #047857; --coral: #e8735a; --red: #dc2626; --paper: #f4f2ec;
+          --sans: "Geist", "Noto Sans Devanagari", system-ui, sans-serif; --mono: "Geist Mono", monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #b9bcc0; font-family: var(--sans); }
+  #v { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .o { position: absolute; display: none; }
+  .chip { background: #fff; color: var(--ink); border-radius: 16px; padding: 14px 26px; font-weight: 800; box-shadow: 0 20px 40px -18px rgba(0,0,0,.5); white-space: nowrap; }
+  .tag { font-family: var(--mono); font-weight: 700; letter-spacing: .06em; }
+  .card { background: var(--paper); border-radius: 22px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); overflow: hidden; }
+  #cap { position: absolute; left: 40px; right: 40px; top: 1420px; text-align: center; z-index: 50; font-size: 70px; font-weight: 800; line-height: 1.15; color: #fff;
+         -webkit-text-stroke: 14px rgba(15,15,15,.92); paint-order: stroke fill; letter-spacing: -.01em; }
+  #cap span { display: inline-block; margin: 0 .12em; padding: 0 .14em; border-radius: 12px; }
+  #cap span.on { background: var(--green); -webkit-text-stroke: 0; }
+  #shade { position: absolute; inset: 0; background: rgba(20,22,26,.0); pointer-events: none; }
+  .row { position: relative; height: 72px; display: flex; align-items: center; gap: 22px; font-size: 44px; font-weight: 700; color: #1f2a44; white-space: nowrap; }
+  .bx { width: 46px; height: 46px; border: 4px solid #1f2a44; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 40px; color: var(--green); flex: none; }
+  .st { position: absolute; left: 66px; top: 36px; height: 6px; background: var(--red); border-radius: 3px; width: 0; }
+  .bub { max-width: 400px; padding: 20px 24px; border-radius: 22px; font-size: 36px; font-weight: 600; margin: 14px 0; position: relative; }
+  .ish { position: relative; width: 1020px; height: 458px; border: 4px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fbfaf7; }
+  .ii { position: absolute; inset: 0; background-size: 100% 100%; }
+  .isl { position: absolute; left: 14px; top: 12px; z-index: 3; font-size: 26px; padding: 6px 14px; border-radius: 8px; background: var(--ink); color: #fff; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 60; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="v">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="shade"></div>
+  <!-- the diary page -->
+  <div id="o_diary" class="o" style="left:90px;top:300px;width:900px;transform-origin:0 0">
+    <div style="position:relative;background:#fffdf4;border-radius:20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);padding:34px 40px 40px 110px;min-height:600px;background-image:repeating-linear-gradient(transparent 0 70px,#c7dcf3 70px 73px);background-position:0 128px">
+      <div style="position:absolute;left:82px;top:0;bottom:0;width:4px;background:#f2a7a7"></div>
+      <div id="d_title" style="font-size:60px;font-weight:900;letter-spacing:-.02em;color:#1f2a44;height:92px">2027 RESOLUTIONS</div>
+      <div id="d_p1"><div class="row" id="d_g"><span class="bx" id="d_gb"></span><span id="d_gt"></span><div class="st" id="d_gs"></div></div>
+        <div id="d_gn" style="font-size:34px;font-weight:700;color:var(--red);margin:6px 0 0 70px;transform:rotate(-3deg)">(January ke baad band 😅)</div></div>
+      <div id="d_p2">
+        <div class="row" id="d_f0"><span class="bx" id="d_b0"></span><span>Layout mein ghante nahi</span></div>
+        <div class="row" id="d_f1"><span class="bx" id="d_b1"></span><span>Hole ka metal bin mein nahi</span></div>
+        <div class="row" id="d_f2"><span class="bx" id="d_b2"></span><span>Quote aaj, kal nahi</span></div>
+      </div>
+      <div id="d_stamp" class="tag" style="position:absolute;right:40px;bottom:46px;font-size:76px;font-weight:900;color:var(--green2);border:9px solid var(--green2);border-radius:20px;padding:6px 26px;background:rgba(255,255,255,.9);opacity:0">PAKKA ✓</div>
+    </div>
+  </div>
+  <div id="o_cal" class="o" style="left:390px;width:300px;top:1000px;text-align:center">
+    <div style="background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)">
+      <div style="background:var(--red);height:40px"></div>
+      <div id="c_m" class="tag" style="font-size:88px;font-weight:900;color:var(--ink);padding:16px 0 4px">JAN</div>
+      <div style="font-size:44px;color:var(--green);font-weight:900;padding-bottom:18px">✓ ✓ ✓</div></div></div>
+  <div id="o_num" class="o" style="right:60px;top:170px;width:150px;height:150px;border-radius:50%;background:var(--green);color:#fff;font-size:100px;font-weight:900;text-align:center;line-height:150px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5)"></div>
+  <div id="o_clock" class="o chip tag" style="font-size:52px;background:var(--red);color:#fff">⏱ GHANTON TAK</div>
+  <div id="o_hole" class="o chip tag" style="font-size:48px;background:var(--red);color:#fff">HOLE KA METAL</div>
+  <!-- the phone -->
+  <div id="o_phone" class="o" style="left:250px;width:580px;top:540px;transform-origin:50% 0">
+    <div style="background:#16150f;border-radius:60px;padding:18px;box-shadow:0 50px 90px -30px rgba(0,0,0,.8)">
+      <div style="background:#efeae2;border-radius:44px;overflow:hidden;height:940px">
+        <div style="background:#0f766e;color:#fff;padding:34px 30px 22px;font-size:38px;font-weight:700">👤 Customer <span style="font-size:26px;opacity:.8;font-weight:500">· online</span></div>
+        <div style="padding:20px 26px">
+          <div id="p_c1" class="bub" style="background:#fff">Bhai, quote kab tak milega?</div>
+          <div id="p_m1" class="bub" style="background:#d9fdd3;margin-left:auto;width:fit-content">Kal bhejta hoon<div id="p_ms" style="position:absolute;left:18px;right:18px;top:50%;height:6px;background:var(--red);border-radius:3px;transform-origin:0 50%"></div></div>
+          <div id="p_m2" class="bub" style="background:#d9fdd3;margin-left:auto;width:fit-content">Aaj bhej diya ✅<div style="margin-top:14px;background:#fff;border-radius:14px;padding:14px 18px;font-size:30px;color:#55524a">📄 Job report.pdf</div></div>
+        </div></div></div></div>
+  <!-- NestIQ: logo, a nest, the asli-shape close-up, the report -->
+  <div id="o_logo" class="o" style="left:0;right:0;top:330px;text-align:center">
+    <div class="chip" style="display:inline-flex;align-items:center;gap:26px;padding:28px 46px;border-radius:30px">
+      <svg width="116" height="116" viewBox="0 0 64 64"><defs><clipPath id="lc"><rect x="4" y="4" width="56" height="56" rx="13"/></clipPath><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea573"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
+      <span style="font-size:116px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div></div>
+  <div id="o_nest" class="o" style="left:30px;width:1020px;top:640px">
+    <div class="tag" style="display:flex;justify-content:space-between;font-size:30px;color:#fff;margin-bottom:14px;text-shadow:0 2px 8px rgba(0,0,0,.6)"><span>DEMO JOB · 66 PARTS</span><span id="o_nestM">NESTIQ NESTING…</span></div>
+    <div class="ish"><div class="ii" id="o_a0"></div><div class="ii" id="o_a1"></div><span class="tag isl" id="o_la" style="background:var(--green2)">SHEET 1</span></div></div>
+  <div id="o_hero" class="o card" style="left:30px;width:1020px;top:520px;height:458px;border:4px solid var(--ink);background:#fbfaf7">
+    <div id="o_heroz" style="position:absolute;inset:0;transform-origin:1.5% 100%;background:url(coral/afinal.jpg) 0 0/100% 100%"></div>
+    <div class="tag" style="position:absolute;left:14px;top:12px;font-size:26px;padding:6px 14px;border-radius:8px;background:var(--green2);color:#fff">DEMO JOB · NESTIQ</div></div>
+  <div id="o_heroT" class="o chip" style="left:50%;top:1030px;transform:translateX(-50%);font-size:52px">Har part, <b style="color:var(--green)">asli shape</b> pe</div>
+  <div id="o_rep" class="o" style="left:110px;width:860px;top:330px">
+    <div style="background:#fff;border-radius:26px;padding:40px 46px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:58px;font-weight:900">Job report</div><div class="tag" style="font-size:30px;background:var(--red);color:#fff;padding:6px 16px;border-radius:10px">PDF</div></div>
+      <div class="tag" style="font-size:28px;color:#69655c;margin:6px 0 26px">DEMO JOB · 66 PARTS · 1400 × 620 MM</div>
+      <div id="r0" style="display:flex;justify-content:space-between;font-size:46px;padding:18px 0;border-top:3px solid #eee"><span>Sheets</span><b><span style="color:#999;text-decoration:line-through">2</span> → <span style="color:var(--green)">1</span></b></div>
+      <div id="r1" style="display:flex;justify-content:space-between;font-size:46px;padding:18px 0;border-top:3px solid #eee"><span>Material yield</span><b style="color:var(--green)">65.5%</b></div>
+      <div id="r2" style="display:flex;justify-content:space-between;font-size:46px;padding:18px 0;border-top:3px solid #eee"><span>Steel bought</span><b>0.87 m²</b></div>
+      <div id="r3" style="display:flex;justify-content:space-between;font-size:46px;padding:18px 0;border-top:3px solid #eee"><span>Offcut to reuse</span><b>0.17 m²</b></div>
+    </div></div>
+  <!-- CTA -->
+  <div id="o_end" class="o" style="left:0;right:0;top:330px;text-align:center">
+    <div class="tag" style="font-size:44px;color:#fff;margin-bottom:28px;text-shadow:0 3px 10px rgba(0,0,0,.6)">HAPPY NEW YEAR 2027</div>
+    <div class="chip" style="display:inline-flex;align-items:center;gap:22px;padding:24px 40px;border-radius:26px">
+      <svg width="100" height="100" viewBox="0 0 64 64"><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
+      <span style="font-size:100px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div>
+    <div style="margin-top:40px"><span class="chip" style="font-size:52px;background:#34d399">PEHLA JOB FREE</span></div>
+    <div id="o_cta" style="margin:40px 100px 0;background:var(--ink);color:#fff;border-radius:24px;padding:34px;font-size:84px;font-weight:800;white-space:nowrap">Comment <span style="color:#34d399">NEST</span> 👇</div>
+    <div class="tag" style="margin-top:36px;font-size:64px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.6)">nestiq.si</div>
+  </div>
+  <div id="cap"></div>
+  <div id="flash"></div>
+  <img id="o_pre" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0.01" alt="">
+</div>
+<audio id="audio" src="mix.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script type="module">
+import * as THREE from './vendor/three.module.js';
+import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
+
+// ---------- helpers ----------
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const spring = p => p <= 0 ? 0 : p >= 1 ? 1 : 1 - Math.exp(-6 * p) * Math.cos(9 * p * (1 - p));
+const lerp = (a, b, p) => a + (b - a) * p;
+const rng = s => () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+const $ = id => document.getElementById(id);
+const LS = i => LINES[i][0], LE = i => LINES[i][1];
+const W = i => { const w = WORDS.filter(w => w.l === i); return n => w[n]; };   // n-th word of line i
+const wordT = (line, text) => (WORDS.find(w => w.l === line && w.w.toLowerCase().replace(/[^a-z0-9₹%]/g, '').startsWith(text)) || { s: LS(line) }).s;
+
+// ---------- renderer, scene, light ----------
+const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1080, 1920, false); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#b4b8bd');
+const HALF = 10, cam = new THREE.OrthographicCamera(-HALF * 9 / 16, HALF * 9 / 16, HALF, -HALF, 0.1, 400);
+const DIR = new THREE.Vector3(1, 1.15, 1.25).normalize();
+scene.add(new THREE.HemisphereLight('#ffffff', '#7d838b', 1.7));
+const sun = new THREE.DirectionalLight('#fff1e2', 2.7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 120 }); sun.shadow.radius = 5; sun.shadow.bias = -0.0006;
+scene.add(sun, sun.target);
+
+const mats = {};
+const M = c => mats[c] || (mats[c] = new THREE.MeshStandardMaterial({ color: c, roughness: .82, metalness: 0 }));
+function mesh(geo, c, x = 0, y = 0, z = 0, parent = scene) { const m = new THREE.Mesh(geo, typeof c === 'string' ? M(c) : c); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
+const rbox = (w, h, d, c, x, y, z, p, r = 0.06) => mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.1, h / 2.1, d / 2.1)), c, x, y, z, p);
+const box = (w, h, d, c, x, y, z, p) => mesh(new THREE.BoxGeometry(w, h, d), c, x, y, z, p);
+const group = (x = 0, y = 0, z = 0, p = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
+const CORAL = '#e8735a', CORAL2 = '#f19479', STEEL = '#c9ced4', DARK = '#33363b', ORANGE = '#f26b1d';
+
+// ---------- the factory ----------
+box(160, .2, 160, '#8f949b', 0, -.1, 0);
+for (const [w, d, x, z, c] of [[60, .22, 0, 3.2, '#e2633b'], [.22, 60, -9.5, 0, '#e2633b'], [60, .16, 0, -2.4, '#e9e9e6'], [.16, 60, 10.5, 0, '#e9e9e6'], [60, .22, 0, 13, '#e2633b']]) box(w, .02, d, c, x, .011, z);
+// two walls with windows
+const wall = group(0, 0, 0);
+box(60, 8, .5, '#c6c9cd', 0, 4, -14, wall); box(.5, 8, 60, '#bfc2c6', -16, 4, 0, wall);
+for (let i = 0; i < 6; i++) { const x = -12 + i * 5; box(3.4, 2.6, .2, '#41464d', x, 5, -13.7, wall); box(3.6, .14, .3, '#e9e9e6', x, 3.65, -13.6, wall); box(.14, 2.6, .25, '#e9e9e6', x, 5, -13.6, wall); }
+for (let i = 0; i < 6; i++) { const z = -10 + i * 5; box(.2, 2.6, 3.4, '#41464d', -15.7, 5, z, wall); box(.3, .14, 3.6, '#e9e9e6', -15.6, 3.65, z, wall); }
+box(5, 5.5, .3, '#e2633b', 8, 2.75, -13.8, wall);   // big orange roller door
+
+// laser machines with moving gantries
+const lasers = [];
+function laser(x, z) {
+  const g = group(x, 0, z);
+  rbox(7.6, 1.5, 3.8, '#ecebe7', 0, .75, 0, g, .12); box(7.2, .12, 3.4, '#2b2d31', 0, 1.56, 0, g);
+  for (let i = -3.3; i <= 3.3; i += .45) box(.07, .05, 3.3, '#55585e', i, 1.64, 0, g);
+  rbox(.5, 1.7, 4.1, '#d9d8d2', -4, .85, 0, g); rbox(1.4, 1.2, 1, DARK, 3.2, 2.1, 2.5, g);
+  const sheet = box(6.4, .05, 3.0, CORAL2, -.2, 1.68, 0, g);
+  const gan = group(0, 0, 0, g); rbox(.55, .45, 4.3, DARK, 0, 2.45, 0, gan); const head = rbox(.55, .9, .55, ORANGE, 0, 2.1, .2, gan);
+  const glow = mesh(new THREE.SphereGeometry(.12, 12, 8), new THREE.MeshBasicMaterial({ color: '#fff2b0' }), 0, 1.72, .2, gan); glow.castShadow = false;
+  lasers.push({ gan, head, glow, ph: x * .37 + z * .11 }); return g;
+}
+laser(-3, -7.5); laser(6, -7.5); laser(-3, -1.5);
+
+// sheet rack
+const rack = group(7.5, 0, 0.5); rack.rotation.y = -Math.PI / 2;
+for (const [x, z] of [[-2.3, -1.1], [2.3, -1.1], [-2.3, 1.1], [2.3, 1.1]]) box(.18, 4.6, .18, '#3a3d42', x, 2.3, z, rack);
+for (let l = 0; l < 4; l++) { box(4.8, .12, 2.4, '#4a4e54', 0, .35 + l * 1.25, 0, rack); for (let k = 0; k < 4; k++) box(4.2 - k * .3, .07, 2 - k * .15, k % 2 ? CORAL : CORAL2, (k - 1.5) * .1, .45 + l * 1.25 + k * .08, 0, rack); }
+
+// pallet with the month's sheets (40 slabs stand for 200 sheets)
+const pallet = group(1.5, 0, 7.5);
+rbox(4.2, .35, 2.6, '#b9875a', 0, .18, 0, pallet, .04);
+const slabs = []; for (let k = 0; k < 40; k++) slabs.push(box(4, .055, 2.4, k % 2 ? CORAL : CORAL2, 0, .4 + k * .06, 0, pallet));
+
+// skeletons: cut sheets with holes
+function skeleton(seed, w = 2.6, h = 1.5) {
+  const r = rng(seed), s = new THREE.Shape(); s.moveTo(-w / 2, -h / 2); s.lineTo(w / 2, -h / 2); s.lineTo(w / 2, h / 2); s.lineTo(-w / 2, h / 2); s.lineTo(-w / 2, -h / 2);
+  for (let i = 0; i < 5; i++) {
+    const cx = -w / 2 + .35 + (i % 3) * (w - .7) / 2 + (r() - .5) * .1, cy = (i < 3 ? .3 : -.35) + (r() - .5) * .08, p = new THREE.Path();
+    if (r() < .45) p.absarc(cx, cy, .18 + r() * .07, 0, Math.PI * 2, true);
+    else { const a = .22 + r() * .12, b = .16 + r() * .08; p.moveTo(cx - a, cy - b); p.lineTo(cx - a, cy + b); p.lineTo(cx + a, cy + b); p.lineTo(cx + a, cy - b); p.lineTo(cx - a, cy - b); }
+    s.holes.push(p);
+  }
+  const g = new THREE.ExtrudeGeometry(s, { depth: .05, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g;
+}
+// scrap bin (skip) with a heap of skeletons
+function skip(x, z, n, seed) {
+  const g = group(x, 0, z), c = '#3a3f46';
+  rbox(3.4, .2, 2.2, c, 0, .1, 0, g, .04); rbox(3.4, 1.5, .15, c, 0, .85, -1.05, g, .04); rbox(3.4, 1.5, .15, c, 0, .85, 1.05, g, .04);
+  rbox(.15, 1.5, 2.2, c, -1.65, .85, 0, g, .04); rbox(.15, 1.5, 2.2, c, 1.65, .85, 0, g, .04);
+  box(3.6, .12, .25, '#e2633b', 0, 1.62, 1.1, g);
+  const r = rng(seed), heap = group(0, 0, 0, g);
+  for (let k = 0; k < n; k++) { const m = mesh(skeleton(seed * 13 + k, 2.4 + r() * .5, 1.3 + r() * .4), k % 3 ? CORAL : STEEL, (r() - .5) * .6, .3 + k * .16, (r() - .5) * .4, heap); m.rotation.set((r() - .5) * .5, r() * Math.PI, (r() - .5) * .6); }
+  return { g, heap };
+}
+const BIN = skip(-6, 7, 11, 3);
+
+// workers
+const workers = [];
+function worker(x, z, ry = 0) {
+  const g = group(x, 0, z); g.rotation.y = ry; const c = ORANGE;
+  const body = mesh(new THREE.CapsuleGeometry(.33, .72, 6, 14), c, 0, 1.18, 0, g);
+  const head = mesh(new THREE.SphereGeometry(.27, 18, 14), c, 0, 2.0, 0, g);
+  const helmet = mesh(new THREE.SphereGeometry(.29, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), '#ffd34d', 0, 2.05, 0, g);
+  const legs = [-.15, .15].map(sx => { const p = group(sx, .78, 0, g); mesh(new THREE.CapsuleGeometry(.13, .5, 4, 8), c, 0, -.38, 0, p); return p; });
+  const arms = [-.42, .42].map(sx => { const p = group(sx, 1.5, 0, g); mesh(new THREE.CapsuleGeometry(.1, .5, 4, 8), c, 0, -.32, 0, p); return p; });
+  const w = { g, legs, arms, base: [x, z] }; workers.push(w); return w;
+}
+const wA = worker(-0.5, 2.2, .4), wB = worker(4.5, -4.2, -1.2), wC = worker(-7.5, 3.6, .9), wD = worker(10.5, 5, -2.2);
+const walk = (w, t, on) => { const s = on ? Math.sin(t * 9) * .6 : 0; w.legs[0].rotation.x = s; w.legs[1].rotation.x = -s; w.arms[0].rotation.x = -s * .6; w.arms[1].rotation.x = s * .6; w.g.position.y = on ? Math.abs(Math.sin(t * 9)) * .05 : 0; };
+
+// kabaadi hand-cart with a load of skeletons, pushed by a worker
+const cart = group(-3, 0, 10);
+rbox(3.2, .16, 1.8, '#b9875a', 0, 1.0, 0, cart, .03);
+for (const z of [-1, 1]) { const wh = mesh(new THREE.TorusGeometry(.55, .1, 10, 28), DARK, 0, .58, z, cart); }
+for (const z of [-.75, .75]) { const h = box(1.6, .08, .08, '#7a5a3a', -2.2, 1.15, z, cart); h.rotation.z = -.2; }
+const cartLoad = group(0, 0, 0, cart); { const r = rng(41); for (let k = 0; k < 7; k++) { const m = mesh(skeleton(500 + k, 2.4, 1.3), k % 2 ? CORAL : STEEL, (r() - .5) * .3, 1.12 + k * .09, (r() - .5) * .2, cartLoad); m.rotation.set((r() - .5) * .3, (r() - .5) * .5, (r() - .5) * .25); } }
+const wCart = worker(-5.6, 10, -Math.PI / 2 + Math.PI);
+wCart.g.rotation.y = Math.PI / 2;
+
+// ---------- staging A (x=40): a sheet with parts and their bounding boxes ----------
+const SA = group(40, 0, 0);
+rbox(7.4, .9, 4.4, '#ecebe7', 0, .45, 0, SA, .1);
+box(7, .06, 4, STEEL, 0, .93, 0, SA);
+const partsA = [], frames = [], gaps = [];
+function part(shape, x, z, bw, bd) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth: .14, bevelEnabled: false }); g.rotateX(-Math.PI / 2);
+  const m = mesh(g, CORAL, x, .97, z, SA); partsA.push(m);
+  // bounding box frame (4 thin bars) and the red gap plate under it
+  const f = group(x, 1.13, z, SA), th = .05;
+  for (const [w, d, px, pz] of [[bw, th, 0, -bd / 2], [bw, th, 0, bd / 2], [th, bd, -bw / 2, 0], [th, bd, bw / 2, 0]]) { const b = box(w, .03, d, '#ffffff', px, 0, pz, f); b.castShadow = false; }
+  frames.push(f);
+  const gm = new THREE.MeshBasicMaterial({ color: '#ff3b30', transparent: true, opacity: 0 });
+  const gp = mesh(new THREE.PlaneGeometry(bw - .06, bd - .06), gm, x, .965, z, SA); gp.rotation.x = -Math.PI / 2; gp.castShadow = false; gaps.push(gp);
+}
+const sh = (pts) => { const s = new THREE.Shape(); s.moveTo(...pts[0]); for (const p of pts.slice(1)) s.lineTo(...p); return s; };
+// shapes are centred on their bounding box
+part(sh([[-1, -.8], [1, -.8], [1, -.3], [-.4, -.3], [-.4, .8], [-1, .8]]), -2.3, -.7, 2, 1.6);          // L-bracket
+part(sh([[-.9, -.8], [.9, -.8], [-.9, .8]]), .1, -.7, 1.8, 1.6);                                          // gusset (triangle)
+{ const s = new THREE.Shape(); s.absarc(0, 0, .75, 0, Math.PI * 2); part(s, 2.3, -.75, 1.5, 1.5); }      // round plate
+part(sh([[-.9, -.4], [.9, -.4], [.4, .4], [-.4, .4]]), -2.3, 1.15, 1.8, .8);                              // trapezoid
+part(sh([[0, -.75], [.75, 0], [0, .75], [-.75, 0]]), .1, 1.1, 1.5, 1.5);                                  // diamond
+part(sh([[-.9, -.6], [.9, -.6], [.9, .6], [-.9, .6]]).clone(), 2.3, 1.15, 1.8, 1.2);
+{ const p = partsA[5]; const s = sh([[-.9, -.6], [.9, -.6], [.9, -.1], [0, .6], [-.9, -.1]]); const g = new THREE.ExtrudeGeometry(s, { depth: .14, bevelEnabled: false }); g.rotateX(-Math.PI / 2); p.geometry = g; }  // house shape
+const SAbin = skip(-1, 5.5, 4, 77); SAbin.g.parent.remove(SAbin.g); SA.add(SAbin.g); SAbin.g.position.set(6.5, 0, 4.2);
+
+// ---------- staging B (x=40, z=14): a big ring with its slug ----------
+const SB = group(40, 0, 14);
+rbox(6, .9, 4.4, '#ecebe7', 0, .45, 0, SB, .1); box(5.6, .06, 4, STEEL, 0, .93, 0, SB);
+{ const s = new THREE.Shape(); s.absarc(0, 0, 1.6, 0, Math.PI * 2); const h = new THREE.Path(); h.absarc(0, 0, .95, 0, Math.PI * 2, true); s.holes.push(h);
+  const g = new THREE.ExtrudeGeometry(s, { depth: .16, bevelEnabled: false, curveSegments: 48 }); g.rotateX(-Math.PI / 2); mesh(g, CORAL, -.6, .97, 0, SB); }
+const slug = (() => { const g = new THREE.CylinderGeometry(.93, .93, .16, 48); return mesh(g, STEEL, -.6, 1.05, 0, SB); })();
+const SBbin = skip(0, 0, 3, 91); SBbin.g.parent.remove(SBbin.g); SB.add(SBbin.g); SBbin.g.position.set(4.6, 0, 1.6);
+
+
+// ---------- the operator's desk with a clock that spins while he arranges parts ----------
+const DX = -10, DZ = -4;
+const desk = group(DX, 0, DZ);
+rbox(1.4, .1, 2.2, '#d9d4c8', 0, 1.0, 0, desk, .03); for (const [x, z] of [[-.6, -1], [.6, -1], [-.6, 1], [.6, 1]]) box(.08, 1, .08, '#3a3d42', x, .5, z, desk);
+rbox(.12, .8, 1.3, DARK, -.35, 1.55, 0, desk, .03); box(.03, .62, 1.12, CORAL2, -.28, 1.55, 0, desk);
+box(.08, .4, .1, DARK, -.4, 1.2, 0, desk); rbox(.4, .03, .8, '#444', .15, 1.07, 0, desk, .01);
+wB.g.position.set(DX + 1.1, 0, DZ); wB.g.rotation.y = -Math.PI / 2;
+const clock = group(DX, 3.7, DZ);
+{ const f = new THREE.CylinderGeometry(.8, .8, .14, 40); f.rotateX(Math.PI / 2); mesh(f, '#ffffff', 0, 0, 0, clock);
+  const r = mesh(new THREE.TorusGeometry(.8, .09, 10, 40), '#dc2626', 0, 0, 0, clock);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; box(.05, .14, .04, DARK, Math.sin(a) * .62, Math.cos(a) * .62, .08, clock).rotation.z = -a; } }
+const hH = group(0, 0, .1, clock), hM = group(0, 0, .12, clock); box(.07, .42, .04, DARK, 0, .19, 0, hH); box(.05, .6, .04, '#dc2626', 0, .28, 0, hM);
+const slugGreen = new THREE.MeshStandardMaterial({ color: '#34d399', emissive: '#10b981', emissiveIntensity: .3, roughness: .6 });
+
+// ---------- shots ----------
+// camera: target, zoom (bigger = closer). Each shot interpolates within its window.
+const SH = [];
+const shot = (a, b, from, to, ease = easeInOut) => SH.push({ a, b, from, to, ease });
+const T = { ek: LS(4) - .25, do: LS(6) - .25, teen: LS(8) - .25, ten: LS(10) - .25, nq: LS(11) - .2, l14: LS(14) - .25, end: LS(15) - .2 };
+shot(0, T.ek, { t: [0, 0, 0], z: .66 }, { t: [0, .5, 1], z: .74 }, p => p);
+shot(T.ek, T.do, { t: [DX, 2.3, DZ], z: 1.8 }, { t: [DX, 2.3, DZ], z: 2.0 }, easeOut);
+shot(T.do, T.teen, { t: [41, 1, 14.6], z: 2.0 }, { t: [41.5, 1, 15], z: 1.85 }, p => p);
+shot(T.teen, T.ten, { t: [0, 0, 0], z: .7 }, { t: [0, 0, 0], z: .75 }, p => p);
+shot(T.ten, T.nq, { t: [0, .5, 1], z: .7 }, { t: [0, .5, 1], z: .78 }, p => p);
+shot(T.nq, T.l14, { t: [0, 0, 0], z: .7 }, { t: [0, 0, 0], z: .74 }, p => p);
+shot(T.l14, T.end, { t: [0, .5, 1], z: .74 }, { t: [0, .5, 1], z: .8 }, p => p);
+shot(T.end, END + 1, { t: [0, 0, 0], z: .7 }, { t: [0, 0, 0], z: .78 }, p => p);
+const v3 = a => new THREE.Vector3(...a);
+
+function cameraAt(t) {
+  const s = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1];
+  const p = s.ease(prog(t, s.a, s.b));
+  const tgt = v3(s.from.t).lerp(v3(s.to.t), p); const z = lerp(s.from.z, s.to.z, p);
+  // after the logo: a slow orbit behind the cards
+  const orb = t > T.end ? (t - T.end) * .05 : 0;
+  const d = DIR.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), orb);
+  cam.position.copy(tgt).addScaledVector(d, 80); cam.up.set(0, 1, 0); cam.lookAt(tgt); cam.zoom = z; cam.updateProjectionMatrix();
+  sun.position.copy(tgt).add(new THREE.Vector3(14, 30, 9)); sun.target.position.copy(tgt);
+  return tgt;
+}
+const toScreen = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * 1080, (1 - v.y) / 2 * 1920]; };
+const place = (id, wx, wy, wz, dx = 0, dy = 0) => { const [x, y] = toScreen(wx, wy, wz); const e = $(id); e.style.left = (x + dx) + 'px'; e.style.top = (y + dy) + 'px'; e.style.transform = `translate(-50%,-100%) ${e.dataset.s || ''}`; };
+const show = (id, on, op = 1) => { const e = $(id); e.style.display = on ? 'block' : 'none'; e.style.opacity = op; };
+
+// ---------- the world, from t ----------
+function world(t) {
+  lasers.forEach(L => { const x = Math.sin(t * 1.3 + L.ph) * 2.8; L.gan.position.x = x; L.head.position.z = Math.sin(t * 2.1 + L.ph) * 1.2; L.glow.position.z = L.head.position.z; L.glow.position.x = 0; L.glow.visible = (t * 3 + L.ph) % 1 < .8; });
+  [wA, wC, wD].forEach((w, i) => { w.g.position.y = Math.abs(Math.sin(t * 2 + i)) * .03; });
+  // the clock spins fast while the operator arranges parts, stops dead on "nahi"
+  const stop = wordT(5, 'nahi'), run = Math.min(t, stop) - T.ek;
+  hM.rotation.z = -Math.max(0, run) * 14; hH.rotation.z = -Math.max(0, run) * 1.2;
+  wB.arms[1].rotation.x = t < stop ? -.9 + Math.sin(t * 12) * .25 : -.3; wB.arms[0].rotation.x = t < stop ? -.7 + Math.sin(t * 12 + 1) * .2 : -.2;
+  // the slug: pops on "holes", heads for the bin on "bin", goes back into the hole on "nahi" and turns into a part
+  const hT = wordT(7, 'holes'), bT = wordT(7, 'bin'), nT = wordT(7, 'nahi');
+  const up = easeOut(prog(t, hT, hT + .4)), out = easeInOut(prog(t, bT - .1, bT + .45)) * .45, back = easeInOut(prog(t, nT - .1, nT + .45)), arc = out * (1 - back);
+  slug.position.set(lerp(-.6, 4.6, arc), 1.05 + up * .9 * (1 - back) + Math.sin(Math.PI * arc) * 2.2, lerp(0, 1.6, arc)); slug.rotation.z = arc * 3.5 + up * .3 * (1 - back);
+  slug.material = t >= nT + .2 ? slugGreen : M(STEEL); slug.scale.setScalar(t >= nT + .2 ? .82 : 1);
+  wCart.g.position.set(-5.6, 0, 10);
+}
+
+// ---------- overlays, from t ----------
+function overlays(t) {
+  ['o_diary', 'o_cal', 'o_num', 'o_clock', 'o_hole', 'o_phone', 'o_logo', 'o_nest', 'o_hero', 'o_heroT', 'o_rep', 'o_end'].forEach(id => show(id, false));
+  $('flash').style.opacity = 0;
+  const sp = (a, d = .4) => spring(prog(t, a, a + d));
+  // clock face looks at the camera
+  clock.quaternion.copy(cam.quaternion);
+  // the diary: big for the intro, small in the corner for 1-2-3, big again for "January ke baad bhi" and "jo tootega nahi"
+  const flip = LS(3) - .15, big = t < T.ek || (t >= T.ten && t < T.nq) || (t >= T.l14 && t < T.end), small = t >= T.ek && t < T.ten;
+  if (big || small) {
+    show('o_diary', 1);
+    const toSmall = easeInOut(prog(t, T.ek - .1, T.ek + .35)), toBig = Math.max(easeInOut(prog(t, T.ten - .1, T.ten + .35)), t >= T.l14 ? 1 : 0);
+    const m = t >= T.ten ? 1 - toBig : toSmall, sc = lerp(1, .5, m);
+    const enter = t >= T.l14 ? sp(T.l14) : 1;
+    $('o_diary').style.transform = `translate(${lerp(0, -50, m)}px, ${lerp(0, -140, m)}px) scale(${sc * (0.9 + .1 * enter)})`;
+    const p2 = t >= flip;
+    $('d_title').textContent = p2 ? 'FACTORY 2027' : '2027 RESOLUTIONS'; $('d_title').style.color = p2 ? 'var(--green2)' : '#1f2a44';
+    $('d_p1').style.display = p2 ? 'none' : 'block'; $('d_p2').style.display = p2 ? 'block' : 'none';
+    const fl = prog(t, flip - .1, flip + .25); $('o_diary').firstElementChild.style.transform = `perspective(1600px) rotateX(${Math.sin(Math.PI * fl) * 70}deg)`;
+    // page 1: "Gym jaana" writes in, gets struck on "band"
+    const gT = wordT(1, 'gym'), gx = 'Gym jaana'; $('d_gt').textContent = gx.slice(0, Math.round(gx.length * prog(t, gT - .05, gT + .5)));
+    $('d_gb').textContent = t >= gT + .5 && t < wordT(2, 'band') ? '✓' : '';
+    $('d_gs').style.width = (280 * easeOut(prog(t, wordT(2, 'band') - .05, wordT(2, 'band') + .3))) + 'px';
+    $('d_gn').style.opacity = prog(t, wordT(2, 'band') + .1, wordT(2, 'band') + .4);
+    // page 2: items appear on Ek / Do / Teen, ticked at the end of each line
+    [[4, 5], [6, 7], [8, 9]].forEach(([n, l], i) => { const on = prog(t, LS(n) - .1, LS(n) + .2); $('d_f' + i).style.opacity = on; $('d_f' + i).style.transform = `translateX(${(1 - on) * -30}px)`;
+      const tk = LE(l) - .15; $('d_b' + i).textContent = t >= tk ? '✓' : ''; $('d_b' + i).style.transform = `scale(${t >= tk ? 1 + .4 * Math.sin(Math.PI * prog(t, tk, tk + .3)) : 1})`; });
+    const stT = wordT(14, 'tootega'); $('d_stamp').style.opacity = t >= stT ? 1 : 0; $('d_stamp').style.transform = `rotate(-8deg) scale(${1.7 - .7 * sp(stT, .45)})`;
+  }
+  // big number for each resolution
+  if (small && !(t >= T.teen && t < T.ten && false)) { const n = t < T.do ? 1 : t < T.teen ? 2 : 3, a = [T.ek, T.do, T.teen][n - 1] + .1; show('o_num', 1); $('o_num').textContent = n; $('o_num').style.transform = `scale(${sp(a)})`; }
+  // 1: the clock
+  if (t >= T.ek && t < T.do) { const gT = wordT(5, 'ghanton'); if (t >= gT - .1) { show('o_clock', 1); $('o_clock').dataset.s = `scale(${sp(gT - .1)})`; place('o_clock', DX, 4.75, DZ, 0, -10);
+    $('o_clock').style.background = t >= wordT(5, 'nahi') ? 'var(--green)' : 'var(--red)'; $('o_clock').textContent = t >= wordT(5, 'nahi') ? '⏱ AB NAHI ✓' : '⏱ GHANTON TAK'; } }
+  // 2: the slug
+  if (t >= T.do && t < T.teen) { const hT = wordT(7, 'holes'); if (t >= hT) { show('o_hole', 1); $('o_hole').dataset.s = `scale(${sp(hT)})`; place('o_hole', 39.4, 2.9, 14, 0, -70);
+    const ok = t >= wordT(7, 'nahi') + .2; $('o_hole').style.background = ok ? 'var(--green)' : 'var(--red)'; $('o_hole').textContent = ok ? 'BIN MEIN NAHI ✓' : 'HOLE KA METAL'; } }
+  // 3: the phone
+  if (t >= T.teen && t < T.ten) {
+    show('o_phone', 1); $('o_phone').style.transform = `translateY(${(1 - easeOut(prog(t, T.teen, T.teen + .4))) * 1200}px) scale(.86)`;
+    const b = (id, a) => { const p = sp(a, .3); $(id).style.opacity = prog(t, a, a + .15); $(id).style.transform = `scale(${.6 + .4 * p})`; };
+    b('p_c1', wordT(9, 'customer') - .1); b('p_m1', wordT(9, 'kal') - .1); b('p_m2', wordT(9, 'aaj') - .1);
+    $('p_ms').style.transform = `scaleX(${easeOut(prog(t, wordT(9, 'nahi') - .05, wordT(9, 'nahi') + .25))})`;
+  }
+  // "January ke baad bhi": the calendar flips, the ticks stay
+  if (t >= T.ten && t < T.nq) { show('o_cal', 1); const jT = wordT(10, 'january'), k = Math.min(3, Math.floor(Math.max(0, t - jT) / .5)); $('c_m').textContent = ['JAN', 'FEB', 'MAR', 'APR'][k];
+    $('o_cal').style.transform = `scale(${sp(jT - .2)}) rotate(${t > jT ? Math.sin((t - jT) * 12) * 2 : 0}deg)`; }
+  // NestIQ: logo, then the nest playing out fast
+  const blur = (t >= T.teen && t < T.ten) || (t >= T.nq && t < T.l14) || t >= T.end;
+  $('gl').style.filter = blur ? 'blur(14px) saturate(.8)' : 'none';
+  $('shade').style.background = blur ? 'rgba(20,22,26,.35)' : 'rgba(0,0,0,0)';
+  if (t >= T.nq && t < LS(12) - .2) {
+    const nT = wordT(11, 'nestiq'); if (t >= nT - .1) { show('o_logo', 1); $('o_logo').style.transform = `scale(${.6 + .4 * sp(nT - .1)})`; }
+    const m0 = wordT(11, 'pehla') - .1, m1 = wordT(11, 'seconds') + .2;
+    if (t >= m0 - .2) { show('o_nest', 1); $('o_nest').style.transform = `scale(${.9 + .1 * sp(m0 - .2)})`;
+      const x = 140 * Math.pow(prog(t, m0, m1), .7), fr = n => n === 'final' ? 'final' : String(n).padStart(4, '0'); let f0, f1, mx;
+      if (t < m1) { f0 = Math.floor(x); f1 = Math.min(140, f0 + 1); mx = x % 1; } else { f0 = 140; f1 = 'final'; mx = prog(t, m1, m1 + .3); }
+      $('o_a0').style.backgroundImage = `url(coral/a${fr(f0)}.jpg)`; $('o_a1').style.backgroundImage = `url(coral/a${fr(f1)}.jpg)`; $('o_a1').style.opacity = mx; $('o_pre').src = `coral/a${fr(f1)}.jpg`;
+      $('o_nestM').textContent = t < m1 ? 'NESTIQ NESTING…' : 'PEHLA LAYOUT ✓'; }
+  }
+  if (t >= LS(12) - .2 && t < LS(13) - .2) { show('o_hero', 1); show('o_heroT', 1); const a = LS(12) - .2;
+    $('o_heroz').style.transform = `scale(${1 + 1.5 * easeInOut(prog(t, wordT(12, 'asli') - .1, wordT(12, 'shape') + .4))})`; $('o_hero').style.transform = `scale(${.94 + .06 * sp(a)})`; }
+  if (t >= LS(13) - .2 && t < T.l14) { show('o_rep', 1); $('o_rep').style.transform = `scale(${.9 + .1 * sp(LS(13) - .2)})`;
+    [['r0', 'sheets'], ['r1', 'material'], ['r2', 'poora'], ['r3', 'report']].forEach(([id, w]) => { const a = wordT(13, w) - .1; $(id).style.opacity = prog(t, a, a + .2); $(id).style.transform = `translateX(${(1 - easeOut(prog(t, a, a + .3))) * 40}px)`; }); }
+  // CTA
+  if (t >= T.end) { show('o_end', 1); $('o_end').style.transform = `scale(${0.85 + 0.15 * sp(T.end, .5)})`;
+    const cT = wordT(16, 'comment'); $('o_cta').style.transform = `scale(${t >= cT ? 1 + .08 * Math.sin(Math.PI * prog(t, cT, cT + .4)) : 1})`; }
+}
+
+// ---------- captions: up to 3 words, current word in a green box ----------
+const CH = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const nx = WORDS[i + 1]; if (cur.length >= 3 || /[,.?]$/.test(w.w) || !nx || nx.l !== w.l) { CH.push(cur); cur = []; } }); }
+function captions(t) {
+  const c = CH.find((c, i) => t >= (i ? c[0].s - .03 : 0) && t < Math.min(c[c.length - 1].e + .25, (CH[i + 1] || [{ s: 1e9 }])[0].s - .03));
+  $('cap').innerHTML = c ? c.map(w => `<span class="${t >= w.s && t < w.e + .05 ? 'on' : ''}">${w.w}</span>`).join('') : '';
+}
+
+function seek(t) { world(t); cameraAt(t); overlays(t); captions(t); renderer.render(scene, cam);
+  return Promise.all([...document.images].filter(i => i.getAttribute('src') && i.offsetParent).map(i => i.decode().catch(() => {}))); }
+window.seek = seek; window.DURATION = END; window.READY = true;
+if (!location.search.includes('render')) {
+  const a = $('audio'); let t0 = performance.now();
+  document.body.addEventListener('click', () => { a.currentTime = 0; a.play(); t0 = performance.now(); });
+  (function loop() { seek(a.paused ? ((performance.now() - t0) / 1000) % END : a.currentTime); requestAnimationFrame(loop); })();
+} else { seek(Number(new URLSearchParams(location.search).get('t')) || 0); }
+</script>
+</body>
+</html>
