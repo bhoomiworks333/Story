@@ -58,7 +58,7 @@ P.forEach(p => { const s = SH[p.k], g = document.createElementNS(NS, 'g'), poly 
   poly.setAttribute('fill', COL[p.k][0]); poly.setAttribute('stroke', COL[p.k][1]); poly.setAttribute('stroke-width', 4); poly.setAttribute('stroke-linejoin', 'round');
   g.appendChild(poly); $('pg').appendChild(g); p.g = g; p.poly = poly; });
 // times (music: 100 bpm, 16ths = .15 s)
-const A0 = .3, AD = .15, AH = 3.6, UP = 4.5, B0 = 5.4, BD = .3, BF = .42, DONE = B0 + 19 * BD + BF, ENDT = 13.9, END = 17.6;
+const A0 = .3, AD = .15, AH = 3.6, UP = 4.5, B0 = 5.4, BD = .3, BF = .6, DONE = B0 + 19 * BD + BF, ENDT = 13.8, END = 17.4;
 const spotA = p => { const [sh, gx, gy] = p.a, o = sh === 1 ? S1 : S2; return [o[0] + gx * U, o[1] + gy * U, 0]; };
 const spotB = p => [S1[0] + p.b[0] * U, S1[1] + p.b[1] * U, p.b[2]];
 function place(p, x, y, r, s, lift) { const sh = SH[p.k], cx = sh.w * U / 2, cy = sh.h * U / 2;
