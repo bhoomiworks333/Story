@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --green: #059669; --green2: #047857; --ink: #16150f; --bg: #f4f2ec; --coral: #f2906f; --red: #dc2626; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); font-family: 'Geist', sans-serif; color: var(--ink); }
+  #bg { position: absolute; inset: 0; background-image: radial-gradient(#d9d6cc 2px, transparent 2px); background-size: 40px 40px; opacity: .6; }
+  .abs { position: absolute; }
+  #head { left: 40px; right: 40px; top: 170px; text-align: center; font-size: 96px; font-weight: 900; line-height: 1.02; letter-spacing: -.03em; }
+  #sub { left: 0; right: 0; top: 380px; text-align: center; font: 700 34px 'Geist Mono', monospace; letter-spacing: .12em; color: #8a867a; }
+  .sheet { position: absolute; left: 60px; width: 960px; height: 480px; border-radius: 14px; background: #dfe3e6; border: 5px solid #8d969e; }
+  .slab { position: absolute; left: 18px; top: -46px; font: 700 28px 'Geist Mono', monospace; letter-spacing: .08em; color: #55524a; }
+  .chip { position: absolute; padding: 14px 32px; border-radius: 18px; font: 800 64px 'Geist', sans-serif; white-space: nowrap; box-shadow: 0 16px 36px -14px rgba(0,0,0,.45); }
+  #parts { position: absolute; inset: 0; pointer-events: none; }
+</style></head>
+<body>
+<div id="bg"></div>
+<div id="head" class="abs"></div>
+<div id="sub" class="abs"></div>
+<div id="s1" class="sheet" style="top:560px"><div class="slab">SHEET 1</div></div>
+<div id="s2" class="sheet" style="top:1160px"><div class="slab">SHEET 2</div></div>
+<svg id="parts" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000" flood-opacity=".28"/></filter></defs>
+  <g id="pg"></g></svg>
+<div id="cnt" class="chip"></div>
+<div id="end" class="abs" style="left:0;right:0;top:620px;display:flex;flex-direction:column;align-items:center;gap:34px">
+  <div style="display:flex;align-items:center;gap:22px;font-size:110px;font-weight:800;letter-spacing:-.02em"><svg width="130" height="130" viewBox="0 0 64 64"><defs><clipPath id="lc"><rect x="4" y="4" width="56" height="56" rx="13"/></clipPath><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea573"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>NestIQ</div>
+  <div style="font:700 38px 'Geist Mono',monospace;letter-spacing:.08em;color:#55524a">ROTATION + TRUE-SHAPE NESTING</div>
+  <div id="e2" style="padding:28px 52px;border-radius:26px;background:var(--ink);color:#fff;font-size:80px;font-weight:800;white-space:nowrap">Comment <span style="color:#34d399">NEST</span> 👇</div>
+  <div style="padding:14px 38px;border-radius:999px;background:var(--green);color:#fff;font-size:50px;font-weight:800">Pehla job free</div>
+  <div style="font:600 54px 'Geist Mono',monospace;color:#55524a">nestiq.si</div>
+</div>
+<audio id="audio" src="mix.wav"></audio>
+<script>
+const $ = id => document.getElementById(id);
+const prog = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const easeOut = p => 1 - Math.pow(1 - p, 3), easeIn = p => p * p * p, easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const backOut = p => { const c = 2.2; return p <= 0 ? 0 : 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const U = 80, S1 = [65, 565], S2 = [65, 1165];          // grid unit and the inner top-left of each sheet
+// shapes in grid units, bbox w x h, at 0 degrees
+const SH = { T: { w: 3, h: 2, p: [[0, 0], [0, 2], [3, 2]] }, L: { w: 3, h: 2, p: [[0, 0], [3, 0], [3, 1], [1, 1], [1, 2], [0, 2]] }, Q: { w: 2, h: 2, p: [[0, 0], [2, 0], [2, 2], [0, 2]] } };
+const COL = { T: ['#f2906f', '#b4482b'], L: ['#ef8461', '#a8412a'], Q: ['#f4a083', '#b84c2e'] };
+// parts: kind, straight spot [sheet, gx, gy], NestIQ spot [gx, gy, rot]
+const P = [];
+for (let i = 0; i < 8; i++) P.push({ k: 'T', a: [1, (i % 4) * 3, Math.floor(i / 4) * 2], b: [[0, 3, 6, 9][i >> 1], 0, i % 2 ? 180 : 0] });
+const LB = [[0, 2, 0], [1, 2, 180], [4, 2, 0], [5, 2, 180], [4, 4, 0], [5, 4, 180], [8, 4, 0], [9, 4, 180]];
+for (let i = 0; i < 8; i++) P.push({ k: 'L', a: i < 4 ? [1, i * 3, 4] : [2, (i - 4) * 3, 0], b: LB[i] });
+const QB = [[8, 2, 0], [10, 2, 0], [0, 4, 0], [2, 4, 0]];
+for (let i = 0; i < 4; i++) P.push({ k: 'Q', a: [2, i * 2, 2], b: QB[i] });
+// NestIQ order: row by row, each pair back to back
+const ORDER = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 18, 19, 12, 13, 14, 15];
+const NS = 'http://www.w3.org/2000/svg';
+P.forEach(p => { const s = SH[p.k], g = document.createElementNS(NS, 'g'), poly = document.createElementNS(NS, 'polygon');
+  const sc = .965, cx = s.w / 2, cy = s.h / 2;
+  poly.setAttribute('points', s.p.map(([x, y]) => `${(cx + (x - cx) * sc) * U},${(cy + (y - cy) * sc) * U}`).join(' '));
+  poly.setAttribute('fill', COL[p.k][0]); poly.setAttribute('stroke', COL[p.k][1]); poly.setAttribute('stroke-width', 4); poly.setAttribute('stroke-linejoin', 'round');
+  g.appendChild(poly); $('pg').appendChild(g); p.g = g; p.poly = poly; });
+// times (music: 100 bpm, 16ths = .15 s)
+const A0 = .3, AD = .15, AH = 3.6, UP = 4.5, B0 = 5.4, BD = .3, BF = .42, DONE = B0 + 19 * BD + BF, ENDT = 13.9, END = 17.6;
+const spotA = p => { const [sh, gx, gy] = p.a, o = sh === 1 ? S1 : S2; return [o[0] + gx * U, o[1] + gy * U, 0]; };
+const spotB = p => [S1[0] + p.b[0] * U, S1[1] + p.b[1] * U, p.b[2]];
+function place(p, x, y, r, s, lift) { const sh = SH[p.k], cx = sh.w * U / 2, cy = sh.h * U / 2;
+  p.g.setAttribute('transform', `translate(${x + cx} ${y + cy}) rotate(${r}) scale(${s}) translate(${-cx} ${-cy})`); p.g.setAttribute('filter', lift ? 'url(#sh)' : ''); }
+let lastH = '';
+function seek(t) {
+  // headline
+  const h = t < UP ? ['Seedha rakha', 'ROW BY ROW · DEMO · 20 PARTS'] : t < ENDT ? ['Ghuma ke rakha', 'NESTIQ · SAME 20 PARTS'] : ['', ''];
+  if (h[0] !== lastH) { $('head').innerHTML = h[0] === 'Ghuma ke rakha' ? 'Ghuma ke <span style="color:var(--green)">rakha</span>' : h[0]; $('sub').textContent = h[1]; lastH = h[0]; }
+  const hp = t < UP ? 1 : easeOut(prog(t, UP + .3, UP + .7)), hOut = 1 - prog(t, ENDT - .4, ENDT - .1);
+  $('head').style.opacity = $('sub').style.opacity = hp * hOut; $('head').style.transform = `translateY(${(1 - hp) * 30}px) scale(${1 + .04 * Math.sin(Math.PI * prog(t, DONE, DONE + .4))})`;
+  // phase A: straight, row by row: parts drop in one per 16th
+  P.forEach((p, i) => {
+    const a = A0 + i * AD, [ax, ay] = spotA(p);
+    if (t < UP) { const d = prog(t, a, a + .28); if (t < a) { p.g.style.opacity = 0; return; }
+      p.g.style.opacity = 1; const s = lerp(1.25, 1, backOut(d)); place(p, ax, ay - (1 - easeOut(d)) * 60, 0, s, d < 1); return; }
+    // all lift away together
+    const ui = UP + (i % 7) * .04, u = easeIn(prog(t, ui, ui + .35));
+    const j = ORDER.indexOf(i), b = B0 + j * BD, [bx, by, br] = spotB(p);
+    if (t < b) { p.g.style.opacity = 1 - u; place(p, ax, ay - u * 260, 0, 1 + .1 * u, true); return; }
+    // phase B: each part falls in from above, turning as it falls, and clicks into place
+    const d = prog(t, b, b + BF), e = easeIn(Math.min(1, d * 1.15)), land = prog(t, b + BF * .87, b + BF + .18);
+    const r = lerp(br === 180 ? -90 : -45, br, backOut(Math.min(1, d * 1.05)));
+    const sq = 1 + .06 * Math.sin(Math.PI * land) * (t < b + BF + .18 ? 1 : 0);
+    p.g.style.opacity = Math.min(1, d * 4) * (t > ENDT - .5 ? 1 - prog(t, ENDT - .5, ENDT - .1) : 1);
+    place(p, bx, lerp(by - 620, by, e), d < 1 ? r : br, d < 1 ? 1.1 - .1 * e : sq, d < 1);
+    const pairDone = j % 2 === 1 && j < 16 || j >= 12 && j < 16;
+    p.poly.setAttribute('stroke', t > DONE + .1 ? '#047857' : COL[p.k][1]);
+  });
+  // sheets
+  const sOut = 1 - prog(t, ENDT - .5, ENDT - .1);
+  $('s1').style.opacity = sOut; $('s1').style.borderColor = t > DONE + .1 ? '#059669' : '#8d969e';
+  const s2out = easeInOut(prog(t, DONE + .3, DONE + .9));
+  $('s2').style.opacity = (1 - s2out * .75) * sOut; $('s2').style.transform = `scale(${1 - .06 * s2out})`;
+  $('s2').querySelector('.slab').textContent = t > DONE + .3 ? 'SHEET 2 · ZAROORAT NAHI' : 'SHEET 2';
+  // counter chip
+  const c = $('cnt');
+  if (t >= AH && t < UP + .2) { c.style.display = 'block'; c.style.background = 'var(--red)'; c.style.color = '#fff'; c.textContent = '2 sheets'; c.style.left = '540px'; c.style.top = '1680px';
+    c.style.transform = `translateX(-50%) scale(${backOut(prog(t, AH, AH + .35))})`; c.style.opacity = 1 - prog(t, UP, UP + .2); }
+  else if (t >= DONE + .3 && t < ENDT) { c.style.display = 'block'; c.style.background = 'var(--green)'; c.style.color = '#fff'; c.innerHTML = '2 → 1 sheet ✓'; c.style.left = '540px'; c.style.top = '1680px';
+    c.style.transform = `translateX(-50%) scale(${backOut(prog(t, DONE + .3, DONE + .65))})`; c.style.opacity = 1 - prog(t, ENDT - .4, ENDT - .1); }
+  else c.style.display = 'none';
+  // end card
+  const e = easeOut(prog(t, ENDT, ENDT + .5)); $('end').style.opacity = e; $('end').style.transform = `translateY(${(1 - e) * 40}px)`;
+  $('e2').style.transform = `scale(${1 + .06 * Math.sin(Math.PI * prog(t, ENDT + 1.2, ENDT + 1.6))})`;
+  return document.fonts.ready;
+}
+window.seek = seek; window.DURATION = END; window.READY = true;
+window.TIMES = { A0, AD, AH, UP, B0, BD, BF, DONE, ENDT, END };
+if (!location.search.includes('render')) { const a = $('audio'); let t0 = performance.now(); document.body.onclick = () => { a.currentTime = 0; a.play(); t0 = performance.now(); };
+  (function loop() { seek(a.paused ? ((performance.now() - t0) / 1000) % END : a.currentTime); requestAnimationFrame(loop); })(); } else seek(0);
+</script>
+</body></html>
