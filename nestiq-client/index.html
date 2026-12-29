@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --green: #059669; --green2: #047857; --ink: #16150f; --red: #dc2626; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: 'Geist', sans-serif; }
+  .o { position: absolute; display: none; }
+  #stage { position: absolute; inset: 0; overflow: hidden; }
+  #bg, #bgB { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 600px 1050px; }
+  #trace { position: absolute; inset: 0; transform-origin: 600px 1050px; }
+  #shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(0,0,0,.55) 100%); }
+  #dim { position: absolute; inset: 0; background: rgba(10,12,14,0); }
+  .chip { padding: 16px 30px; border-radius: 18px; background: #fff; color: var(--ink); font-weight: 800; white-space: nowrap; box-shadow: 0 18px 40px -16px rgba(0,0,0,.6); }
+  .tag { font-family: 'Geist Mono', monospace; letter-spacing: .06em; }
+  #cap { position: absolute; left: 40px; right: 40px; top: 1440px; text-align: center; font-size: 76px; font-weight: 900; color: #fff; line-height: 1.15; -webkit-text-stroke: 10px #000; paint-order: stroke fill; }
+  #cap span { display: inline-block; padding: 0 12px; margin: 0 2px; border-radius: 14px; }
+  #cap span.on { background: var(--green); -webkit-text-stroke: 0; }
+</style></head>
+<body>
+<div id="stage">
+  <img id="bg"><img id="bgB" style="opacity:0">
+  <svg id="trace" width="1080" height="1920" viewBox="0 0 1080 1920" style="display:none">
+    <defs><filter id="gw" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <g fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gw)">
+      <polyline class="ln" data-k="0" points="0,1040 273,1004 1027,1567"/>
+      <polyline class="ln" data-k="1" points="287,887 493,787 813,960"/>
+      <polyline class="ln sh" data-k="2" points="233,913 560,950 747,967 813,960"/>
+      <polyline class="ln" data-k="3" points="1080,1087 827,967 640,1127 620,1150"/>
+      <polyline class="ln sh" data-k="4" points="507,1160 1080,1193"/>
+      <ellipse class="ln" data-k="5" cx="380" cy="897" rx="88" ry="23"/>
+      <ellipse class="ln" data-k="6" cx="653" cy="993" rx="84" ry="28"/>
+      <ellipse class="ln" data-k="7" cx="767" cy="1133" rx="88" ry="33"/>
+    </g>
+  </svg>
+  <div id="dim"></div>
+  <div id="shade"></div>
+</div>
+<div id="o_top" class="o" style="left:0;right:0;top:150px;text-align:center">
+  <span class="chip tag" style="font-size:36px;background:var(--green);color:#fff">● REAL CLIENT · NESTIQ USER</span>
+  <div id="o_topH" style="margin-top:26px;font-size:84px;font-weight:900;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;line-height:1.05">Hamare client ki<br>factory 👇</div></div>
+<div id="o_kaam" class="o chip tag" style="left:50%;top:330px;transform:translateX(-50%);font-size:46px">ROZ KA KAAM</div>
+<div id="o_sate" class="o chip" style="left:50%;top:330px;font-size:58px">Parts, <b style="color:var(--green)">sate hue</b></div>
+<div id="o_jagah" class="o chip" style="left:50%;top:470px;font-size:58px;background:var(--green);color:#fff">Jagah barbaad nahi ✓</div>
+<div id="o_nest" class="o" style="left:30px;width:1020px;top:640px">
+  <div class="tag" style="display:flex;justify-content:space-between;font-size:30px;color:#fff;margin-bottom:14px;text-shadow:0 2px 8px rgba(0,0,0,.8)"><span>DEMO · NESTIQ</span><span id="o_nestM">LAYOUT BAN RAHA HAI…</span></div>
+  <div style="position:relative;border:4px solid #16150f;border-radius:10px;overflow:hidden;height:464px;background:#fbfaf7">
+    <div id="o_a0" style="position:absolute;inset:0;background-size:100% 100%"></div><div id="o_a1" style="position:absolute;inset:0;background-size:100% 100%"></div></div></div>
+<div id="o_logo" class="o" style="left:0;right:0;top:330px;text-align:center">
+  <div class="chip" style="display:inline-flex;align-items:center;gap:24px;padding:26px 44px;border-radius:30px">
+    <svg width="110" height="110" viewBox="0 0 64 64"><defs><clipPath id="lc"><rect x="4" y="4" width="56" height="56" rx="13"/></clipPath><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea573"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
+    <span style="font-size:110px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div></div>
+<div id="o_same" class="o" style="left:0;right:0;top:300px;display:flex;flex-direction:column;align-items:center;gap:26px">
+  <div id="sm0" class="chip" style="font-size:62px">Same machine ✓</div>
+  <div id="sm1" class="chip" style="font-size:62px">Same operator ✓</div>
+  <div id="sm2" class="chip" style="font-size:66px;background:var(--green);color:#fff">Layout: NestIQ ✓</div></div>
+<div id="o_end" class="o" style="left:0;right:0;top:360px;text-align:center">
+  <div class="chip" style="display:inline-flex;align-items:center;gap:22px;padding:24px 40px;border-radius:26px">
+    <svg width="96" height="96" viewBox="0 0 64 64"><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
+    <span style="font-size:96px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div>
+  <div id="e1" style="margin-top:40px"><span class="chip" style="font-size:54px;background:#34d399">PEHLA JOB FREE</span></div>
+  <div id="e2" style="margin:40px 100px 0;background:var(--ink);color:#fff;border-radius:24px;padding:34px;font-size:84px;font-weight:800;white-space:nowrap">Comment <span style="color:#34d399">NEST</span> 👇</div>
+  <div class="tag" style="margin-top:36px;font-size:62px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.7)">nestiq.si</div></div>
+<div id="cap"></div>
+<audio id="audio" src="mix.wav"></audio>
+<script src="timeline.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const prog = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const easeOut = p => 1 - Math.pow(1 - p, 3), easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const spring = p => p <= 0 ? 0 : p >= 1 ? 1 : 1 - Math.exp(-6 * p) * Math.cos(9 * p);
+const W = (seg, k = 0) => WORDS.filter(w => w.seg === seg)[k].s;
+const show = (id, on) => $(id).style.display = on ? (id === 'o_same' ? 'flex' : 'block') : 'none';
+// [out start, out end, src start, speed, blur]
+const SH = [[0, 2.6, 5.6, 1], [2.6, 3.85, 0.0, 1], [3.85, 5.2, 12.8, 1], [5.2, 6.2, 18.5, 1], [6.2, 10.25, 19.5, 0], [10.25, 11.35, 20.0, 1],
+  [11.35, 14.6, 9.0, .5, 1], [14.6, 18.6, 8.0, 1], [18.6, 30, 1.3, .45, 1]];
+const frameAt = s => String(Math.max(1, Math.min(687, Math.round(s * 30) + 1))).padStart(5, '0');
+const pre = {}; let last = '';
+function setBg(src) { if (src !== last) { $('bg').src = src; last = src; } }
+function seek(t) {
+  const sh = SH.find(s => t >= s[0] && t < s[1]) || SH[SH.length - 1];
+  const s = sh[2] + (t - sh[0]) * sh[3]; setBg(`src/fr/${frameAt(s)}.jpg`);
+  // a short zoom punch on every cut, slow push on the freeze
+  const cut = prog(t, sh[0], sh[0] + .35), freeze = sh[3] === 0;
+  const z = freeze ? 1 + .14 * easeInOut(prog(t, 6.2, 10.25)) : 1.06 - .06 * easeOut(cut);
+  $('bg').style.transform = `scale(${z})`; $('trace').style.transform = `scale(${z})`;
+  $('bg').style.filter = sh[4] ? 'blur(12px) brightness(.7)' : 'none';
+  $('dim').style.background = freeze ? `rgba(10,12,14,${.25 * prog(t, 6.2, 6.6)})` : 'rgba(0,0,0,0)';
+  ['o_top', 'o_kaam', 'o_sate', 'o_jagah', 'o_nest', 'o_logo', 'o_same', 'o_end'].forEach(id => show(id, false));
+  const sp = (a, d = .4) => spring(prog(t, a, a + d));
+  if (t < 2.6) { show('o_top', 1); $('o_top').style.opacity = 1 - prog(t, 2.3, 2.6); }
+  if (t >= 3.85 && t < 5.2) { show('o_kaam', 1); $('o_kaam').style.transform = `translateX(-50%) scale(${sp(3.9)})`; }
+  // freeze: the cut lines light up one by one, the shared cuts pulse
+  $('trace').style.display = freeze ? 'block' : 'none';
+  if (freeze) document.querySelectorAll('.ln').forEach(el => { const k = +el.dataset.k, a = 6.3 + k * .3, len = el.getTotalLength();
+    el.style.strokeDasharray = len; el.style.strokeDashoffset = len * (1 - easeOut(prog(t, a, a + .5)));
+    el.style.opacity = el.classList.contains('sh') && t > W(5) ? .75 + .25 * Math.sin((t - W(5)) * 9) : 1;
+    el.style.strokeWidth = el.classList.contains('sh') && t > W(5) ? 13 : 9; });
+  if (t >= W(4) && t < 10.25) { show('o_sate', 1); $('o_sate').style.transform = `translateX(-50%) scale(${sp(W(4))})`; }
+  if (t >= W(6) && t < 10.25) { show('o_jagah', 1); $('o_jagah').style.transform = `translateX(-50%) scale(${sp(W(6))})`; }
+  // NestIQ: the demo layout builds, then the logo lands on "NestIQ"
+  if (t >= 11.35 && t < 14.6) {
+    show('o_nest', 1); $('o_nest').style.transform = `scale(${.9 + .1 * sp(11.35)})`;
+    const m0 = W(8), m1 = W(9, 1) + .1, x = 140 * Math.pow(prog(t, m0, m1), .7), fr = n => n === 'final' ? 'final' : String(n).padStart(4, '0');
+    let f0, f1, mx; if (t < m1) { f0 = Math.floor(x); f1 = Math.min(140, f0 + 1); mx = x % 1; } else { f0 = 140; f1 = 'final'; mx = prog(t, m1, m1 + .3); }
+    $('o_a0').style.backgroundImage = `url(coral/a${fr(f0)}.jpg)`; $('o_a1').style.backgroundImage = `url(coral/a${fr(f1)}.jpg)`; $('o_a1').style.opacity = mx;
+    $('o_nestM').textContent = t < m1 ? 'LAYOUT BAN RAHA HAI…' : 'LAYOUT READY ✓';
+    if (t >= W(9, 1) - .1) { show('o_logo', 1); $('o_logo').style.transform = `scale(${.6 + .4 * sp(W(9, 1) - .1)})`; }
+  }
+  if (t >= 14.6 && t < 18.6) { show('o_same', 1); [[0, W(10)], [1, W(11)], [2, W(12, 1)]].forEach(([i, a]) => { const el = $('sm' + i); el.style.opacity = t >= a - .05 ? 1 : 0; el.style.transform = `scale(${sp(a - .05)})`; }); }
+  if (t >= 18.6) { show('o_end', 1); $('o_end').style.transform = `scale(${.85 + .15 * sp(18.6, .5)})`;
+    $('e1').style.transform = `scale(${t >= W(14) ? 1 + .1 * Math.sin(Math.PI * prog(t, W(14), W(14) + .4)) : 1})`;
+    $('e2').style.transform = `scale(${t >= W(15) ? 1 + .08 * Math.sin(Math.PI * prog(t, W(15), W(15) + .4)) : 1})`; }
+  // captions: chunks of up to 3 words within a voice segment, the spoken word in a green box
+  const i = WORDS.findIndex(w => t >= w.s && t < (WORDS[WORDS.indexOf(w) + 1] || { s: 99 }).s);
+  let html = '';
+  if (i >= 0 && t < WORDS[i].e + .6 && t < 18.6) { const seg = WORDS.filter(w => w.seg === WORDS[i].seg), k = seg.indexOf(WORDS[i]), c0 = Math.floor(k / 3) * 3;
+    html = seg.slice(c0, c0 + 3).map(w => `<span class="${w === WORDS[i] ? 'on' : ''}">${w.w.replace(/[.,]$/, '')}</span>`).join(' '); }
+  $('cap').innerHTML = html;
+  return Promise.all([document.fonts.ready, $('bg').decode().catch(() => {})]);
+}
+window.seek = seek; window.DURATION = END; window.READY = true;
+if (!location.search.includes('render')) { const a = $('audio'); document.body.onclick = () => { a.currentTime = 0; a.play(); };
+  (function loop() { seek(a.currentTime); requestAnimationFrame(loop); })(); } else seek(0);
+</script>
+</body></html>
