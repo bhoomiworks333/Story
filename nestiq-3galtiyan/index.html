@@ -122,7 +122,7 @@ function drawGap(t) {
 }
 function seek(t) {
   // background: real factory footage, blurred behind the panels
-  const hook = t < LE(0) + .2, src = hook ? 5.6 + t : 9 + (t * .5) % 12;
+  const hook = t < LS(1) - .25, src = hook ? 5.6 + t : 9 + (t * .5) % 12;
   const s = `fr/${frameAt(src)}.jpg`; if (s !== lastBg) { $('bg').src = s; lastBg = s; }
   $('bg').style.filter = hook ? 'none' : 'blur(16px) brightness(.55)';
   $('shade').style.background = hook ? 'linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.1) 40%,rgba(0,0,0,.5))' : 'rgba(0,0,0,.15)';
