@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NestIQ — Drawing khud padh leta hai</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --ink: #16150f; --green: #059669; --green2: #047857; --coral: #e8735a; --red: #dc2626; --paper: #f4f2ec;
+          --sans: "Geist", "Noto Sans Devanagari", system-ui, sans-serif; --mono: "Geist Mono", monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #b9bcc0; font-family: var(--sans); }
+  #v { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .o { position: absolute; display: none; }
+  .chip { background: #fff; color: var(--ink); border-radius: 16px; padding: 14px 26px; font-weight: 800; box-shadow: 0 20px 40px -18px rgba(0,0,0,.5); white-space: nowrap; }
+  .tag { font-family: var(--mono); font-weight: 700; letter-spacing: .06em; }
+  .card { background: var(--paper); border-radius: 22px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); overflow: hidden; }
+  #cap { position: absolute; left: 40px; right: 40px; top: 1420px; text-align: center; z-index: 50; font-size: 70px; font-weight: 800; line-height: 1.15; color: #fff;
+         -webkit-text-stroke: 14px rgba(15,15,15,.92); paint-order: stroke fill; letter-spacing: -.01em; }
+  #cap span { display: inline-block; margin: 0 .12em; padding: 0 .14em; border-radius: 12px; }
+  #cap span.on { background: var(--green); -webkit-text-stroke: 0; }
+  #shade { position: absolute; inset: 0; background: rgba(20,22,26,.0); pointer-events: none; }
+  .lb { position: absolute; font-size: 25px; font-weight: 700; color: #1e3a8a; background: rgba(255,255,255,.85); padding: 4px 10px; border-radius: 8px; line-height: 1.3; border: 3px solid transparent; }
+  .trow { font-size: 44px; color: #e2e8f0; height: 66px; white-space: nowrap; }
+  .grow { display: grid; grid-template-columns: 1.2fr 1fr 1fr .5fr; font-size: 40px; font-weight: 700; padding: 14px 26px; border-top: 3px solid #f1f5f9; font-family: 'Geist Mono', monospace; }
+  .row { position: relative; height: 72px; display: flex; align-items: center; gap: 22px; font-size: 44px; font-weight: 700; color: #1f2a44; white-space: nowrap; }
+  .bx { width: 46px; height: 46px; border: 4px solid #1f2a44; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 40px; color: var(--green); flex: none; }
+  .st { position: absolute; left: 66px; top: 36px; height: 6px; background: var(--red); border-radius: 3px; width: 0; }
+  .bub { max-width: 400px; padding: 20px 24px; border-radius: 22px; font-size: 36px; font-weight: 600; margin: 14px 0; position: relative; }
+  .ish { position: relative; width: 1020px; height: 458px; border: 4px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fbfaf7; }
+  .ii { position: absolute; inset: 0; background-size: 100% 100%; }
+  .isl { position: absolute; left: 14px; top: 12px; z-index: 3; font-size: 26px; padding: 6px 14px; border-radius: 8px; background: var(--ink); color: #fff; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 60; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="v">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="shade"></div>
+  <!-- the drawing -->
+  <div id="o_draw" class="o" style="left:70px;width:940px;top:250px;transform-origin:50% 0">
+    <div style="position:relative;height:600px;border-radius:22px;background:#f7f9fc;box-shadow:0 40px 80px -30px rgba(0,0,0,.65);overflow:hidden;background-image:linear-gradient(#dfe6f0 2px,transparent 2px),linear-gradient(90deg,#dfe6f0 2px,transparent 2px);background-size:50px 50px">
+      <div class="tag" style="position:absolute;left:24px;top:16px;font-size:24px;color:#475569">DRAWING · JOB 2217 · REV B</div>
+      <svg width="940" height="600" style="position:absolute;left:0;top:0" fill="none" stroke="#1e3a8a" stroke-width="5">
+        <circle cx="150" cy="190" r="70"/><circle cx="150" cy="190" r="26"/>
+        <path d="M370 120H450V200H540V260H370Z"/>
+        <path d="M660 120L820 260H660Z"/>
+        <circle cx="250" cy="440" r="62"/><circle cx="250" cy="440" r="40"/>
+        <rect x="560" y="390" width="220" height="110" rx="6"/>
+      </svg>
+      <div class="lb tag" id="lb0" style="left:60px;top:276px">PART NO; 101<br>QTY.8 · THK-10</div>
+      <div class="lb tag" id="lb1" style="left:350px;top:276px">102<br>6MM 80NOS</div>
+      <div class="lb tag" id="lb2" style="left:630px;top:276px">103 · THK - 25<br>QTY 12</div>
+      <div class="lb tag" id="lb3" style="left:140px;top:518px">P-104 10MM 40 NOS</div>
+      <div class="lb tag" id="lb4" style="left:560px;top:518px">105 QTY.3 THK 12</div>
+      <div id="scan" style="position:absolute;left:0;right:0;height:10px;background:#10b981;box-shadow:0 0 30px 10px rgba(16,185,129,.55);display:none"></div>
+    </div></div>
+  <div id="o_cnt" class="o chip tag" style="font-size:46px;background:var(--ink);color:#fff">100 PARTS</div>
+  <!-- the operator typing -->
+  <div id="o_type" class="o" style="left:170px;width:740px;top:1060px">
+    <div style="background:#0f172a;border-radius:22px;padding:26px 32px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);font-family:'Geist Mono',monospace">
+      <div style="font-size:24px;color:#94a3b8;margin-bottom:12px">TYPING QUANTITIES BY HAND…</div>
+      <div class="trow" id="t0"></div><div class="trow" id="t1"></div><div class="trow" id="t2"></div></div></div>
+  <div id="o_short" class="o chip" style="font-size:52px;background:var(--red);color:#fff">Chahiye 8 · bane 3 ❌</div>
+  <div id="o_rerun" class="o chip tag" style="font-size:50px;background:var(--red);color:#fff">↻ MACHINE PHIR SE</div>
+  <div id="o_logo" class="o" style="left:0;right:0;top:120px;text-align:center">
+    <div class="chip" style="display:inline-flex;align-items:center;gap:20px;padding:18px 34px;border-radius:24px">
+      <svg width="80" height="80" viewBox="0 0 64 64"><defs><clipPath id="lc"><rect x="4" y="4" width="56" height="56" rx="13"/></clipPath><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea573"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
+      <span style="font-size:80px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div></div>
+  <!-- the parts table NestIQ fills in -->
+  <div id="o_table" class="o" style="left:110px;width:860px;top:900px">
+    <div style="background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)">
+      <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr .5fr;background:#ecfdf5;font-weight:800;font-size:36px;padding:16px 26px;color:var(--green2)"><span id="h0">PART</span><span id="h1">QTY</span><span id="h2">THK</span><span></span></div>
+      <div id="rows"></div></div></div>
+  <div id="o_swap" class="o" style="left:0;right:0;top:330px;display:flex;flex-direction:column;align-items:center;gap:24px">
+    <div id="sw0" class="chip" style="font-size:66px;background:#fff;color:var(--red)"><s>Typing</s> ❌</div>
+    <div id="sw1" class="chip" style="font-size:72px;background:var(--green);color:#fff">Cutting ✓</div></div>
+  <div id="o_end" class="o" style="left:0;right:0;top:330px;text-align:center">
+    <div class="chip" style="display:inline-flex;align-items:center;gap:22px;padding:24px 40px;border-radius:26px">
+      <svg width="100" height="100" viewBox="0 0 64 64"><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
+      <span style="font-size:100px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div>
+    <div style="margin-top:40px"><span class="chip" style="font-size:52px;background:#34d399">PEHLA JOB FREE</span></div>
+    <div id="o_cta" style="margin:40px 100px 0;background:var(--ink);color:#fff;border-radius:24px;padding:34px;font-size:84px;font-weight:800;white-space:nowrap">Comment <span style="color:#34d399">NEST</span> 👇</div>
+    <div class="tag" style="margin-top:36px;font-size:64px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.6)">nestiq.si</div></div>
+  <div id="cap"></div>
+  <div id="flash"></div>
+  <img id="o_pre" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0.01" alt="">
+</div>
+<audio id="audio" src="mix.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script type="module">
+import * as THREE from './vendor/three.module.js';
+import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
+
+// ---------- helpers ----------
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const spring = p => p <= 0 ? 0 : p >= 1 ? 1 : 1 - Math.exp(-6 * p) * Math.cos(9 * p * (1 - p));
+const lerp = (a, b, p) => a + (b - a) * p;
+const rng = s => () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+const $ = id => document.getElementById(id);
+const LS = i => LINES[i][0], LE = i => LINES[i][1];
+const W = i => { const w = WORDS.filter(w => w.l === i); return n => w[n]; };   // n-th word of line i
+const wordT = (line, text) => (WORDS.find(w => w.l === line && w.w.toLowerCase().replace(/[^a-z0-9₹%]/g, '').startsWith(text)) || { s: LS(line) }).s;
+
+// ---------- renderer, scene, light ----------
+const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1080, 1920, false); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#bfc4cc');
+const HALF = 10, cam = new THREE.OrthographicCamera(-HALF * 9 / 16, HALF * 9 / 16, HALF, -HALF, 0.1, 400);
+const DIR = new THREE.Vector3(1, 1.15, 1.25).normalize();
+scene.add(new THREE.HemisphereLight('#ffffff', '#7d838b', 1.7));
+const sun = new THREE.DirectionalLight('#fff1e2', 2.7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 120 }); sun.shadow.radius = 5; sun.shadow.bias = -0.0006;
+scene.add(sun, sun.target);
+
+const mats = {};
+const M = c => mats[c] || (mats[c] = new THREE.MeshStandardMaterial({ color: c, roughness: .82, metalness: 0 }));
+function mesh(geo, c, x = 0, y = 0, z = 0, parent = scene) { const m = new THREE.Mesh(geo, typeof c === 'string' ? M(c) : c); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
+const rbox = (w, h, d, c, x, y, z, p, r = 0.06) => mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.1, h / 2.1, d / 2.1)), c, x, y, z, p);
+const box = (w, h, d, c, x, y, z, p) => mesh(new THREE.BoxGeometry(w, h, d), c, x, y, z, p);
+const group = (x = 0, y = 0, z = 0, p = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
+const CORAL = '#2f63b0', CORAL2 = '#4f86d6', STEEL = '#c9ced4', DARK = '#33363b', ORANGE = '#f2c230';
+
+// ---------- the factory ----------
+box(160, .2, 160, '#8f949b', 0, -.1, 0);
+for (const [w, d, x, z, c] of [[60, .22, 0, 3.2, '#f2c230'], [.22, 60, -9.5, 0, '#f2c230'], [60, .16, 0, -2.4, '#e9e9e6'], [.16, 60, 10.5, 0, '#e9e9e6'], [60, .22, 0, 13, '#f2c230']]) box(w, .02, d, c, x, .011, z);
+// two walls with windows
+const wall = group(0, 0, 0);
+box(60, 8, .5, '#c6c9cd', 0, 4, -14, wall); box(.5, 8, 60, '#bfc2c6', -16, 4, 0, wall);
+for (let i = 0; i < 6; i++) { const x = -12 + i * 5; box(3.4, 2.6, .2, '#41464d', x, 5, -13.7, wall); box(3.6, .14, .3, '#e9e9e6', x, 3.65, -13.6, wall); box(.14, 2.6, .25, '#e9e9e6', x, 5, -13.6, wall); }
+for (let i = 0; i < 6; i++) { const z = -10 + i * 5; box(.2, 2.6, 3.4, '#41464d', -15.7, 5, z, wall); box(.3, .14, 3.6, '#e9e9e6', -15.6, 3.65, z, wall); }
+box(5, 5.5, .3, '#f2c230', 8, 2.75, -13.8, wall);   // big orange roller door
+
+// laser machines with moving gantries
+const lasers = [];
+function laser(x, z) {
+  const g = group(x, 0, z);
+  rbox(7.6, 1.5, 3.8, '#ecebe7', 0, .75, 0, g, .12); box(7.2, .12, 3.4, '#2b2d31', 0, 1.56, 0, g);
+  for (let i = -3.3; i <= 3.3; i += .45) box(.07, .05, 3.3, '#55585e', i, 1.64, 0, g);
+  rbox(.5, 1.7, 4.1, '#d9d8d2', -4, .85, 0, g); rbox(1.4, 1.2, 1, DARK, 3.2, 2.1, 2.5, g);
+  const sheet = box(6.4, .05, 3.0, CORAL2, -.2, 1.68, 0, g);
+  const gan = group(0, 0, 0, g); rbox(.55, .45, 4.3, DARK, 0, 2.45, 0, gan); const head = rbox(.55, .9, .55, ORANGE, 0, 2.1, .2, gan);
+  const glow = mesh(new THREE.SphereGeometry(.12, 12, 8), new THREE.MeshBasicMaterial({ color: '#fff2b0' }), 0, 1.72, .2, gan); glow.castShadow = false;
+  lasers.push({ gan, head, glow, ph: x * .37 + z * .11 }); return g;
+}
+laser(-3, -7.5); laser(6, -7.5); laser(-3, -1.5);
+
+// sheet rack
+const rack = group(7.5, 0, 0.5); rack.rotation.y = -Math.PI / 2;
+for (const [x, z] of [[-2.3, -1.1], [2.3, -1.1], [-2.3, 1.1], [2.3, 1.1]]) box(.18, 4.6, .18, '#3a3d42', x, 2.3, z, rack);
+for (let l = 0; l < 4; l++) { box(4.8, .12, 2.4, '#4a4e54', 0, .35 + l * 1.25, 0, rack); for (let k = 0; k < 4; k++) box(4.2 - k * .3, .07, 2 - k * .15, k % 2 ? CORAL : CORAL2, (k - 1.5) * .1, .45 + l * 1.25 + k * .08, 0, rack); }
+
+// pallet with the month's sheets (40 slabs stand for 200 sheets)
+const pallet = group(1.5, 0, 7.5);
+rbox(4.2, .35, 2.6, '#b9875a', 0, .18, 0, pallet, .04);
+const slabs = []; for (let k = 0; k < 40; k++) slabs.push(box(4, .055, 2.4, k % 2 ? CORAL : CORAL2, 0, .4 + k * .06, 0, pallet));
+
+// skeletons: cut sheets with holes
+function skeleton(seed, w = 2.6, h = 1.5) {
+  const r = rng(seed), s = new THREE.Shape(); s.moveTo(-w / 2, -h / 2); s.lineTo(w / 2, -h / 2); s.lineTo(w / 2, h / 2); s.lineTo(-w / 2, h / 2); s.lineTo(-w / 2, -h / 2);
+  for (let i = 0; i < 5; i++) {
+    const cx = -w / 2 + .35 + (i % 3) * (w - .7) / 2 + (r() - .5) * .1, cy = (i < 3 ? .3 : -.35) + (r() - .5) * .08, p = new THREE.Path();
+    if (r() < .45) p.absarc(cx, cy, .18 + r() * .07, 0, Math.PI * 2, true);
+    else { const a = .22 + r() * .12, b = .16 + r() * .08; p.moveTo(cx - a, cy - b); p.lineTo(cx - a, cy + b); p.lineTo(cx + a, cy + b); p.lineTo(cx + a, cy - b); p.lineTo(cx - a, cy - b); }
+    s.holes.push(p);
+  }
+  const g = new THREE.ExtrudeGeometry(s, { depth: .05, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g;
+}
+// scrap bin (skip) with a heap of skeletons
+function skip(x, z, n, seed) {
+  const g = group(x, 0, z), c = '#3a3f46';
+  rbox(3.4, .2, 2.2, c, 0, .1, 0, g, .04); rbox(3.4, 1.5, .15, c, 0, .85, -1.05, g, .04); rbox(3.4, 1.5, .15, c, 0, .85, 1.05, g, .04);
+  rbox(.15, 1.5, 2.2, c, -1.65, .85, 0, g, .04); rbox(.15, 1.5, 2.2, c, 1.65, .85, 0, g, .04);
+  box(3.6, .12, .25, '#f2c230', 0, 1.62, 1.1, g);
+  const r = rng(seed), heap = group(0, 0, 0, g);
+  for (let k = 0; k < n; k++) { const m = mesh(skeleton(seed * 13 + k, 2.4 + r() * .5, 1.3 + r() * .4), k % 3 ? CORAL : STEEL, (r() - .5) * .6, .3 + k * .16, (r() - .5) * .4, heap); m.rotation.set((r() - .5) * .5, r() * Math.PI, (r() - .5) * .6); }
+  return { g, heap };
+}
+const BIN = skip(-6, 7, 11, 3);
+
+// workers
+const workers = [];
+function worker(x, z, ry = 0) {
+  const g = group(x, 0, z); g.rotation.y = ry; const c = ORANGE;
+  const body = mesh(new THREE.CapsuleGeometry(.33, .72, 6, 14), c, 0, 1.18, 0, g);
+  const head = mesh(new THREE.SphereGeometry(.27, 18, 14), c, 0, 2.0, 0, g);
+  const helmet = mesh(new THREE.SphereGeometry(.29, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), '#f2c230', 0, 2.05, 0, g);
+  const legs = [-.15, .15].map(sx => { const p = group(sx, .78, 0, g); mesh(new THREE.CapsuleGeometry(.13, .5, 4, 8), c, 0, -.38, 0, p); return p; });
+  const arms = [-.42, .42].map(sx => { const p = group(sx, 1.5, 0, g); mesh(new THREE.CapsuleGeometry(.1, .5, 4, 8), c, 0, -.32, 0, p); return p; });
+  const w = { g, legs, arms, base: [x, z] }; workers.push(w); return w;
+}
+const wA = worker(-0.5, 2.2, .4), wB = worker(4.5, -4.2, -1.2), wC = worker(-7.5, 3.6, .9), wD = worker(10.5, 5, -2.2);
+const walk = (w, t, on) => { const s = on ? Math.sin(t * 9) * .6 : 0; w.legs[0].rotation.x = s; w.legs[1].rotation.x = -s; w.arms[0].rotation.x = -s * .6; w.arms[1].rotation.x = s * .6; w.g.position.y = on ? Math.abs(Math.sin(t * 9)) * .05 : 0; };
+
+// kabaadi hand-cart with a load of skeletons, pushed by a worker
+const cart = group(-3, 0, 10);
+rbox(3.2, .16, 1.8, '#b9875a', 0, 1.0, 0, cart, .03);
+for (const z of [-1, 1]) { const wh = mesh(new THREE.TorusGeometry(.55, .1, 10, 28), DARK, 0, .58, z, cart); }
+for (const z of [-.75, .75]) { const h = box(1.6, .08, .08, '#7a5a3a', -2.2, 1.15, z, cart); h.rotation.z = -.2; }
+const cartLoad = group(0, 0, 0, cart); { const r = rng(41); for (let k = 0; k < 7; k++) { const m = mesh(skeleton(500 + k, 2.4, 1.3), k % 2 ? CORAL : STEEL, (r() - .5) * .3, 1.12 + k * .09, (r() - .5) * .2, cartLoad); m.rotation.set((r() - .5) * .3, (r() - .5) * .5, (r() - .5) * .25); } }
+const wCart = worker(-5.6, 10, -Math.PI / 2 + Math.PI);
+wCart.g.rotation.y = Math.PI / 2;
+
+// ---------- staging A (x=40): a sheet with parts and their bounding boxes ----------
+const SA = group(40, 0, 0);
+rbox(7.4, .9, 4.4, '#ecebe7', 0, .45, 0, SA, .1);
+box(7, .06, 4, STEEL, 0, .93, 0, SA);
+const partsA = [], frames = [], gaps = [];
+function part(shape, x, z, bw, bd) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth: .14, bevelEnabled: false }); g.rotateX(-Math.PI / 2);
+  const m = mesh(g, CORAL, x, .97, z, SA); partsA.push(m);
+  // bounding box frame (4 thin bars) and the red gap plate under it
+  const f = group(x, 1.13, z, SA), th = .05;
+  for (const [w, d, px, pz] of [[bw, th, 0, -bd / 2], [bw, th, 0, bd / 2], [th, bd, -bw / 2, 0], [th, bd, bw / 2, 0]]) { const b = box(w, .03, d, '#ffffff', px, 0, pz, f); b.castShadow = false; }
+  frames.push(f);
+  const gm = new THREE.MeshBasicMaterial({ color: '#ff3b30', transparent: true, opacity: 0 });
+  const gp = mesh(new THREE.PlaneGeometry(bw - .06, bd - .06), gm, x, .965, z, SA); gp.rotation.x = -Math.PI / 2; gp.castShadow = false; gaps.push(gp);
+}
+const sh = (pts) => { const s = new THREE.Shape(); s.moveTo(...pts[0]); for (const p of pts.slice(1)) s.lineTo(...p); return s; };
+// shapes are centred on their bounding box
+part(sh([[-1, -.8], [1, -.8], [1, -.3], [-.4, -.3], [-.4, .8], [-1, .8]]), -2.3, -.7, 2, 1.6);          // L-bracket
+part(sh([[-.9, -.8], [.9, -.8], [-.9, .8]]), .1, -.7, 1.8, 1.6);                                          // gusset (triangle)
+{ const s = new THREE.Shape(); s.absarc(0, 0, .75, 0, Math.PI * 2); part(s, 2.3, -.75, 1.5, 1.5); }      // round plate
+part(sh([[-.9, -.4], [.9, -.4], [.4, .4], [-.4, .4]]), -2.3, 1.15, 1.8, .8);                              // trapezoid
+part(sh([[0, -.75], [.75, 0], [0, .75], [-.75, 0]]), .1, 1.1, 1.5, 1.5);                                  // diamond
+part(sh([[-.9, -.6], [.9, -.6], [.9, .6], [-.9, .6]]).clone(), 2.3, 1.15, 1.8, 1.2);
+{ const p = partsA[5]; const s = sh([[-.9, -.6], [.9, -.6], [.9, -.1], [0, .6], [-.9, -.1]]); const g = new THREE.ExtrudeGeometry(s, { depth: .14, bevelEnabled: false }); g.rotateX(-Math.PI / 2); p.geometry = g; }  // house shape
+const SAbin = skip(-1, 5.5, 4, 77); SAbin.g.parent.remove(SAbin.g); SA.add(SAbin.g); SAbin.g.position.set(6.5, 0, 4.2);
+
+// ---------- staging B (x=40, z=14): a big ring with its slug ----------
+const SB = group(40, 0, 14);
+rbox(6, .9, 4.4, '#ecebe7', 0, .45, 0, SB, .1); box(5.6, .06, 4, STEEL, 0, .93, 0, SB);
+{ const s = new THREE.Shape(); s.absarc(0, 0, 1.6, 0, Math.PI * 2); const h = new THREE.Path(); h.absarc(0, 0, .95, 0, Math.PI * 2, true); s.holes.push(h);
+  const g = new THREE.ExtrudeGeometry(s, { depth: .16, bevelEnabled: false, curveSegments: 48 }); g.rotateX(-Math.PI / 2); mesh(g, CORAL, -.6, .97, 0, SB); }
+const slug = (() => { const g = new THREE.CylinderGeometry(.93, .93, .16, 48); return mesh(g, STEEL, -.6, 1.05, 0, SB); })();
+const SBbin = skip(0, 0, 3, 91); SBbin.g.parent.remove(SBbin.g); SB.add(SBbin.g); SBbin.g.position.set(4.6, 0, 1.6);
+
+
+// ---------- the operator's desk with a clock that spins while he arranges parts ----------
+const DX = -10, DZ = -4;
+const desk = group(DX, 0, DZ);
+rbox(1.4, .1, 2.2, '#d9d4c8', 0, 1.0, 0, desk, .03); for (const [x, z] of [[-.6, -1], [.6, -1], [-.6, 1], [.6, 1]]) box(.08, 1, .08, '#3a3d42', x, .5, z, desk);
+rbox(.12, .8, 1.3, DARK, -.35, 1.55, 0, desk, .03); box(.03, .62, 1.12, CORAL2, -.28, 1.55, 0, desk);
+box(.08, .4, .1, DARK, -.4, 1.2, 0, desk); rbox(.4, .03, .8, '#444', .15, 1.07, 0, desk, .01);
+wB.g.position.set(DX + 1.1, 0, DZ); wB.g.rotation.y = -Math.PI / 2;
+const clock = group(DX, 3.7, DZ);
+{ const f = new THREE.CylinderGeometry(.8, .8, .14, 40); f.rotateX(Math.PI / 2); mesh(f, '#ffffff', 0, 0, 0, clock);
+  const r = mesh(new THREE.TorusGeometry(.8, .09, 10, 40), '#dc2626', 0, 0, 0, clock);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; box(.05, .14, .04, DARK, Math.sin(a) * .62, Math.cos(a) * .62, .08, clock).rotation.z = -a; } }
+const hH = group(0, 0, .1, clock), hM = group(0, 0, .12, clock); box(.07, .42, .04, DARK, 0, .19, 0, hH); box(.05, .6, .04, '#dc2626', 0, .28, 0, hM);
+const slugGreen = new THREE.MeshStandardMaterial({ color: '#34d399', emissive: '#10b981', emissiveIntensity: .3, roughness: .6 });
+
+// ---------- shots ----------
+// camera: target, zoom (bigger = closer). Each shot interpolates within its window.
+const SH = [];
+const shot = (a, b, from, to, ease = easeInOut) => SH.push({ a, b, from, to, ease });
+const T = { l1: LS(1) - .25, l2: LS(2) - .2, mc: wordT(2, 'machine') - .25, nq: LS(3) - .25, l5: LS(5) - .25, end: LS(6) - .2 };
+shot(0, T.l1, { t: [DX, .2, DZ - 2.2], z: 1.0 }, { t: [DX, .2, DZ - 2.2], z: 1.12 }, p => p);
+shot(T.l1, T.mc, { t: [DX + .6, 1.4, DZ + .2], z: 1.55 }, { t: [DX + .6, 1.4, DZ + .2], z: 1.7 }, p => p);
+shot(T.mc, T.nq, { t: [-3, .6, -1.5 - 2.4], z: 1.25 }, { t: [-3, .6, -1.5 - 2.4], z: 1.4 }, p => p);
+shot(T.nq, T.l5, { t: [0, 0, 0], z: .7 }, { t: [0, 0, 0], z: .76 }, p => p);
+shot(T.l5, T.end, { t: [-6.5, .6, -3.5 - 2.6], z: 1.0 }, { t: [-5.2, .6, -3.0 - 2.6], z: 1.05 }, easeInOut);
+shot(T.end, END + 1, { t: [0, 0, 0], z: .7 }, { t: [0, 0, 0], z: .78 }, p => p);
+const v3 = a => new THREE.Vector3(...a);
+
+function cameraAt(t) {
+  const s = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1];
+  const p = s.ease(prog(t, s.a, s.b));
+  const tgt = v3(s.from.t).lerp(v3(s.to.t), p); const z = lerp(s.from.z, s.to.z, p);
+  // after the logo: a slow orbit behind the cards
+  const orb = t > T.end ? (t - T.end) * .05 : 0;
+  const d = DIR.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), orb);
+  cam.position.copy(tgt).addScaledVector(d, 80); cam.up.set(0, 1, 0); cam.lookAt(tgt); cam.zoom = z; cam.updateProjectionMatrix();
+  sun.position.copy(tgt).add(new THREE.Vector3(14, 30, 9)); sun.target.position.copy(tgt);
+  return tgt;
+}
+const toScreen = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * 1080, (1 - v.y) / 2 * 1920]; };
+const place = (id, wx, wy, wz, dx = 0, dy = 0) => { const [x, y] = toScreen(wx, wy, wz); const e = $(id); e.style.left = (x + dx) + 'px'; e.style.top = (y + dy) + 'px'; e.style.transform = `translate(-50%,-100%) ${e.dataset.s || ''}`; };
+const show = (id, on, op = 1) => { const e = $(id); e.style.display = on ? 'block' : 'none'; e.style.opacity = op; };
+
+// ---------- the world, from t ----------
+clock.visible = false;
+function world(t) {
+  const rerun = t >= wordT(2, 'machine') && t < T.nq;
+  lasers.forEach((L, i) => { const sp = rerun && i === 2 ? 2.4 : 1.3, x = Math.sin(t * sp + L.ph) * 2.8; L.gan.position.x = x; L.head.position.z = Math.sin(t * 2.1 + L.ph) * 1.2; L.glow.position.z = L.head.position.z; L.glow.position.x = 0; L.glow.visible = (t * 3 + L.ph) % 1 < .8; });
+  [wA, wC, wD].forEach((w, i) => { w.g.position.y = Math.abs(Math.sin(t * 2 + i)) * .03; });
+  // the operator types at the desk, then gets up and walks to the laser
+  const walk = easeInOut(prog(t, wordT(5, 'operator'), wordT(5, 'cutting') + .4));
+  wB.g.position.set(lerp(DX + 1.1, -3.4, walk), Math.abs(Math.sin(t * 9)) * .05 * (walk > 0 && walk < 1 ? 1 : 0), lerp(DZ, -4.0, walk));
+  wB.g.rotation.y = walk > 0 && walk < 1 ? Math.PI / 2 - .5 : walk >= 1 ? Math.PI : -Math.PI / 2;
+  const typing = walk === 0;
+  wB.arms[1].rotation.x = typing ? -.9 + Math.sin(t * 14) * .25 : Math.sin(t * 9) * .5; wB.arms[0].rotation.x = typing ? -.7 + Math.sin(t * 14 + 1) * .2 : -Math.sin(t * 9) * .5;
+  slug.visible = false;
+}
+
+// ---------- overlays, from t ----------
+const ROWS = [['101', '8', '10'], ['102', '80', '6'], ['103', '12', '25'], ['104', '40', '10'], ['105', '3', '12']];
+$('rows').innerHTML = ROWS.map((r, i) => `<div class="grow" id="g${i}"><span>${r[0]}</span><span id="g${i}q">${r[1]}</span><span id="g${i}t">${r[2]}</span><span id="g${i}k" style="color:#10b981"></span></div>`).join('');
+function overlays(t) {
+  ['o_draw', 'o_cnt', 'o_type', 'o_short', 'o_rerun', 'o_logo', 'o_table', 'o_swap', 'o_end'].forEach(id => show(id, false));
+  $('flash').style.opacity = 0; clock.quaternion.copy(cam.quaternion);
+  const sp = (a, d = .4) => spring(prog(t, a, a + d));
+  const blur = t >= T.nq && t < T.l5 || t >= T.end;
+  $('gl').style.filter = blur ? 'blur(14px) saturate(.8)' : 'none'; $('shade').style.background = blur ? 'rgba(20,22,26,.35)' : 'rgba(0,0,0,0)';
+  // the drawing: in for the hook, smaller while he types, back for NestIQ reading it
+  const drawOn = t < T.l2 + .1 || (t >= T.nq && t < T.l5);
+  if (drawOn) {
+    show('o_draw', 1);
+    const enter = t < T.nq ? sp(0, .5) : sp(T.nq, .5), small = t >= T.l1 && t < T.nq ? easeInOut(prog(t, T.l1, T.l1 + .4)) : 0;
+    $('o_draw').style.transform = `translateY(${(1 - enter) * -900}px) scale(${1 - .14 * small})`;
+    // hook: labels pop on "sau parts", flash on "alag quantity"
+    for (let i = 0; i < 5; i++) { const el = $('lb' + i), a = wordT(0, 'sau') + i * .18;
+      el.style.opacity = t < T.nq ? prog(t, a, a + .15) : 1; el.style.transform = `scale(${t < T.nq ? .6 + .4 * sp(a) : 1})`;
+      let col = 'transparent', bg = 'rgba(255,255,255,.85)';
+      if (t < T.l1 && t >= wordT(0, 'quantity') && t < wordT(0, 'quantity') + 1) { col = '#f59e0b'; }
+      // while typing, the label being typed is outlined
+      const typ = [[0, wordT(1, 'qty')], [1, wordT(1, 'assi')], [1, wordT(1, 'chhe')]];
+      typ.forEach(([k, a2], j) => { const nx = (typ[j + 1] || [0, T.l2])[1]; if (k === i && t >= a2 && t < nx) col = '#f59e0b'; });
+      if (t >= T.nq) { const scanned = t >= wordT(3, 'drawing') + i * .22; if (scanned) { col = '#10b981'; bg = '#ecfdf5'; }
+        const grab = [wordT(4, 'thk'), wordT(4, 'qty'), wordT(4, 'nos')]; if (grab.some(g => t >= g && t < g + .4)) el.style.transform = `scale(${1.12})`; }
+      el.style.borderColor = col; el.style.background = bg; }
+    // the scan line
+    const sT = wordT(3, 'drawing') - .1; $('scan').style.display = t >= sT && t < sT + 1.3 ? 'block' : 'none'; $('scan').style.top = (600 * prog(t, sT, sT + 1.2)) + 'px';
+  }
+  if (t >= wordT(0, 'sau') && t < T.l1) { show('o_cnt', 1); $('o_cnt').style.left = '50%'; $('o_cnt').style.top = '880px'; $('o_cnt').style.transform = `translateX(-50%) scale(${sp(wordT(0, 'sau'))})`; }
+  // typing, then the typo
+  if (t >= T.l1 && t < wordT(2, 'machine') - .25) {
+    show('o_type', 1); $('o_type').style.transform = `translateY(${(1 - easeOut(prog(t, T.l1, T.l1 + .4))) * 900}px)`;
+    const ty = (txt, a) => txt.slice(0, Math.max(0, Math.min(txt.length, Math.floor((t - a) / .07)))) + (t >= a && t < a + txt.length * .07 + .3 && Math.floor(t * 4) % 2 ? '▌' : '');
+    const typo = t >= wordT(2, 'galat') - .2;
+    $('t0').innerHTML = t >= wordT(1, 'qty') ? (typo ? 'Part 101 → <span style="color:#f87171;font-weight:800">3</span> <span style="color:#f87171">✗</span>' : ty('Part 101 → 8', wordT(1, 'qty'))) : (t >= wordT(1, 'type') ? '▌' : '');
+    $('t1').textContent = t >= wordT(1, 'assi') ? ty('Part 102 → 80', wordT(1, 'assi')) : '';
+    $('t2').textContent = t >= wordT(1, 'chhe') ? ty('THK 102 → 6 mm', wordT(1, 'chhe')) : '';
+    const oT = wordT(2, 'order'); if (t >= oT) { show('o_short', 1); $('o_short').style.left = '50%'; $('o_short').style.top = '1000px'; $('o_short').style.transform = `translateX(-50%) scale(${sp(oT)})`; }
+  }
+  if (t >= wordT(2, 'machine') - .25 && t < T.nq) { const a = wordT(2, 'machine'); show('o_rerun', 1); $('o_rerun').dataset.s = `scale(${sp(a)})`; place('o_rerun', -3, 3.4, -1.5, 0, -10);
+    $('o_rerun').style.transform = `translate(-50%,-100%) scale(${sp(a)}) rotate(${Math.sin(t * 10) * 2}deg)`; }
+  // NestIQ reads it and fills the table
+  if (t >= T.nq && t < T.l5) {
+    show('o_logo', 1); $('o_logo').style.transform = `scale(${.6 + .4 * sp(T.nq + .1)})`;
+    const tb = wordT(3, 'part'); if (t >= tb - .2) { show('o_table', 1); $('o_table').style.transform = `translateY(${(1 - easeOut(prog(t, tb - .2, tb + .2))) * 900}px)`;
+      [['h0', 'part'], ['h1', 'quantity'], ['h2', 'thickness']].forEach(([id, w]) => { const a = wordT(3, w); $(id).style.opacity = t >= a - .05 ? 1 : .25; $(id).style.transform = `scale(${1 + .15 * Math.sin(Math.PI * prog(t, a, a + .35))})`; });
+      const gT = [wordT(4, 'thk'), wordT(4, 'qty'), wordT(4, 'nos')], kT = wordT(4, 'har');
+      ROWS.forEach((r, i) => { const row = $('g' + i); row.style.opacity = t >= tb + i * .1 ? 1 : 0;
+        const tIn = gT[0] + i * .12, qIn = gT[1] + i * .12;
+        $('g' + i + 't').style.opacity = t >= tIn ? 1 : 0; $('g' + i + 't').style.transform = `translateY(${(1 - easeOut(prog(t, tIn, tIn + .3))) * -260}px)`;
+        $('g' + i + 'q').style.opacity = t >= qIn ? 1 : 0; $('g' + i + 'q').style.transform = `translateY(${(1 - easeOut(prog(t, qIn, qIn + .3))) * -260}px)`;
+        if ((i === 1 || i === 3) && t >= gT[2]) $('g' + i + 'q').style.color = '#047857';
+        const ok = kT + i * .3; $('g' + i + 'k').textContent = t >= ok ? '✓' : ''; row.style.background = t >= ok ? '#f0fdf4' : '#fff'; });
+    }
+  }
+  if (t >= T.l5 && t < T.end) { show('o_swap', 1); $('o_swap').style.display = 'flex'; [[0, wordT(5, 'type')], [1, wordT(5, 'cutting')]].forEach(([i, a]) => { $('sw' + i).style.opacity = t >= a - .05 ? 1 : 0; $('sw' + i).style.transform = `scale(${sp(a - .05)})`; }); }
+  if (t >= T.end) { show('o_end', 1); $('o_end').style.transform = `scale(${0.85 + 0.15 * sp(T.end, .5)})`;
+    const cT = wordT(6, 'comment'); $('o_cta').style.transform = `scale(${t >= cT ? 1 + .08 * Math.sin(Math.PI * prog(t, cT, cT + .4)) : 1})`; }
+}
+
+// ---------- captions: up to 3 words, current word in a green box ----------
+const CH = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const nx = WORDS[i + 1]; if (cur.length >= 3 || /[,.?]$/.test(w.w) || !nx || nx.l !== w.l) { CH.push(cur); cur = []; } }); }
+function captions(t) {
+  const c = CH.find((c, i) => t >= (i ? c[0].s - .03 : 0) && t < Math.min(c[c.length - 1].e + .25, (CH[i + 1] || [{ s: 1e9 }])[0].s - .03));
+  $('cap').innerHTML = c ? c.map(w => `<span class="${t >= w.s && t < w.e + .05 ? 'on' : ''}">${w.w}</span>`).join('') : '';
+}
+
+function seek(t) { world(t); cameraAt(t); overlays(t); captions(t); renderer.render(scene, cam);
+  return Promise.all([...document.images].filter(i => i.getAttribute('src') && i.offsetParent).map(i => i.decode().catch(() => {}))); }
+window.seek = seek; window.DURATION = END; window.READY = true;
+if (!location.search.includes('render')) {
+  const a = $('audio'); let t0 = performance.now();
+  document.body.addEventListener('click', () => { a.currentTime = 0; a.play(); t0 = performance.now(); });
+  (function loop() { seek(a.paused ? ((performance.now() - t0) / 1000) % END : a.currentTime); requestAnimationFrame(loop); })();
+} else { seek(Number(new URLSearchParams(location.search).get('t')) || 0); }
+</script>
+</body>
+</html>
