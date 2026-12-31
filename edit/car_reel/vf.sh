@@ -1,0 +1,5 @@
+TM="zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=tv,format=gbrp"
+LOOK="curves=all='0/0 0.25/0.23 0.5/0.5 0.75/0.765 1/0.985',colorbalance=bs=0.0:rh=0.012:gh=0.004,vibrance=intensity=0.08"
+SPK="crop=1680:1493:2160:0,colorbalance=rm=-0.05:bm=0.035:rh=-0.025:bh=0.012,huesaturation=saturation=-0.22:colors=r+y:strength=1,scale=1080:960:flags=lanczos"
+DRV="crop=1320:1173:1000:480,scale=1080:960:flags=lanczos"
+echo "$TM,$LOOK,split[t][b];[t]$SPK[top];[b]$DRV[bot];[top][bot]vstack"
