@@ -1,0 +1,173 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/fonts.css"><title>NestIQ — Ek line, do baar</title>
+<style>
+  :root { --ink: #16150f; --green: #10b981; --green2: #047857; --red: #ef4444; --amber: #f59e0b; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #15171b; font-family: 'Geist', sans-serif; }
+  canvas { position: absolute; left: 0; top: 0; }
+  .o { position: absolute; display: none; }
+  .tag { font-family: 'Geist Mono', monospace; font-weight: 700; letter-spacing: .02em; }
+  .chip { display: inline-block; background: #fff; color: var(--ink); font-weight: 900; border-radius: 22px; padding: 16px 30px; box-shadow: 0 24px 50px -20px rgba(0,0,0,.8); white-space: nowrap; }
+  .stroke { color: #fff; -webkit-text-stroke: 10px #000; paint-order: stroke fill; }
+  #cap { position: absolute; left: 40px; right: 40px; top: 1500px; text-align: center; font-size: 74px; font-weight: 900; color: #fff; line-height: 1.15; -webkit-text-stroke: 10px #000; paint-order: stroke fill; }
+  #cap span { display: inline-block; padding: 0 12px; margin: 0 2px; border-radius: 14px; }
+  #cap span.on { background: var(--green); -webkit-text-stroke: 0; }
+  #cap span.bad { background: var(--red); -webkit-text-stroke: 0; }
+  .bar { height: 86px; border-radius: 16px; display: flex; align-items: center; padding: 0 26px; font-size: 44px; font-weight: 900; color: #fff; box-sizing: border-box; white-space: nowrap; }
+</style></head><body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="o_title" class="o" style="left:0;right:0;top:150px;text-align:center"><div id="title" class="stroke" style="font-size:118px;font-weight:900;line-height:1.05"></div></div>
+<div id="o_cnt" class="o" style="right:90px;top:1170px"><div id="cnt" class="chip tag" style="font-size:96px;padding:12px 34px"></div></div>
+<div id="o_lbl" class="o"><div id="lbl" class="chip tag" style="font-size:36px"></div></div>
+<div id="o_dbl" class="o" style="left:0;right:0;top:1345px;display:flex;justify-content:center;gap:26px">
+  <div id="d0" class="chip" style="font-size:56px;background:var(--red);color:#fff">⏱ DOUBLE TIME</div>
+  <div id="d1" class="chip" style="font-size:56px;background:var(--red);color:#fff">🔥 DOUBLE GAS</div></div>
+<div id="o_logo" class="o" style="left:0;right:0;top:150px;text-align:center">
+  <div class="chip" style="display:inline-flex;align-items:center;gap:20px;padding:18px 34px;border-radius:24px">
+    <svg width="80" height="80" viewBox="0 0 64 64"><defs><clipPath id="lc"><rect x="4" y="4" width="56" height="56" rx="13"/></clipPath><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea573"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
+    <span style="font-size:80px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div>
+  <div id="o_clc" style="margin-top:24px"><span class="chip tag" style="font-size:42px;background:var(--green);color:#fff">COMMON LINE CUTTING</span></div></div>
+<div id="o_bars" class="o" style="left:90px;width:900px;top:110px">
+  <div class="tag" style="font-size:28px;color:#94a3b8;margin-bottom:14px">EXAMPLE · 6 PARTS · TOTAL CUT LENGTH</div>
+  <div id="b0" class="bar" style="background:var(--red);width:100%">Normal: 8.4 m</div>
+  <div style="height:18px"></div>
+  <div id="b1" class="bar" style="background:var(--green);width:100%"><span id="b1t">NestIQ: 8.4 m</span></div>
+  <div id="pct" class="chip" style="position:absolute;right:-10px;top:120px;font-size:58px;background:#fff;color:var(--green2)">−29%</div></div>
+<div id="o_free" class="o" style="left:0;right:0;top:1350px;text-align:center"><span class="chip" style="font-size:66px;background:var(--green);color:#fff">Machine jaldi free ✓</span></div>
+<div id="o_end" class="o" style="left:0;right:0;top:600px;text-align:center">
+  <div class="chip" style="display:inline-flex;align-items:center;gap:22px;padding:24px 40px;border-radius:26px">
+    <svg width="96" height="96" viewBox="0 0 64 64"><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
+    <span style="font-size:96px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div>
+  <div style="margin-top:40px"><span class="chip" style="font-size:54px;background:#34d399">PEHLA JOB FREE</span></div>
+  <div id="e2" style="margin:40px 100px 0;background:#000;color:#fff;border-radius:24px;padding:34px;font-size:84px;font-weight:800;white-space:nowrap">Comment <span style="color:#34d399">NEST</span> 👇</div>
+  <div class="tag" style="margin-top:36px;font-size:62px;color:#fff">nestiq.si</div></div>
+<div id="cap"></div>
+<audio id="audio" src="mix.wav"></audio>
+<script src="timeline.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const prog = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const easeOut = p => 1 - Math.pow(1 - p, 3), easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const spring = p => p <= 0 ? 0 : p >= 1 ? 1 : 1 - Math.exp(-6 * p) * Math.cos(9 * p);
+const norm = w => w.toLowerCase().replace(/[^a-z0-9]/g, '');
+const W = (l, pre, k = 0) => { const m = WORDS.filter(w => w.l === l && norm(w.w).startsWith(pre)); return (m[k] || m[0] || { s: LINES[l][0] }).s; };
+const LS = l => LINES[l][0], LE = l => LINES[l][1];
+const sp = (t, a, d = .4) => spring(prog(t, a, a + d));
+const show = (id, on, d = 'block') => $(id).style.display = on ? d : 'none';
+const cv = $('cv'), g = cv.getContext('2d');
+// ---- plate geometry ----
+const PX = 90, PY = 420, PW = 900, PH = 900;
+const A = [[540, 620], [210, 620], [210, 1120], [540, 1120], [540, 620]];
+const B = [[540, 620], [870, 620], [870, 1120], [540, 1120], [540, 620]];
+const SH = [[540, 620], [540, 1120]], SHU = [[540, 1120], [540, 620]];
+const OUT = [[540, 620], [870, 620], [870, 1120], [210, 1120], [210, 620], [540, 620]];
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function len(P) { let L = 0; for (let i = 1; i < P.length; i++) L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return L; }
+function cutPart(P, p) { // the part of polyline P that is cut at progress p (0..1), and the torch point
+  const L = len(P) * p, out = [P[0]]; let acc = 0;
+  for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (acc + d >= L) { const f = (L - acc) / d; const q = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; out.push(q); return [out, q]; }
+    out.push(b); acc += d; }
+  return [out, P[P.length - 1]];
+}
+function plate() {
+  g.fillStyle = '#15171b'; g.fillRect(0, 0, 1080, 1920);
+  const gr = g.createLinearGradient(PX, PY, PX + PW, PY + PH); gr.addColorStop(0, '#8c949e'); gr.addColorStop(.5, '#a7aeb7'); gr.addColorStop(1, '#7d858f');
+  g.fillStyle = gr; g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 50; g.shadowOffsetY = 20; g.fillRect(PX, PY, PW, PH); g.shadowColor = 'transparent';
+  g.globalAlpha = .07; for (let i = 0; i < 70; i++) { g.fillStyle = i % 2 ? '#fff' : '#000'; g.fillRect(PX, PY + rnd(i) * PH, PW, 1 + rnd(i + 9) * 3); } g.globalAlpha = 1;
+}
+function dashed(P, col = 'rgba(255,255,255,.55)') { g.save(); g.setLineDash([18, 14]); g.strokeStyle = col; g.lineWidth = 4; poly(P); g.restore(); }
+function poly(P) { g.beginPath(); g.moveTo(P[0][0], P[0][1]); for (const q of P.slice(1)) g.lineTo(q[0], q[1]); g.stroke(); }
+function kerf(P, col = '#1d1f23', w = 9) { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; poly(P); }
+function glow(P, col, w = 18, a = .9) { g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.shadowColor = col; g.shadowBlur = 30; g.lineCap = 'round'; g.lineJoin = 'round'; poly(P); g.restore(); }
+function torch(q, t, seed) {
+  if (!q) return;
+  const [x, y] = q;
+  for (let i = 0; i < 34; i++) { const k = seed * 100 + i + Math.floor(t * 30) * 7, a = rnd(k) * Math.PI * 2, r = 20 + rnd(k + 1) * 110;
+    g.strokeStyle = `rgba(255,${180 + rnd(k + 2) * 70 | 0},80,${.4 + rnd(k + 3) * .6})`; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r * .7 + r * .3); g.stroke(); }
+  const rg = g.createRadialGradient(x, y, 0, x, y, 70); rg.addColorStop(0, 'rgba(255,255,230,1)'); rg.addColorStop(.25, 'rgba(255,190,80,.8)'); rg.addColorStop(1, 'rgba(255,120,40,0)');
+  g.fillStyle = rg; g.beginPath(); g.arc(x, y, 70, 0, 7); g.fill();
+}
+function grid(colShared, t, pulse) { // 3 x 2 parts on the plate
+  const x0 = 190, y0 = 520, w = 233, h = 350;
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) kerf([[x0 + c * w, y0 + r * h], [x0 + c * w + w, y0 + r * h], [x0 + c * w + w, y0 + r * h + h], [x0 + c * w, y0 + r * h + h], [x0 + c * w, y0 + r * h]]);
+  const sh = [[[x0 + w, y0], [x0 + w, y0 + 2 * h]], [[x0 + 2 * w, y0], [x0 + 2 * w, y0 + 2 * h]], [[x0, y0 + h], [x0 + 3 * w, y0 + h]]];
+  sh.forEach(P => glow(P, colShared, 16, .6 + .4 * pulse));
+  return sh;
+}
+function seek(t) {
+  plate();
+  ['o_title', 'o_cnt', 'o_lbl', 'o_dbl', 'o_logo', 'o_bars', 'o_free', 'o_end'].forEach(id => show(id, false));
+  let tq = null;
+  // L0: one shared line, cut twice. Already moving at frame 0.
+  if (t < LS(1) - .2) {
+    dashed(A); dashed(B);
+    show('o_title', 1); $('title').innerHTML = 'Ek line.<br><span style="color:#ff6b5a">Do baar.</span>';
+    const p1 = prog(t, -.5, 1.4), p2 = prog(t, W(0, 'do'), W(0, 'kaat') + .3);
+    const [c1, q1] = cutPart(SH, p1); kerf(c1); glow(c1, '#ffb347', 14, .5);
+    if (p2 > 0) { const [c2, q2] = cutPart(SHU, p2); glow(c2, '#ef4444', 22, 1); tq = q2; } else if (p1 < 1) tq = q1;
+    show('o_cnt', 1); const two = p2 > 0; $('cnt').textContent = two ? '2×' : '1×'; $('cnt').style.background = two ? 'var(--red)' : '#fff'; $('cnt').style.color = two ? '#fff' : 'var(--ink)';
+    $('o_cnt').style.transform = `scale(${two ? .8 + .2 * sp(t, W(0, 'do')) : 1})`;
+  }
+  // L1: part A cut all round, then part B all round: the middle line again
+  else if (t < LS(2) - .2) {
+    dashed(A); dashed(B);
+    const bT = W(1, 'beech');
+    if (t < W(1, 'pehle')) { // the two parts pop in side by side, touching
+      [[A, W(1, 'do') - .1, '#f2906f'], [B, W(1, 'parts'), '#f6b08f']].forEach(([P, a, col]) => { const k = sp(t, a, .35); if (k <= 0) return;
+        g.save(); g.globalAlpha = .85 * Math.min(1, k); g.fillStyle = col; g.translate(540, 870); g.scale(.85 + .15 * k, .85 + .15 * k); g.translate(-540, -870);
+        g.beginPath(); g.moveTo(P[0][0], P[0][1]); for (const q of P.slice(1)) g.lineTo(q[0], q[1]); g.fill(); g.restore(); });
+      if (t >= W(1, 'saath') && t < bT) { show('o_lbl', 1); $('o_lbl').style.left = '380px'; $('o_lbl').style.top = '1150px'; $('lbl').textContent = 'SAATH MEIN ↔'; $('lbl').style.background = '#fff'; }
+    } if (t >= bT && t < W(1, 'pehle')) { glow(SH, '#facc15', 16, .5 + .5 * Math.abs(Math.sin((t - bT) * 6)));
+      show('o_lbl', 1); $('o_lbl').style.left = '560px'; $('o_lbl').style.top = '840px'; $('lbl').textContent = '← BEECH KI LINE'; $('lbl').style.background = '#facc15'; }
+    const pa = prog(t, W(1, 'pehle') - .1, W(1, 'phir') - .1), pb = prog(t, W(1, 'phir') - .05, LE(1) + .05);
+    if (pa > 0) { const [c, q] = cutPart(A, pa); kerf(c); glow(c, '#ffb347', 12, .35); if (pa < 1) tq = q;
+      show('o_lbl', 1); $('o_lbl').style.left = '220px'; $('o_lbl').style.top = '545px'; $('lbl').textContent = 'PART 1'; $('lbl').style.background = '#fff'; }
+    if (pb > 0) { const [c, q] = cutPart(B, pb); kerf(c); glow(c, '#ffb347', 12, .35); if (pb < 1) tq = q;
+      show('o_lbl', 1); $('o_lbl').style.left = '560px'; $('o_lbl').style.top = '545px'; $('lbl').textContent = 'PART 2';
+      if (pb > .7) { glow(SH, '#ef4444', 22, 1); $('lbl').textContent = 'PHIR SE ✗'; $('lbl').style.background = 'var(--red)'; $('lbl').style.color = '#fff'; } else $('lbl').style.color = 'var(--ink)'; }
+    else $('lbl').style.color = 'var(--ink)';
+    show('o_title', 1); $('title').innerHTML = pb > .7 ? '<span style="color:#ff6b5a">2× kati</span>' : pa > 0 ? 'Pehle part 1…' : 'Saanjhi line';
+  }
+  // L2: double time, double gas, and every plate
+  else if (t < LS(3) - .2) {
+    const hT = W(2, 'har');
+    if (t < hT - .1) { kerf(A); kerf(B); glow(SH, '#ef4444', 22, .7 + .3 * Math.sin(t * 8));
+      show('o_dbl', 1, 'flex'); [0, 1].forEach(i => { const a = W(2, 'double', i); $('d' + i).style.opacity = t >= a - .05 ? 1 : 0; $('d' + i).style.transform = `scale(${sp(t, a - .05)})`; }); }
+    else { const sh = grid('#ef4444', t, Math.abs(Math.sin((t - hT) * 5)));
+      show('o_title', 1); $('title').innerHTML = 'Har plate pe <span style="color:#ff6b5a">×2</span>'; }
+    if (t < hT - .1) { show('o_title', 1); $('title').innerHTML = '<span style="color:#ff6b5a">2× kati</span>'; }
+  }
+  // L3: NestIQ. Outline once, the shared line once.
+  else if (t < LS(4) - .2) {
+    show('o_logo', 1); $('o_logo').style.transform = `scale(${.6 + .4 * sp(t, LS(3) - .15)})`; $('o_clc').style.opacity = t >= W(3, 'common') ? 1 : 0;
+    dashed(A, 'rgba(255,255,255,.4)'); dashed(B, 'rgba(255,255,255,.4)');
+    const po = prog(t, W(3, 'common') - .1, W(3, 'saanjhi')), ps = prog(t, W(3, 'saanjhi'), W(3, 'baar') + .2);
+    if (po > 0) { const [c, q] = cutPart(OUT, po); kerf(c); glow(c, '#ffb347', 12, .35); if (po < 1) tq = q; }
+    if (ps > 0) { const [c, q] = cutPart(SH, ps); kerf(c); glow(c, '#10b981', 22, 1); if (ps < 1) tq = q; }
+    show('o_cnt', ps > 0); $('cnt').textContent = ps >= 1 ? '1× ✓' : '1×'; $('cnt').style.background = ps > 0 ? 'var(--green)' : '#fff'; $('cnt').style.color = ps > 0 ? '#fff' : 'var(--ink)';
+    $('o_cnt').style.transform = `scale(${ps >= 1 ? .85 + .15 * sp(t, W(3, 'baar') + .2) : 1})`;
+  }
+  // L4: same parts, less cutting
+  else if (t < LS(5) - .2) {
+    grid('#10b981', t, 1);
+    show('o_bars', 1); const k = easeInOut(prog(t, W(4, 'kam'), W(4, 'kam') + .8));
+    $('o_bars').style.transform = `translateY(${(1 - easeOut(prog(t, LS(4) - .2, LS(4) + .3))) * -500}px)`;
+    $('b1').style.width = (100 - 29 * k) + '%'; $('b1t').textContent = 'NestIQ: ' + (8.4 - 2.4 * k).toFixed(1) + ' m';
+    $('pct').style.opacity = k >= 1 ? 1 : 0; $('pct').style.transform = `scale(${sp(t, W(4, 'kam') + .8)})`;
+    if (t >= W(4, 'machine') - .1) { show('o_free', 1); $('o_free').style.transform = `scale(${sp(t, W(4, 'machine') - .1)})`; }
+  }
+  else { g.globalAlpha = .35; grid('#10b981', t, 1); g.globalAlpha = 1; g.fillStyle = 'rgba(15,17,20,.55)'; g.fillRect(0, 0, 1080, 1920);
+    show('o_end', 1); $('o_end').style.transform = `scale(${.85 + .15 * sp(t, LS(5) - .2, .5)})`;
+    $('e2').style.transform = `scale(${t >= W(5, 'comment') ? 1 + .08 * Math.sin(Math.PI * prog(t, W(5, 'comment'), W(5, 'comment') + .4)) : 1})`; }
+  torch(tq, t, 1);
+  // captions
+  const i = WORDS.findIndex((w, k) => t >= w.s && t < (WORDS[k + 1] || { s: 99 }).s); let html = '';
+  if (i >= 0 && t < WORDS[i].e + .6 && t < LS(5) - .2) { const cur = WORDS[i], line = WORDS.filter(w => w.l === cur.l), k = line.indexOf(cur), c0 = Math.floor(k / 3) * 3;
+    const bad = ['do', 'double', 'phir'];
+    html = line.slice(c0, c0 + 3).map(w => `<span class="${w === cur ? ((cur.l === 0 && norm(w.w) === 'do') || (cur.l === 1 && norm(w.w) === 'phir') || (cur.l === 2 && norm(w.w) === 'double') ? 'bad' : 'on') : ''}">${w.w.replace(/[.,]$/, '')}</span>`).join(' '); }
+  $('cap').innerHTML = html;
+  return document.fonts.ready;
+}
+window.seek = seek; window.DURATION = END; window.READY = true;
+if (!location.search.includes('render')) { const a = $('audio'); document.body.onclick = () => { a.currentTime = 0; a.play(); };
+  (function loop() { seek(a.currentTime); requestAnimationFrame(loop); })(); } else seek(0);
+</script></body></html>
