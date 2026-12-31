@@ -127,7 +127,23 @@ function seek(t) {
   $('bg').style.filter = hook ? 'none' : 'blur(16px) brightness(.55)';
   $('shade').style.background = hook ? 'linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.1) 40%,rgba(0,0,0,.5))' : 'rgba(0,0,0,.15)';
   ['o_hook', 'panel', 'num', 'o_logo', 'o_minis', 'o_rep', 'o_end'].forEach(id => show(id, false));
-  if (hook) { show('o_hook', 1); const n = Math.min(3, Math.floor(prog(t, W(0, 'plate'), LE(0)) * 3.99)); $('xs').textContent = '❌'.repeat(n); }
+  $('o_hook').style.transform = ''; $('panel').style.top = ''; $('num').style.top = '';
+  if (hook) {
+    // cold open: all three failures, one after another, from frame 0
+    show('o_hook', 1); $('o_hook').style.transformOrigin = '50% 0'; $('o_hook').style.transform = 'translateY(-150px) scale(.62)';
+    const H = LS(1) - .25, b1 = H * .31, b2 = H * .64, seg = t < b1 ? 0 : t < b2 ? 1 : 2, loc = t - [0, b1, b2][seg];
+    $('xs').textContent = '❌'.repeat(seg + (seg === 2 && loc > .6 ? 1 : 0));
+    show('panel', 1); show('num', 1); $('panel').style.top = '560px'; $('num').style.top = '440px';
+    $('num').textContent = seg + 1; $('num').style.transform = `scale(${sp(loc, 0, .3)})`;
+    $('panel').style.transform = `scale(${seg === 0 ? .9 + .1 * easeOut(prog(t, 0, .25)) : 1})`;
+    let tt, v;
+    if (seg === 0) { $('ptitle').innerHTML = 'Drawing: <span style="color:#dc2626">INCH</span>, bani: MM'; tt = W(1, 'pachchees') + .1 + loc * .8; v = drawInch(tt); }
+    else if (seg === 1) { $('ptitle').innerHTML = 'Bend line, <span style="color:#dc2626">kaat di</span>'; const cutA = W(2, 'kaat') - .2;
+      tt = loc < .45 ? cutA + loc * 1.6 : W(2, 'ek') - .1 + (loc - .45) * 1.1; v = drawBend(tt); }
+    else { $('ptitle').innerHTML = 'DXF mein <span style="color:#dc2626">khuli line</span>'; const gapT = W(3, 'khuli'), drop = W(3, 'part', 0) > gapT ? W(3, 'part', 0) : W(3, 'nikla') - .4;
+      tt = loc < .3 ? gapT - .1 + loc * 2 : drop + (loc - .3) * 1.1; v = drawGap(tt); }
+    $('verdict').style.display = v ? 'block' : 'none'; if (v) { $('verdict').textContent = v[0]; $('verdict').style.background = v[1]; $('verdict').style.transform = 'translateX(-50%)'; }
+  }
   // the three mistakes
   for (const [l, fn, title] of [[1, drawInch, 'Drawing: <span style="color:#dc2626">INCH</span>, bani: MM'], [2, drawBend, 'Bend line, <span style="color:#dc2626">kaat di</span>'], [3, drawGap, 'DXF mein <span style="color:#dc2626">khuli line</span>']]) {
     if (t >= LS(l) - .25 && t < LS(l + 1) - .25) {

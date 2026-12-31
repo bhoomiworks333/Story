@@ -36,6 +36,9 @@ for b in range(int(END / BEAT)):
     put(mus, t + BEAT / 2, hat(), .35); put(mus, t, bass(f * (.944 if bad else 1)), .5)
 for l in (1, 2, 3, 4, 6, 7): put(sfx, LINES[l][0] - .3, whoosh(.45), .5)
 for l in (1, 2, 3): put(sfx, LINES[l][0], pop(700 + 150 * l), .5)
+H = LINES[1][0] - .25
+for t in (.45, H * .31 + .55, H * .64 + .75): put(sfx, t, buzz(), .45)
+for t in (0, H * .31, H * .64): put(sfx, t, pop(900), .4)
 for t in (Wt(1, 'pachchees') + .6, Wt(2, 'ek') + .3, Wt(3, 'nikla') + .1): put(sfx, t, buzz(), .55)
 x = np.arange(int(.7 * SR)) / SR; put(sfx, Wt(2, 'kaat') - .2, hp(noise(.7), .2) * (.4 + .6 * np.sin(np.pi * x / .7)) * .5, .6)   # torch hiss along the bend line
 for i in range(3): put(sfx, Wt(4, 'pakad') + i * .18, tone(1500 + 200 * i, .1, .001, .04), .4)
