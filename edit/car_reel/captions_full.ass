@@ -1,0 +1,138 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter ExtraBold,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,8,4,5,60,60,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.22,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}The{\c&H00FFFFFF&} third thing\Nthat he mentioned
+Dialogue: 0,0:00:00.22,0:00:00.52,Cap,,0,0,0,,{\pos(540,1500)}The {\c&H004DD8FF&}third{\c&H00FFFFFF&} thing\Nthat he mentioned
+Dialogue: 0,0:00:00.52,0:00:00.80,Cap,,0,0,0,,{\pos(540,1500)}The third {\c&H004DD8FF&}thing{\c&H00FFFFFF&}\Nthat he mentioned
+Dialogue: 0,0:00:00.80,0:00:01.14,Cap,,0,0,0,,{\pos(540,1500)}The third thing\N{\c&H004DD8FF&}that{\c&H00FFFFFF&} he mentioned
+Dialogue: 0,0:00:01.14,0:00:01.24,Cap,,0,0,0,,{\pos(540,1500)}The third thing\Nthat {\c&H004DD8FF&}he{\c&H00FFFFFF&} mentioned
+Dialogue: 0,0:00:01.24,0:00:01.56,Cap,,0,0,0,,{\pos(540,1500)}The third thing\Nthat he {\c&H004DD8FF&}mentioned{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.56,0:00:01.86,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}was{\c&H00FFFFFF&} how to\Nregulate it.
+Dialogue: 0,0:00:01.86,0:00:02.58,Cap,,0,0,0,,{\pos(540,1500)}was {\c&H004DD8FF&}how{\c&H00FFFFFF&} to\Nregulate it.
+Dialogue: 0,0:00:02.58,0:00:03.18,Cap,,0,0,0,,{\pos(540,1500)}was how {\c&H004DD8FF&}to{\c&H00FFFFFF&}\Nregulate it.
+Dialogue: 0,0:00:03.18,0:00:03.60,Cap,,0,0,0,,{\pos(540,1500)}was how to\N{\c&H004DD8FF&}regulate{\c&H00FFFFFF&} it.
+Dialogue: 0,0:00:03.60,0:00:03.94,Cap,,0,0,0,,{\pos(540,1500)}was how to\Nregulate {\c&H004DD8FF&}it.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.94,0:00:04.36,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}Agar{\c&H00FFFFFF&} aap regulate\Nnahi karenge
+Dialogue: 0,0:00:04.36,0:00:04.90,Cap,,0,0,0,,{\pos(540,1500)}Agar {\c&H004DD8FF&}aap{\c&H00FFFFFF&} regulate\Nnahi karenge
+Dialogue: 0,0:00:04.90,0:00:05.28,Cap,,0,0,0,,{\pos(540,1500)}Agar aap {\c&H004DD8FF&}regulate{\c&H00FFFFFF&}\Nnahi karenge
+Dialogue: 0,0:00:05.28,0:00:05.46,Cap,,0,0,0,,{\pos(540,1500)}Agar aap regulate\N{\c&H004DD8FF&}nahi{\c&H00FFFFFF&} karenge
+Dialogue: 0,0:00:05.46,0:00:05.82,Cap,,0,0,0,,{\pos(540,1500)}Agar aap regulate\Nnahi {\c&H004DD8FF&}karenge{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.82,0:00:05.94,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}us{\c&H00FFFFFF&} innovation\Nko, AI ko,
+Dialogue: 0,0:00:05.94,0:00:06.14,Cap,,0,0,0,,{\pos(540,1500)}us {\c&H004DD8FF&}innovation{\c&H00FFFFFF&}\Nko, AI ko,
+Dialogue: 0,0:00:06.14,0:00:06.62,Cap,,0,0,0,,{\pos(540,1500)}us innovation\N{\c&H004DD8FF&}ko,{\c&H00FFFFFF&} AI ko,
+Dialogue: 0,0:00:06.62,0:00:06.84,Cap,,0,0,0,,{\pos(540,1500)}us innovation\Nko, {\c&H004DD8FF&}AI{\c&H00FFFFFF&} ko,
+Dialogue: 0,0:00:06.84,0:00:07.22,Cap,,0,0,0,,{\pos(540,1500)}us innovation\Nko, AI {\c&H004DD8FF&}ko,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.22,0:00:07.76,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}then{\c&H00FFFFFF&} it may impact
+Dialogue: 0,0:00:07.76,0:00:07.94,Cap,,0,0,0,,{\pos(540,1500)}then {\c&H004DD8FF&}it{\c&H00FFFFFF&} may impact
+Dialogue: 0,0:00:07.94,0:00:08.28,Cap,,0,0,0,,{\pos(540,1500)}then it {\c&H004DD8FF&}may{\c&H00FFFFFF&} impact
+Dialogue: 0,0:00:08.28,0:00:10.64,Cap,,0,0,0,,{\pos(540,1500)}then it may {\c&H004DD8FF&}impact{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.64,0:00:10.92,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}or{\c&H00FFFFFF&} get into\Nwrong hands,
+Dialogue: 0,0:00:10.92,0:00:11.46,Cap,,0,0,0,,{\pos(540,1500)}or {\c&H004DD8FF&}get{\c&H00FFFFFF&} into\Nwrong hands,
+Dialogue: 0,0:00:11.46,0:00:11.70,Cap,,0,0,0,,{\pos(540,1500)}or get {\c&H004DD8FF&}into{\c&H00FFFFFF&}\Nwrong hands,
+Dialogue: 0,0:00:11.70,0:00:11.90,Cap,,0,0,0,,{\pos(540,1500)}or get into\N{\c&H004DD8FF&}wrong{\c&H00FFFFFF&} hands,
+Dialogue: 0,0:00:11.90,0:00:12.32,Cap,,0,0,0,,{\pos(540,1500)}or get into\Nwrong {\c&H004DD8FF&}hands,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.32,0:00:12.76,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}jahan{\c&H00FFFFFF&} pe uska bad\Nusage ho sakta hai.
+Dialogue: 0,0:00:12.76,0:00:12.90,Cap,,0,0,0,,{\pos(540,1500)}jahan {\c&H004DD8FF&}pe{\c&H00FFFFFF&} uska bad\Nusage ho sakta hai.
+Dialogue: 0,0:00:12.90,0:00:13.14,Cap,,0,0,0,,{\pos(540,1500)}jahan pe {\c&H004DD8FF&}uska{\c&H00FFFFFF&} bad\Nusage ho sakta hai.
+Dialogue: 0,0:00:13.14,0:00:13.36,Cap,,0,0,0,,{\pos(540,1500)}jahan pe uska {\c&H004DD8FF&}bad{\c&H00FFFFFF&}\Nusage ho sakta hai.
+Dialogue: 0,0:00:13.36,0:00:13.62,Cap,,0,0,0,,{\pos(540,1500)}jahan pe uska bad\N{\c&H004DD8FF&}usage{\c&H00FFFFFF&} ho sakta hai.
+Dialogue: 0,0:00:13.62,0:00:13.94,Cap,,0,0,0,,{\pos(540,1500)}jahan pe uska bad\Nusage {\c&H004DD8FF&}ho{\c&H00FFFFFF&} sakta hai.
+Dialogue: 0,0:00:13.94,0:00:14.24,Cap,,0,0,0,,{\pos(540,1500)}jahan pe uska bad\Nusage ho {\c&H004DD8FF&}sakta{\c&H00FFFFFF&} hai.
+Dialogue: 0,0:00:14.24,0:00:14.44,Cap,,0,0,0,,{\pos(540,1500)}jahan pe uska bad\Nusage ho sakta {\c&H004DD8FF&}hai.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.44,0:00:14.56,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}And{\c&H00FFFFFF&} it will\Nobviously,
+Dialogue: 0,0:00:14.56,0:00:14.70,Cap,,0,0,0,,{\pos(540,1500)}And {\c&H004DD8FF&}it{\c&H00FFFFFF&} will\Nobviously,
+Dialogue: 0,0:00:14.70,0:00:14.84,Cap,,0,0,0,,{\pos(540,1500)}And it {\c&H004DD8FF&}will{\c&H00FFFFFF&}\Nobviously,
+Dialogue: 0,0:00:14.84,0:00:15.36,Cap,,0,0,0,,{\pos(540,1500)}And it will\N{\c&H004DD8FF&}obviously,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.36,0:00:15.92,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}again{\c&H00FFFFFF&} we will get\Ninto that thing
+Dialogue: 0,0:00:15.92,0:00:16.14,Cap,,0,0,0,,{\pos(540,1500)}again {\c&H004DD8FF&}we{\c&H00FFFFFF&} will get\Ninto that thing
+Dialogue: 0,0:00:16.14,0:00:16.30,Cap,,0,0,0,,{\pos(540,1500)}again we {\c&H004DD8FF&}will{\c&H00FFFFFF&} get\Ninto that thing
+Dialogue: 0,0:00:16.30,0:00:16.48,Cap,,0,0,0,,{\pos(540,1500)}again we will {\c&H004DD8FF&}get{\c&H00FFFFFF&}\Ninto that thing
+Dialogue: 0,0:00:16.48,0:00:16.72,Cap,,0,0,0,,{\pos(540,1500)}again we will get\N{\c&H004DD8FF&}into{\c&H00FFFFFF&} that thing
+Dialogue: 0,0:00:16.72,0:00:16.94,Cap,,0,0,0,,{\pos(540,1500)}again we will get\Ninto {\c&H004DD8FF&}that{\c&H00FFFFFF&} thing
+Dialogue: 0,0:00:16.94,0:00:17.24,Cap,,0,0,0,,{\pos(540,1500)}again we will get\Ninto that {\c&H004DD8FF&}thing{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.24,0:00:17.44,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}ki{\c&H00FFFFFF&} bhai, uska\Ngalat use hoke
+Dialogue: 0,0:00:17.44,0:00:17.56,Cap,,0,0,0,,{\pos(540,1500)}ki {\c&H004DD8FF&}bhai,{\c&H00FFFFFF&} uska\Ngalat use hoke
+Dialogue: 0,0:00:17.56,0:00:17.86,Cap,,0,0,0,,{\pos(540,1500)}ki bhai, {\c&H004DD8FF&}uska{\c&H00FFFFFF&}\Ngalat use hoke
+Dialogue: 0,0:00:17.86,0:00:18.12,Cap,,0,0,0,,{\pos(540,1500)}ki bhai, uska\N{\c&H004DD8FF&}galat{\c&H00FFFFFF&} use hoke
+Dialogue: 0,0:00:18.12,0:00:18.40,Cap,,0,0,0,,{\pos(540,1500)}ki bhai, uska\Ngalat {\c&H004DD8FF&}use{\c&H00FFFFFF&} hoke
+Dialogue: 0,0:00:18.40,0:00:18.68,Cap,,0,0,0,,{\pos(540,1500)}ki bhai, uska\Ngalat use {\c&H004DD8FF&}hoke{\c&H00FFFFFF&}
+Dialogue: 0,0:00:18.68,0:00:19.48,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}it{\c&H00FFFFFF&} is causing wars,\Nya global tension,
+Dialogue: 0,0:00:19.48,0:00:19.70,Cap,,0,0,0,,{\pos(540,1500)}it {\c&H004DD8FF&}is{\c&H00FFFFFF&} causing wars,\Nya global tension,
+Dialogue: 0,0:00:19.70,0:00:19.98,Cap,,0,0,0,,{\pos(540,1500)}it is {\c&H004DD8FF&}causing{\c&H00FFFFFF&} wars,\Nya global tension,
+Dialogue: 0,0:00:19.98,0:00:20.38,Cap,,0,0,0,,{\pos(540,1500)}it is causing {\c&H004DD8FF&}wars,{\c&H00FFFFFF&}\Nya global tension,
+Dialogue: 0,0:00:20.38,0:00:20.80,Cap,,0,0,0,,{\pos(540,1500)}it is causing wars,\N{\c&H004DD8FF&}ya{\c&H00FFFFFF&} global tension,
+Dialogue: 0,0:00:20.80,0:00:21.04,Cap,,0,0,0,,{\pos(540,1500)}it is causing wars,\Nya {\c&H004DD8FF&}global{\c&H00FFFFFF&} tension,
+Dialogue: 0,0:00:21.04,0:00:21.34,Cap,,0,0,0,,{\pos(540,1500)}it is causing wars,\Nya global {\c&H004DD8FF&}tension,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.34,0:00:21.88,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}ya{\c&H00FFFFFF&} you know, global\Npolitics mein
+Dialogue: 0,0:00:21.88,0:00:22.10,Cap,,0,0,0,,{\pos(540,1500)}ya {\c&H004DD8FF&}you{\c&H00FFFFFF&} know, global\Npolitics mein
+Dialogue: 0,0:00:22.10,0:00:22.18,Cap,,0,0,0,,{\pos(540,1500)}ya you {\c&H004DD8FF&}know,{\c&H00FFFFFF&} global\Npolitics mein
+Dialogue: 0,0:00:22.18,0:00:22.52,Cap,,0,0,0,,{\pos(540,1500)}ya you know, {\c&H004DD8FF&}global{\c&H00FFFFFF&}\Npolitics mein
+Dialogue: 0,0:00:22.52,0:00:23.04,Cap,,0,0,0,,{\pos(540,1500)}ya you know, global\N{\c&H004DD8FF&}politics{\c&H00FFFFFF&} mein
+Dialogue: 0,0:00:23.04,0:00:23.28,Cap,,0,0,0,,{\pos(540,1500)}ya you know, global\Npolitics {\c&H004DD8FF&}mein{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.28,0:00:23.40,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}it{\c&H00FFFFFF&} is causing\Nthings,
+Dialogue: 0,0:00:23.40,0:00:23.58,Cap,,0,0,0,,{\pos(540,1500)}it {\c&H004DD8FF&}is{\c&H00FFFFFF&} causing\Nthings,
+Dialogue: 0,0:00:23.58,0:00:24.14,Cap,,0,0,0,,{\pos(540,1500)}it is {\c&H004DD8FF&}causing{\c&H00FFFFFF&}\Nthings,
+Dialogue: 0,0:00:24.14,0:00:24.64,Cap,,0,0,0,,{\pos(540,1500)}it is causing\N{\c&H004DD8FF&}things,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.64,0:00:24.96,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}cyber{\c&H00FFFFFF&} attacks.
+Dialogue: 0,0:00:24.96,0:00:25.36,Cap,,0,0,0,,{\pos(540,1500)}cyber {\c&H004DD8FF&}attacks.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.36,0:00:25.62,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}You{\c&H00FFFFFF&} know, whatever\Nscene we are literally
+Dialogue: 0,0:00:25.62,0:00:25.70,Cap,,0,0,0,,{\pos(540,1500)}You {\c&H004DD8FF&}know,{\c&H00FFFFFF&} whatever\Nscene we are literally
+Dialogue: 0,0:00:25.70,0:00:25.96,Cap,,0,0,0,,{\pos(540,1500)}You know, {\c&H004DD8FF&}whatever{\c&H00FFFFFF&}\Nscene we are literally
+Dialogue: 0,0:00:25.96,0:00:26.26,Cap,,0,0,0,,{\pos(540,1500)}You know, whatever\N{\c&H004DD8FF&}scene{\c&H00FFFFFF&} we are literally
+Dialogue: 0,0:00:26.26,0:00:26.86,Cap,,0,0,0,,{\pos(540,1500)}You know, whatever\Nscene {\c&H004DD8FF&}we{\c&H00FFFFFF&} are literally
+Dialogue: 0,0:00:26.86,0:00:26.98,Cap,,0,0,0,,{\pos(540,1500)}You know, whatever\Nscene we {\c&H004DD8FF&}are{\c&H00FFFFFF&} literally
+Dialogue: 0,0:00:26.98,0:00:27.32,Cap,,0,0,0,,{\pos(540,1500)}You know, whatever\Nscene we are {\c&H004DD8FF&}literally{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.32,0:00:27.60,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}hum{\c&H00FFFFFF&} khud dekh\Nrahe hain ki
+Dialogue: 0,0:00:27.60,0:00:27.98,Cap,,0,0,0,,{\pos(540,1500)}hum {\c&H004DD8FF&}khud{\c&H00FFFFFF&} dekh\Nrahe hain ki
+Dialogue: 0,0:00:27.98,0:00:28.20,Cap,,0,0,0,,{\pos(540,1500)}hum khud {\c&H004DD8FF&}dekh{\c&H00FFFFFF&}\Nrahe hain ki
+Dialogue: 0,0:00:28.20,0:00:28.36,Cap,,0,0,0,,{\pos(540,1500)}hum khud dekh\N{\c&H004DD8FF&}rahe{\c&H00FFFFFF&} hain ki
+Dialogue: 0,0:00:28.36,0:00:28.46,Cap,,0,0,0,,{\pos(540,1500)}hum khud dekh\Nrahe {\c&H004DD8FF&}hain{\c&H00FFFFFF&} ki
+Dialogue: 0,0:00:28.46,0:00:28.66,Cap,,0,0,0,,{\pos(540,1500)}hum khud dekh\Nrahe hain {\c&H004DD8FF&}ki{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.66,0:00:29.54,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}thode{\c&H00FFFFFF&} dino\Npehle, like
+Dialogue: 0,0:00:29.54,0:00:29.68,Cap,,0,0,0,,{\pos(540,1500)}thode {\c&H004DD8FF&}dino{\c&H00FFFFFF&}\Npehle, like
+Dialogue: 0,0:00:29.68,0:00:30.12,Cap,,0,0,0,,{\pos(540,1500)}thode dino\N{\c&H004DD8FF&}pehle,{\c&H00FFFFFF&} like
+Dialogue: 0,0:00:30.12,0:00:30.48,Cap,,0,0,0,,{\pos(540,1500)}thode dino\Npehle, {\c&H004DD8FF&}like{\c&H00FFFFFF&}
+Dialogue: 0,0:00:30.48,0:00:30.90,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}hamari{\c&H00FFFFFF&} ERP server,
+Dialogue: 0,0:00:30.90,0:00:31.18,Cap,,0,0,0,,{\pos(540,1500)}hamari {\c&H004DD8FF&}ERP{\c&H00FFFFFF&} server,
+Dialogue: 0,0:00:31.18,0:00:31.46,Cap,,0,0,0,,{\pos(540,1500)}hamari ERP {\c&H004DD8FF&}server,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:31.46,0:00:32.02,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}Frappe{\c&H00FFFFFF&} ke\Nserver pe bhi
+Dialogue: 0,0:00:32.02,0:00:32.20,Cap,,0,0,0,,{\pos(540,1500)}Frappe {\c&H004DD8FF&}ke{\c&H00FFFFFF&}\Nserver pe bhi
+Dialogue: 0,0:00:32.20,0:00:32.44,Cap,,0,0,0,,{\pos(540,1500)}Frappe ke\N{\c&H004DD8FF&}server{\c&H00FFFFFF&} pe bhi
+Dialogue: 0,0:00:32.44,0:00:32.64,Cap,,0,0,0,,{\pos(540,1500)}Frappe ke\Nserver {\c&H004DD8FF&}pe{\c&H00FFFFFF&} bhi
+Dialogue: 0,0:00:32.64,0:00:32.86,Cap,,0,0,0,,{\pos(540,1500)}Frappe ke\Nserver pe {\c&H004DD8FF&}bhi{\c&H00FFFFFF&}
+Dialogue: 0,0:00:32.86,0:00:33.14,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}cyber{\c&H00FFFFFF&} attack\Nhua tha.
+Dialogue: 0,0:00:33.14,0:00:33.34,Cap,,0,0,0,,{\pos(540,1500)}cyber {\c&H004DD8FF&}attack{\c&H00FFFFFF&}\Nhua tha.
+Dialogue: 0,0:00:33.34,0:00:33.56,Cap,,0,0,0,,{\pos(540,1500)}cyber attack\N{\c&H004DD8FF&}hua{\c&H00FFFFFF&} tha.
+Dialogue: 0,0:00:33.56,0:00:33.78,Cap,,0,0,0,,{\pos(540,1500)}cyber attack\Nhua {\c&H004DD8FF&}tha.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.78,0:00:34.28,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}So{\c&H00FFFFFF&} this will,
+Dialogue: 0,0:00:34.28,0:00:34.68,Cap,,0,0,0,,{\pos(540,1500)}So {\c&H004DD8FF&}this{\c&H00FFFFFF&} will,
+Dialogue: 0,0:00:34.68,0:00:34.98,Cap,,0,0,0,,{\pos(540,1500)}So this {\c&H004DD8FF&}will,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:34.98,0:00:35.26,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}if{\c&H00FFFFFF&} not regulated\Nproperly,
+Dialogue: 0,0:00:35.26,0:00:35.82,Cap,,0,0,0,,{\pos(540,1500)}if {\c&H004DD8FF&}not{\c&H00FFFFFF&} regulated\Nproperly,
+Dialogue: 0,0:00:35.82,0:00:36.32,Cap,,0,0,0,,{\pos(540,1500)}if not {\c&H004DD8FF&}regulated{\c&H00FFFFFF&}\Nproperly,
+Dialogue: 0,0:00:36.32,0:00:36.86,Cap,,0,0,0,,{\pos(540,1500)}if not regulated\N{\c&H004DD8FF&}properly,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:36.86,0:00:37.64,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}theek{\c&H00FFFFFF&} hai,
+Dialogue: 0,0:00:37.64,0:00:37.76,Cap,,0,0,0,,{\pos(540,1500)}theek {\c&H004DD8FF&}hai,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:37.76,0:00:38.34,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}toh{\c&H00FFFFFF&} cheezein\Nnahi implement
+Dialogue: 0,0:00:38.34,0:00:38.68,Cap,,0,0,0,,{\pos(540,1500)}toh {\c&H004DD8FF&}cheezein{\c&H00FFFFFF&}\Nnahi implement
+Dialogue: 0,0:00:38.68,0:00:39.30,Cap,,0,0,0,,{\pos(540,1500)}toh cheezein\N{\c&H004DD8FF&}nahi{\c&H00FFFFFF&} implement
+Dialogue: 0,0:00:39.30,0:00:39.70,Cap,,0,0,0,,{\pos(540,1500)}toh cheezein\Nnahi {\c&H004DD8FF&}implement{\c&H00FFFFFF&}
+Dialogue: 0,0:00:39.70,0:00:40.52,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}sahi{\c&H00FFFFFF&} se ho payegi,
+Dialogue: 0,0:00:40.52,0:00:40.62,Cap,,0,0,0,,{\pos(540,1500)}sahi {\c&H004DD8FF&}se{\c&H00FFFFFF&} ho payegi,
+Dialogue: 0,0:00:40.62,0:00:40.70,Cap,,0,0,0,,{\pos(540,1500)}sahi se {\c&H004DD8FF&}ho{\c&H00FFFFFF&} payegi,
+Dialogue: 0,0:00:40.70,0:00:40.94,Cap,,0,0,0,,{\pos(540,1500)}sahi se ho {\c&H004DD8FF&}payegi,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:40.94,0:00:41.02,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}and{\c&H00FFFFFF&} it will\Ncause suffering
+Dialogue: 0,0:00:41.02,0:00:41.14,Cap,,0,0,0,,{\pos(540,1500)}and {\c&H004DD8FF&}it{\c&H00FFFFFF&} will\Ncause suffering
+Dialogue: 0,0:00:41.14,0:00:41.22,Cap,,0,0,0,,{\pos(540,1500)}and it {\c&H004DD8FF&}will{\c&H00FFFFFF&}\Ncause suffering
+Dialogue: 0,0:00:41.22,0:00:41.46,Cap,,0,0,0,,{\pos(540,1500)}and it will\N{\c&H004DD8FF&}cause{\c&H00FFFFFF&} suffering
+Dialogue: 0,0:00:41.46,0:00:41.82,Cap,,0,0,0,,{\pos(540,1500)}and it will\Ncause {\c&H004DD8FF&}suffering{\c&H00FFFFFF&}
+Dialogue: 0,0:00:41.82,0:00:42.02,Cap,,0,0,0,,{\pos(540,1500)}{\c&H004DD8FF&}to{\c&H00FFFFFF&} the people.
+Dialogue: 0,0:00:42.02,0:00:42.12,Cap,,0,0,0,,{\pos(540,1500)}to {\c&H004DD8FF&}the{\c&H00FFFFFF&} people.
+Dialogue: 0,0:00:42.12,0:00:42.40,Cap,,0,0,0,,{\pos(540,1500)}to the {\c&H004DD8FF&}people.{\c&H00FFFFFF&}
