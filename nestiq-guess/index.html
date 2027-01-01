@@ -7,25 +7,25 @@
   .tag { font-family: 'Geist Mono', monospace; font-weight: 700; letter-spacing: .02em; }
   .chip { display: inline-block; background: #fff; color: var(--ink); font-weight: 900; border-radius: 22px; padding: 16px 30px; box-shadow: 0 24px 50px -20px rgba(0,0,0,.8); white-space: nowrap; }
   .stroke { color: #fff; -webkit-text-stroke: 10px #000; paint-order: stroke fill; }
-  #cap { position: absolute; left: 40px; right: 40px; top: 1545px; text-align: center; font-size: 74px; font-weight: 900; color: #fff; line-height: 1.15; -webkit-text-stroke: 10px #000; paint-order: stroke fill; }
+  #cap { position: absolute; left: 40px; right: 40px; top: 1595px; text-align: center; font-size: 74px; font-weight: 900; color: #fff; line-height: 1.15; -webkit-text-stroke: 10px #000; paint-order: stroke fill; }
   #cap span { display: inline-block; padding: 0 12px; margin: 0 2px; border-radius: 14px; }
   #cap span.on { background: var(--green); -webkit-text-stroke: 0; }
   #cap span.bad { background: var(--red); -webkit-text-stroke: 0; }
 </style></head><body>
 <canvas id="cv" width="1080" height="1920"></canvas>
-<div id="o_q" class="o" style="left:0;right:0;top:130px;text-align:center">
+<div id="o_q" class="o" style="left:0;right:0;top:80px;text-align:center">
   <div class="stroke" style="font-size:76px;font-weight:900;line-height:1.1">Yeh saare parts,<br>is <u>ek</u> sheet mein?</div>
   <div style="margin-top:26px;display:flex;justify-content:center;gap:26px"><span id="qh" class="chip" style="font-size:70px;background:var(--green);color:#fff">HAAN</span><span class="stroke" style="font-size:60px;font-weight:900;line-height:100px">ya</span><span id="qn" class="chip" style="font-size:70px;background:var(--red);color:#fff">NA?</span></div></div>
-<div id="o_cd" class="o" style="left:0;right:0;top:620px;text-align:center"><div id="cd" class="stroke" style="font-size:420px;font-weight:900;line-height:1"></div></div>
-<div id="o_mode" class="o" style="left:0;right:0;top:200px;text-align:center"><span id="mode" class="chip tag" style="font-size:52px"></span></div>
-<div id="o_logo" class="o" style="left:0;right:0;top:170px;text-align:center">
+<div id="o_cd" class="o" style="left:0;right:0;top:485px;text-align:center"><div id="cd" class="stroke" style="font-size:420px;font-weight:900;line-height:1"></div></div>
+<div id="o_mode" class="o" style="left:0;right:0;top:250px;text-align:center"><span id="mode" class="chip tag" style="font-size:52px"></span></div>
+<div id="o_logo" class="o" style="left:0;right:0;top:150px;text-align:center">
   <div class="chip" style="display:inline-flex;align-items:center;gap:20px;padding:18px 34px;border-radius:24px">
     <svg width="80" height="80" viewBox="0 0 64 64"><defs><clipPath id="lc"><rect x="4" y="4" width="56" height="56" rx="13"/></clipPath><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea573"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
     <span style="font-size:80px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div>
   <div style="margin-top:22px"><span class="chip tag" style="font-size:38px;background:var(--green);color:#fff">TRUE SHAPE · HOLES KE ANDAR</span></div></div>
-<div id="o_out" class="o" style="left:0;right:0;top:1425px;text-align:center"><span class="chip" style="font-size:58px;background:var(--red);color:#fff">4 PARTS BAHAR ❌</span></div>
-<div id="o_stamp" class="o" style="left:0;right:0;top:760px;text-align:center"><span class="chip" style="font-size:96px;background:var(--green);color:#fff;border:8px solid #fff;transform:rotate(-6deg)">HAAN ✓ · 1 SHEET</span></div>
-<div id="o_demo" class="o tag" style="left:150px;top:1175px;font-size:26px;color:#94a3b8">DEMO JOB · 14 PARTS</div>
+<div id="o_out" class="o" style="left:0;right:0;top:1478px;text-align:center"><span class="chip" style="font-size:58px;background:var(--red);color:#fff">4 PARTS BAHAR ❌</span></div>
+<div id="o_stamp" class="o" style="left:0;right:0;top:645px;text-align:center"><span class="chip" style="font-size:96px;background:var(--green);color:#fff;border:8px solid #fff;transform:rotate(-6deg)">HAAN ✓ · 1 SHEET</span></div>
+<div id="o_demo" class="o"></div>
 <div id="o_ans" class="o" style="left:0;right:0;top:700px;text-align:center"><div class="chip" style="font-size:110px;padding:30px 50px">Aapka jawab? 👇</div></div>
 <div id="o_end" class="o" style="left:0;right:0;top:600px;text-align:center">
   <div class="chip" style="display:inline-flex;align-items:center;gap:22px;padding:24px 40px;border-radius:26px">
@@ -49,25 +49,26 @@ const sp = (t, a, d = .4) => spring(prog(t, a, a + d));
 const show = (id, on, d = 'block') => $(id).style.display = on ? d : 'none';
 const lerp = (a, b, p) => a + (b - a) * p;
 const cv = $('cv'), g = cv.getContext('2d');
-const SX = 140, SY = 560, SW = 800, SH = 600;
+const S = .75, SX = 240, SY = 475, SW = 800 * S, SH = 600 * S;
 function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 // ---- parts: kind, pile spot (screen), manual spot (sheet), nest spot (sheet, rotation) ----
 const P = [];
 const add = (k, pile, man, nest) => P.push({ k, pile, man, nest });
-add('ring', [205, 1320], [140, 140, 0], [140, 140, 0]);
-add('ring', [330, 1320], [420, 140, 0], [420, 140, 0]);
-add('tri', [690, 1285], [680, 80, 0], [680, 80, 0]);
-add('tri', [790, 1285], [120, 360, 0], [680, 80, Math.PI]);
-add('tri', [690, 1370], [360, 360, 0], [680, 240, 0]);
-add('tri', [790, 1370], [600, 360, 0], [680, 240, Math.PI]);
-add('wash', [880, 1285], [760, 320, 0], [98, 140, 0]);
-add('wash', [945, 1285], [40, 480, 0], [182, 140, 0]);
-add('wash', [880, 1370], [120, 480, 0], [378, 140, 0]);
-add('wash', [945, 1370], [200, 480, 0], [462, 140, 0]);
-add('L', [460, 1285], null, [130, 500, 0]);
-add('L', [575, 1285], null, [130, 420, Math.PI]);
-add('L', [460, 1375], null, [390, 500, 0]);
-add('L', [575, 1375], null, [390, 420, Math.PI]);
+add('ring', [170, 1055], [140, 140, 0], [140, 140, 0]);
+add('ring', [395, 1055], [420, 140, 0], [420, 140, 0]);
+add('tri', [580, 1250], [680, 80, 0], [680, 80, 0]);
+add('tri', [790, 1250], [120, 360, 0], [680, 80, Math.PI]);
+add('tri', [145, 1410], [360, 360, 0], [680, 240, 0]);
+add('tri', [360, 1410], [600, 360, 0], [680, 240, Math.PI]);
+add('wash', [520, 1410], [760, 320, 0], [98, 140, 0]);
+add('wash', [595, 1410], [40, 480, 0], [182, 140, 0]);
+add('wash', [670, 1410], [120, 480, 0], [378, 140, 0]);
+add('wash', [745, 1410], [200, 480, 0], [462, 140, 0]);
+add('L', [622, 1055], null, [130, 500, 0]);
+add('L', [145, 1250], null, [130, 420, Math.PI]);
+add('L', [835, 1055], null, [390, 500, 0]);
+add('L', [360, 1250], null, [390, 420, Math.PI]);
+const DIM = { ring: 'Ø700', tri: '600×400', L: '650×500', wash: 'Ø190' };
 const MAN = P.filter(p => p.man), LS_ = P.filter(p => p.k === 'L');
 function shape(k) {
   g.beginPath();
@@ -108,24 +109,35 @@ function seek(t) {
   const fade = t >= endA ? .25 : 1;
   g.globalAlpha = fade;
   P.forEach((p, i) => {
-    let x = p.pile[0], y = p.pile[1] + pileJig(p, i), r = 0, s = .38, fill = CORAL, st = CORAL_S;
+    let x = p.pile[0], y = p.pile[1] + pileJig(p, i), r = 0, s = S, fill = CORAL, st = CORAL_S;
     const mi = MAN.indexOf(p);
     if (mi >= 0) { const a = manA + mi * (manB - manA) / MAN.length, k = easeInOut(prog(t, a, a + .35));
-      x = lerp(x, SX + p.man[0], k); y = lerp(y, SY + p.man[1], k) - Math.sin(Math.PI * k) * 80; s = lerp(.38, 1, k); }
+      x = lerp(x, SX + p.man[0] * S, k); y = lerp(y, SY + p.man[1] * S, k) - Math.sin(Math.PI * k) * 60; }
     if (p.k === 'L' && allOut) { fill = RED; st = RED_S; x += Math.sin(t * 40) * 4 * (1 - prog(t, W(3, 'chaar'), W(3, 'chaar') + .8)); }
     if (nested) { let a, d = .5;
       if (p.k === 'tri') a = nqA + .9 + P.filter(q => q.k === 'tri').indexOf(p) * .15;
       else if (p.k === 'L') a = lA - .1 + LS_.indexOf(p) * .2;
       else if (p.k === 'wash') a = hA - .1 + P.filter(q => q.k === 'wash').indexOf(p) * .15;
       else a = nqA;
-      const k = easeInOut(prog(t, a, a + d)), x0 = mi >= 0 ? SX + p.man[0] : p.pile[0], y0 = mi >= 0 ? SY + p.man[1] : p.pile[1], s0 = mi >= 0 ? 1 : .38;
-      x = lerp(x0, SX + p.nest[0], k); y = lerp(y0, SY + p.nest[1], k) - Math.sin(Math.PI * k) * 60; r = lerp(0, p.nest[2], k); s = lerp(s0, 1, k);
+      const k = easeInOut(prog(t, a, a + d)), x0 = mi >= 0 ? SX + p.man[0] * S : p.pile[0], y0 = mi >= 0 ? SY + p.man[1] * S : p.pile[1];
+      x = lerp(x0, SX + p.nest[0] * S, k); y = lerp(y0, SY + p.nest[1] * S, k) - Math.sin(Math.PI * k) * 50; r = lerp(0, p.nest[2], k);
       if (p.k === 'wash' && k >= 1) { fill = GREEN; st = GREEN_S; } }
     drawPart(p.k, x, y, r, s, fill, st);
+    // real size on each part while it waits in the pile
+    const inPile = Math.hypot(x - p.pile[0], y - p.pile[1] - pileJig(p, i)) < 2;
+    if (inPile && p.k !== 'wash') { g.save(); g.font = "800 30px 'Geist Mono'"; g.textAlign = 'center'; g.lineWidth = 7; g.strokeStyle = 'rgba(0,0,0,.75)'; g.fillStyle = '#fff';
+      const ty = p.k === 'tri' ? y + 30 : p.k === 'L' ? y + 55 : y + 10, tx = p.k === 'tri' ? x - 30 : x;
+      g.strokeText(DIM[p.k], tx, ty); g.fillText(DIM[p.k], tx, ty); g.restore(); }
   });
+  { const wp = P.filter(p => p.k === 'wash'), still = wp.filter((p, i) => Math.hypot(0, 0) === 0 && t < manA + 6 * (manB - manA) / 10).length;
+    if (t < manA + 6 * (manB - manA) / 10) { g.save(); g.font = "800 30px 'Geist Mono'"; g.textAlign = 'left'; g.lineWidth = 7; g.strokeStyle = 'rgba(0,0,0,.75)'; g.fillStyle = '#fff';
+      g.strokeText('Ø190 ×4', 800, 1421); g.fillText('Ø190 ×4', 800, 1421); g.restore(); } }
+  // sheet size, same scale as the parts
+  if (t < endA) { g.save(); g.font = "700 26px 'Geist Mono'"; g.fillStyle = '#cbd5e1'; g.textAlign = 'left'; g.fillText('SHEET 2000 × 1500 mm', SX, SY - 16);
+    g.textAlign = 'right'; g.fillStyle = '#94a3b8'; g.fillText('SAME SCALE · DEMO', SX + SW, SY - 16); g.restore(); }
   // the free area left over after NestIQ
-  if (t >= LS(5) - .1 && t < endA) { const k = prog(t, LS(5) - .1, LS(5) + .3); g.save(); g.globalAlpha = k; g.setLineDash([16, 12]); g.strokeStyle = '#34d399'; g.lineWidth = 5; g.strokeRect(SX + 530, SY + 330, 260, 260);
-    g.fillStyle = '#34d399'; g.font = "700 30px 'Geist Mono'"; g.textAlign = 'center'; g.fillText('BACHI JAGAH', SX + 660, SY + 470); g.restore(); }
+  if (t >= LS(5) - .1 && t < endA) { const k = prog(t, LS(5) - .1, LS(5) + .3); g.save(); g.globalAlpha = k; g.setLineDash([16, 12]); g.strokeStyle = '#34d399'; g.lineWidth = 5; g.strokeRect(SX + 530 * S, SY + 330 * S, 260 * S, 260 * S);
+    g.fillStyle = '#34d399'; g.font = "700 30px 'Geist Mono'"; g.textAlign = 'center'; g.font = "700 24px 'Geist Mono'"; g.fillText('BACHI JAGAH', SX + 660 * S, SY + 470 * S); g.restore(); }
   g.globalAlpha = 1;
   if (allOut && t >= W(3, 'chaar') - .1) { show('o_out', 1); $('o_out').style.transform = `scale(${sp(t, W(3, 'chaar') - .1)})`; }
   if (t >= W(5, 'sab') && t < endA - .05) { show('o_stamp', 1); $('o_stamp').style.transform = `scale(${1.6 - .6 * sp(t, W(5, 'sab'), .35)})`; $('o_stamp').style.opacity = prog(t, W(5, 'sab'), W(5, 'sab') + .12); }
