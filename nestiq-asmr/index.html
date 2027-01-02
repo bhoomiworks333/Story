@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/fonts.css"><title>NestIQ — Bas dekhte raho</title>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #121418; font-family: 'Geist', sans-serif; }
+  canvas { position: absolute; left: 0; top: 0; }
+  .o { position: absolute; }
+  .tag { font-family: 'Geist Mono', monospace; font-weight: 700; letter-spacing: .04em; }
+  .chip { display: inline-block; background: #fff; color: #16150f; font-weight: 900; border-radius: 22px; padding: 16px 30px; white-space: nowrap; }
+</style></head><body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="o_t" class="o" style="left:0;right:0;top:250px;text-align:center;color:#fff">
+  <div style="font-size:84px;font-weight:800;letter-spacing:-.02em">Ek plate. 16 parts.</div>
+  <div style="font-size:52px;font-weight:500;color:#9aa3ad;margin-top:14px">bas dekhte raho 😌</div></div>
+<div id="o_cnt" class="o tag" style="left:90px;top:1290px;font-size:34px;color:#9aa3ad"></div>
+<div id="o_y" class="o tag" style="right:90px;top:1290px;font-size:34px;color:#34d399"></div>
+<div id="o_logo" class="o" style="left:0;right:0;top:1420px;text-align:center;opacity:0">
+  <div class="chip" style="display:inline-flex;align-items:center;gap:18px;padding:16px 30px;border-radius:22px">
+    <svg width="66" height="66" viewBox="0 0 64 64"><defs><clipPath id="lc"><rect x="4" y="4" width="56" height="56" rx="13"/></clipPath><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea573"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><g clip-path="url(#lc)"><path d="M4 4H24Q28 4 28 8V32Q28 36 32 36H56Q60 36 60 40V60H4Z" fill="#0a0a0a"/><rect x="32" y="4" width="28" height="28" rx="4" fill="url(#lg)"/></g></svg>
+    <span style="font-size:66px;font-weight:800;letter-spacing:-.03em">NestIQ</span></div>
+  <div class="tag" style="margin-top:22px;font-size:34px;color:#cbd5e1">true-shape nesting · nestiq.si</div></div>
+<audio id="audio" src="mix.wav"></audio>
+<script>
+const $ = id => document.getElementById(id);
+const prog = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const cv = $('cv'), g = cv.getContext('2d');
+const S = 1.125, PX = 90, PY = 560, PW = 800 * S, PH = 600 * S;
+const END = 21, T0 = .5, DT = .88, FILL = T0 + 16 * DT + .3, LIFT = FILL + .8, FADE = END - 1.2;
+window.CUTS = [];
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+const X = (x, y, cx, cy, r) => { const c = Math.cos(r), s = Math.sin(r); return [PX + (cx + x * c - y * s) * S, PY + (cy + x * s + y * c) * S]; };
+const circ = (cx, cy, rr) => Array.from({ length: 73 }, (_, i) => X(Math.cos(i / 72 * 2 * Math.PI - Math.PI / 2) * rr, Math.sin(i / 72 * 2 * Math.PI - Math.PI / 2) * rr, cx, cy, 0));
+const polyAt = (pts, cx, cy, r) => [...pts, pts[0]].map(([x, y]) => X(x, y, cx, cy, r));
+const TRI = [[-120, 80], [120, 80], [-120, -80]], LP = [[-130, -100], [0, -100], [0, 20], [130, 20], [130, 100], [-130, 100]], RECT = [[-120, -60], [120, -60], [120, 60], [-120, 60]];
+// parts in cutting order: each has one or two cut paths and a fill shape
+const parts = [];
+const ring = (cx, cy) => parts.push({ paths: [circ(cx, cy, 85), circ(cx, cy, 140)], fill: [circ(cx, cy, 140), circ(cx, cy, 85)], col: '#f2906f' });
+const wash = (cx, cy) => parts.push({ paths: [circ(cx, cy, 14), circ(cx, cy, 38)], fill: [circ(cx, cy, 38), circ(cx, cy, 14)], col: '#34d399' });
+const poly = (pts, cx, cy, r, col = '#f2906f') => { const p = polyAt(pts, cx, cy, r); parts.push({ paths: [p], fill: [p], col }); };
+ring(140, 140); wash(98, 140); wash(182, 140); ring(420, 140); wash(378, 140); wash(462, 140);
+poly(TRI, 680, 80, 0); poly(TRI, 680, 80, Math.PI); poly(TRI, 680, 240, 0); poly(TRI, 680, 240, Math.PI);
+poly(LP, 130, 500, 0); poly(LP, 130, 420, Math.PI); poly(LP, 390, 500, 0); poly(LP, 390, 420, Math.PI);
+poly(RECT, 660, 398, 0, '#f6b08f'); poly(RECT, 660, 532, 0, '#f6b08f');
+const len = P => { let L = 0; for (let i = 1; i < P.length; i++) L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return L; };
+function cutPart(P, p) { const L = len(P) * p, out = [P[0]]; let acc = 0;
+  for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (acc + d >= L) { const f = d ? (L - acc) / d : 0, q = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; out.push(q); return [out, q]; }
+    out.push(b); acc += d; } return [out, P[P.length - 1]]; }
+function line(P) { g.beginPath(); g.moveTo(P[0][0], P[0][1]); for (const q of P.slice(1)) g.lineTo(q[0], q[1]); g.stroke(); }
+function plate() {
+  g.fillStyle = '#121418'; g.fillRect(0, 0, 1080, 1920);
+  const gr = g.createLinearGradient(PX, PY, PX + PW, PY + PH); gr.addColorStop(0, '#858d97'); gr.addColorStop(.5, '#a3aab3'); gr.addColorStop(1, '#79818b');
+  g.fillStyle = gr; g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 60; g.shadowOffsetY = 24; g.fillRect(PX, PY, PW, PH); g.shadowColor = 'transparent';
+  g.globalAlpha = .06; for (let i = 0; i < 70; i++) { g.fillStyle = i % 2 ? '#fff' : '#000'; g.fillRect(PX, PY + rnd(i) * PH, PW, 1 + rnd(i + 9) * 3); } g.globalAlpha = 1;
+}
+function torch(q, t) { const [x, y] = q;
+  for (let i = 0; i < 22; i++) { const k = i + Math.floor(t * 30) * 7, a = rnd(k) * Math.PI * 2, r = 14 + rnd(k + 1) * 60;
+    g.strokeStyle = `rgba(255,${190 + rnd(k + 2) * 60 | 0},110,${.3 + rnd(k + 3) * .5})`; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r * .7 + r * .3); g.stroke(); }
+  const rg = g.createRadialGradient(x, y, 0, x, y, 56); rg.addColorStop(0, 'rgba(255,255,235,1)'); rg.addColorStop(.3, 'rgba(255,200,110,.7)'); rg.addColorStop(1, 'rgba(255,140,60,0)');
+  g.fillStyle = rg; g.beginPath(); g.arc(x, y, 56, 0, 7); g.fill(); }
+function seek(t) {
+  plate();
+  const fade = 1 - prog(t, FADE, END - .15); // everything fades back to the blank plate, so the loop is seamless
+  g.globalAlpha = fade; let tip = null, done = 0;
+  const fillK = easeInOut(prog(t, FILL, FILL + .8)), lift = easeInOut(prog(t, LIFT, LIFT + 1.2));
+  parts.forEach((p, i) => {
+    const a = T0 + i * DT, pr = prog(t, a, a + DT - .08);
+    if (pr > 0 && fillK > 0) { g.save(); g.globalAlpha = fade * fillK; g.translate(0, -14 * lift); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 24 * lift; g.shadowOffsetY = 16 * lift;
+      g.beginPath(); p.fill.forEach(P => { g.moveTo(P[0][0], P[0][1]); P.slice(1).forEach(q => g.lineTo(q[0], q[1])); g.closePath(); }); g.fillStyle = p.col; g.fill('evenodd'); g.restore(); }
+    const tot = p.paths.reduce((s, P) => s + len(P), 0); let L = tot * pr;
+    p.paths.forEach(P => { const l = len(P), k = Math.min(1, Math.max(0, L / l)); L -= l; if (k <= 0) return;
+      const [c, q] = cutPart(P, k);
+      g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = fillK > 0 ? 'rgba(20,22,26,.8)' : '#1a1c20'; g.lineWidth = 6; line(c);
+      const hot = 1 - prog(t, a + DT, a + DT + 1.6); if (hot > 0) { g.save(); g.globalAlpha = fade * .55 * hot; g.strokeStyle = '#ffb347'; g.shadowColor = '#ff9a3c'; g.shadowBlur = 18; g.lineWidth = 7; line(c); g.restore(); }
+      if (k < 1) tip = q; });
+    if (pr >= 1) done++;
+  });
+  if (tip) torch(tip, t);
+  g.globalAlpha = 1;
+  $('o_t').style.opacity = fade * prog(t, 0, .3);
+  $('o_cnt').textContent = `PARTS ${String(done).padStart(2, '0')} / 16`; $('o_cnt').style.opacity = fade;
+  $('o_y').textContent = fillK > 0 ? '1 SHEET ✓' : ''; $('o_y').style.opacity = fade * fillK;
+  $('o_logo').style.opacity = fade * prog(t, LIFT + .5, LIFT + 1.2); $('o_logo').style.transform = `translateY(${(1 - prog(t, LIFT + .5, LIFT + 1.2)) * 30}px)`;
+  return document.fonts.ready;
+}
+window.seek = seek; window.DURATION = END; window.READY = true;
+window.CUTS = parts.map((p, i) => [T0 + i * DT, T0 + (i + 1) * DT - .08]);
+if (!location.search.includes('render')) { const a = $('audio'); document.body.onclick = () => { a.currentTime = 0; a.play(); };
+  (function loop() { seek(a.currentTime % END); requestAnimationFrame(loop); })(); } else seek(0);
+</script></body></html>
